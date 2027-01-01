@@ -1,5 +1,5 @@
 # Costruisce il sito e lo mette su GitHub Pages. Si avvia a mano (Actions → Run workflow), quando
-# il repository è pubblico e in Settings → Pages la sorgente è «GitHub Actions».
+# il repository è pubblico e in Settings → Pages la sorgente è «GitHub Actions» (Source: GitHub Actions).
 name: Sito / Website
 
 on:
