@@ -1,0 +1,214 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Spiderette_wiz",
+    "titolo": "Spiderette",
+    "fonte": "https://en.wikipedia.org/wiki/Spider_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne, da 1 a 7 carte (28 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 24 carte coperte.\n- Altre zone: pila delle sequenze complete, vuota.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: una sequenza completa per seme, dal Re all'Asso, esce dal gioco.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne in discesa, di qualsiasi seme.\n- Gruppi di carte: sequenze ordinate dello stesso seme, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza.\n- Uso del tallone: si dà una carta scoperta a ogni colonna, solo se nessuna è vuota.\n- Giri del tallone: uno solo.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 4 sequenze complete sono uscite.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: l'ultima distribuzione ha solo 3 carte, che vanno sulle prime 3 colonne.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "completate",
+      "tipo": "scarti",
+      "etichetta": "Serie completate",
+      "posizione": {
+        "x": 0.86,
+        "y": 0.0,
+        "larghezza": 0.14,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.27,
+        "larghezza": 1.0,
+        "altezza": 0.73
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_seq_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "rimuovi_sequenza"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_pila_vuota",
+      "parametro": "",
+      "effetto": "rimuovi_sequenza"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive la Spiderette in una sola riga (un solo mazzo, disposizione del Klondike con 7 colonne da 1 a 7 carte): tutte le altre regole sono prese dallo Spider descritto nella stessa pagina.",
+    "Solo l'ultima carta di ogni colonna è scoperta: la riga sulla Spiderette non lo dice; è la disposizione del Klondike e coincide con quella dello Spider.",
+    "Le 24 carte non distribuite formano il tallone (ricavato: 52 - 28).",
+    "Il tallone dà una carta per colonna: tre distribuzioni da 7 e un'ultima da 3 carte sulle prime 3 colonne da sinistra. La pagina non dice come si distribuisce l'ultima.",
+    "Si distribuisce solo se nessuna delle 7 colonne è vuota, anche per l'ultima distribuzione da 3 carte: è la regola dello Spider nella pagina, applicata alla variante. La versione rilassata, che non lo richiede, non è usata.",
+    "Sulle colonne si scende con qualsiasi seme, ma si spostano insieme solo carte dello stesso seme, anche una parte della sequenza, senza limite di numero.",
+    "Una colonna vuota accetta qualsiasi carta o sequenza dello stesso seme (la pagina non lo dice; è la regola classica dello Spider).",
+    "Una serie completa dal Re all'Asso dello stesso seme esce subito e in automatico dal tavolo. La pagina dice solo che lo scopo è togliere le carte dopo averle ordinate.",
+    "Sconfitta: nessuna mossa possibile e tallone non distribuibile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si distribuisce solo se nessuna delle 7 colonne è vuota, anche per l'ultima distribuzione da 3 carte: è la regola dello Spider nella pagina, applicata alla variante. La versione rilassata, che non lo richiede, non è usata.",
+      "modifiche": [
+        [
+          "m",
+          "distribuisci",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si distribuisce solo se nessuna delle 7 colonne è vuota, anche per l'ultima distribuzione da 3 carte: è la regola dello Spider nella pagina, applicata alla variante. La versione rilassata, che non lo richiede, non è usata.",
+          "Risposta «No»: si può distribuire anche con colonne vuote."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Sulle colonne si scende con qualsiasi seme, ma si spostano insieme solo carte dello stesso seme, anche una parte della sequenza, senza limite di numero.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sulle colonne si scende con qualsiasi seme, ma si spostano insieme solo carte dello stesso seme, anche una parte della sequenza, senza limite di numero.",
+          "Risposta «No»: una sequenza si sposta solo per intero."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Solo l'ultima carta di ogni colonna è scoperta: la riga sulla Spiderette non lo dice; è la disposizione del Klondike e coincide con quella dello Spider.",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "coperte": "nessuna"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Solo l'ultima carta di ogni colonna è scoperta: la riga sulla Spiderette non lo dice; è la disposizione del Klondike e coincide con quella dello Spider.",
+          "Risposta «No»: tutte le carte delle colonne sono scoperte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina descrive la Spiderette in una sola riga (un solo mazzo, disposizione del Klondike con 7 colonne da 1 a 7 carte): tutte le altre regole sono prese dallo Spider descritto nella stessa pagina.",
+    "Le 24 carte non distribuite formano il tallone (ricavato: 52 - 28).",
+    "Sconfitta: nessuna mossa possibile e tallone non distribuibile (la pagina non la definisce)."
+  ]
+}

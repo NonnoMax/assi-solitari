@@ -1,0 +1,317 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Four_Seasons_wiz",
+    "titolo": "Four Seasons (Quattro stagioni)",
+    "fonte": "https://en.wikipedia.org/wiki/Four_Seasons_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 5 posti a croce, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 46 carte coperte.\n- Altre zone: 4 basi, la prima con una carta che dà il valore di partenza a tutte; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni posto della croce e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulla croce in discesa, di qualsiasi seme, con il Re sull'Asso, tranne quando le basi partono dall'Asso.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un posto vuoto va qualsiasi carta, dalla croce, dal pozzo o dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; riempire un posto vuoto non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.4,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "croce",
+      "tipo": "colonne",
+      "etichetta": "Croce",
+      "pile": 5,
+      "posizione": {
+        "x": 0.1,
+        "y": 0.35,
+        "larghezza": 0.8,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "croce",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi",
+      "schema": "prima_carta",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 46,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "croce_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "croce",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "croce_croce",
+      "da": "ogni_pila(zona)",
+      "da_zona": "croce",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "scende,giro_salvo_base_asso",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_croce",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "scende,giro_salvo_base_asso",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_vuota",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si seguono le regole «later» della pagina. Quelle originali (Dick, 1883) differiscono: la prima carta distribuita è la base, i posti vuoti si riempiono subito (dal tallone solo se il pozzo è vuoto) e si possono spostare intere sequenze.",
+    "La croce è distribuita prima della carta base, come nelle regole «later»; la didascalia della pagina dice che la base può essere la prima o la sesta carta.",
+    "I posti vuoti non vanno riempiti obbligatoriamente né subito: la pagina «later» dice solo che si riempiono con qualsiasi carta disponibile.",
+    "Il tallone si può girare anche quando sono possibili altre mosse; per priorità delle regole viene per ultimo.",
+    "Le carte non tornano dalle basi alla croce: la pagina non lo prevede.",
+    "La croce è disegnata come 5 colonne affiancate e le basi in fila, non negli angoli."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte non tornano dalle basi alla croce: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "croce_croce",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non tornano dalle basi alla croce: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "I posti vuoti non vanno riempiti obbligatoriamente né subito: la pagina «later» dice solo che si riempiono con qualsiasi carta disponibile.",
+      "modifiche": [
+        [
+          "q",
+          "tallone_vuota",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "I posti vuoti non vanno riempiti obbligatoriamente né subito: la pagina «later» dice solo che si riempiono con qualsiasi carta disponibile.",
+          "Risposta «No»: i posti vuoti si riempiono subito dal tallone."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il tallone si può girare anche quando sono possibili altre mosse; per priorità delle regole viene per ultimo.",
+      "modifiche": [
+        [
+          "q",
+          "pesca",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tallone si può girare anche quando sono possibili altre mosse; per priorità delle regole viene per ultimo.",
+          "Risposta «No»: il tallone si gira solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La croce è disegnata come 5 colonne affiancate e le basi in fila, non negli angoli.",
+      "modifiche": [
+        [
+          "z",
+          "croce",
+          {
+            "disposizione": "celle:1,0;0,1;1,1;2,1;1,2"
+          }
+        ],
+        [
+          "z",
+          "basi",
+          {
+            "disposizione": "celle:0,0;2,0;2,2;0,2"
+          }
+        ],
+        [
+          "t",
+          "croce",
+          {
+            "x": 86,
+            "y": 100,
+            "w": 148,
+            "h": 250
+          }
+        ],
+        [
+          "t",
+          "basi",
+          {
+            "x": 86,
+            "y": 100,
+            "w": 148,
+            "h": 250
+          }
+        ],
+        [
+          "t",
+          "tallone",
+          {
+            "x": 12,
+            "y": 12
+          }
+        ],
+        [
+          "t",
+          "pozzo",
+          {
+            "x": 12,
+            "y": 200
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La croce è disegnata come 5 colonne affiancate e le basi in fila, non negli angoli.",
+          "Risposta «No»: le basi stanno agli angoli di una croce."
+        ]
+      ]
+    }
+  ]
+}

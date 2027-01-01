@@ -1,0 +1,208 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Stalactites_wiz",
+    "titolo": "Stalactites",
+    "fonte": "https://en.wikipedia.org/wiki/Stalactites_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Passo delle basi (1).\n\n2. Preparazione del tavolo\n- Tavolo: 8 colonne da 6 carte (48 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi con una carta ciascuna; 2 celle di riserva, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e le carte delle celle.\n- Eliminazioni: non applicabile.\n- Basi: 4, di qualsiasi seme, in salita di 1 in 1 o di 2 in 2 secondo «Passo delle basi», fino a 13 carte; dopo il Re si continua a contare dall'Asso; le carte non tornano indietro.\n- Spostamenti: sulle colonne non si costruisce; le celle danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una cella vuota va l'ultima di una colonna; le colonne vuote non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 4,
+      "posizione": {
+        "x": 0.4,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "celle",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 2,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.28,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.28,
+        "larghezza": 1.0,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 6,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "cella_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,massimo:13,passo:scelta",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,massimo:13,passo:scelta",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_cella",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(colonne,celle)"
+  },
+  "assunzioni": [
+    "La pagina dice che le carte «possono solo essere costruite sulle basi»: le colonne non ricevono carte, nemmeno quando sono vuote.",
+    "Nelle celle vanno le carte in cima alle colonne, una per cella. Dalle celle si va solo sulle basi, come dice la pagina.",
+    "Le carte già sulle basi non si spostano più (la pagina non prevede mosse dalle basi).",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce).",
+    "La vittoria per zone vuote riguarda colonne e celle, non le basi, che restano sul tavolo.",
+    "Il passo delle basi (uno o due) si sceglie col parametro «Passo delle basi» prima di giocare, non dopo aver visto la distribuzione."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La pagina dice che le carte «possono solo essere costruite sulle basi»: le colonne non ricevono carte, nemmeno quando sono vuote.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_cella",
+          "colonna_cella_cella_colonna",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "celle",
+            "a_zona": "colonne"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice che le carte «possono solo essere costruite sulle basi»: le colonne non ricevono carte, nemmeno quando sono vuote.",
+          "Risposta «No»: una colonna vuota riceve le carte di una cella."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte già sulle basi non si spostano più (la pagina non prevede mosse dalle basi).",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_cella",
+          "colonna_cella_riporta_basi",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non si spostano più (la pagina non prevede mosse dalle basi).",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il passo delle basi (uno o due) si sceglie col parametro «Passo delle basi» prima di giocare, non dopo aver visto la distribuzione.",
+    "La vittoria per zone vuote riguarda colonne e celle, non le basi, che restano sul tavolo.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ]
+}

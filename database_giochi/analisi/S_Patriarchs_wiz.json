@@ -1,0 +1,304 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Patriarchs_wiz",
+    "titolo": "Patriarchs",
+    "fonte": "https://en.wikipedia.org/wiki/Patriarchs_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 9 posti di riserva in quadrato 3×3, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 87 carte coperte.\n- Altre zone: 8 basi, 4 con i Re e 4 con gli Assi; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della riserva, la cima del pozzo e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; la cima può passare sull'altra base dello stesso seme, tranne la carta di partenza.\n- Spostamenti: sulla riserva non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito con la cima del pozzo; se il pozzo è vuoto, si possono riempire dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi_asso",
+      "tipo": "basi_seme",
+      "etichetta": "Basi degli Assi",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 9,
+      "posizione": {
+        "x": 0.17,
+        "y": 0.1,
+        "larghezza": 0.36,
+        "altezza": 0.8
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 3
+      }
+    },
+    {
+      "nome": "basi_re",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei Re",
+      "posizione": {
+        "x": 0.58,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.76,
+        "y": 0.1,
+        "larghezza": 0.11,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.1,
+        "larghezza": 0.11,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.8,
+        "y": 0.45,
+        "larghezza": 0.14,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_asso",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_re",
+      "schema": "re",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 87,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_da_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riserva_base_asso",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asso",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_asso",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asso",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_re",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi_da_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "inversione_verso_re",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_asso",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "inversione_verso_asso",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_re",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asso",
+      "condizione": "stesso_seme_sale",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice che si tolgono «un re e un asso» dal mazzo, ma parla di colonne di Assi e di Re e di basi per seme: si mettono in tavola un Asso e un Re per ognuno dei 4 semi.",
+    "Il riempimento di un posto vuoto della riserva è immediato e obbligatorio. Si usa la cima del pozzo e, solo se il pozzo è vuoto, la cima del tallone.",
+    "La pagina dice di girare il tallone quando la riserva è bloccata: il giocatore può pescare anche se ha altre mosse, e le pescate hanno la priorità più bassa.",
+    "Le carte non possono tornare dalle basi alla riserva o al pozzo. Passano solo tra le due basi dello stesso seme.",
+    "Sconfitta quando non ci sono più mosse possibili e la ridistribuzione è già stata usata (la pagina non la definisce).",
+    "La disposizione di tallone e pozzo sul tavolo non è indicata: stanno a destra delle basi dei Re."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il riempimento di un posto vuoto della riserva è immediato e obbligatorio. Si usa la cima del pozzo e, solo se il pozzo è vuoto, la cima del tallone.",
+      "modifiche": [
+        [
+          "m",
+          "riempi_da_pozzo",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento di un posto vuoto della riserva è immediato e obbligatorio. Si usa la cima del pozzo e, solo se il pozzo è vuoto, la cima del tallone.",
+          "Risposta «No»: riempire un posto vuoto è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina dice di girare il tallone quando la riserva è bloccata: il giocatore può pescare anche se ha altre mosse, e le pescate hanno la priorità più bassa.",
+      "modifiche": [
+        [
+          "q",
+          "pesca",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice di girare il tallone quando la riserva è bloccata: il giocatore può pescare anche se ha altre mosse, e le pescate hanno la priorità più bassa.",
+          "Risposta «No»: si pesca solo quando non ci sono altre mosse."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La disposizione di tallone e pozzo sul tavolo non è indicata: stanno a destra delle basi dei Re.",
+    "Sconfitta quando non ci sono più mosse possibili e la ridistribuzione è già stata usata (la pagina non la definisce)."
+  ]
+}

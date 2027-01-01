@@ -1,0 +1,292 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Quattro_Ficcanaso_wiz",
+    "titolo": "Quattro Ficcanaso",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 pile di riserva da una carta (8 in tutto) e 4 pile operative da una carta (4 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 84 carte coperte.\n- Altre zone: 8 basi con gli Assi; 4 caselle dei ficcanaso, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila di riserva, di ogni pila operativa e di ogni casella.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle pile operative in discesa per seme, dalla riserva e dai ficcanaso, con una sola pila per ogni seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila operativa vuota va una carta della riserva o dei ficcanaso; in una casella vuota una carta della riserva.\n- Uso del tallone: si dà una carta scoperta a ogni pila di riserva; le ultime 4 vanno nelle caselle dei ficcanaso.\n- Giri del tallone: uno solo.\n- Regole particolari: messi i ficcanaso, la riserva va sulle pile operative solo passando da una casella.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: fra le pile operative non si spostano carte; si può distribuire in qualsiasi momento.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.7,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "colonne",
+      "etichetta": "Riserva",
+      "pile": 8,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.25,
+        "larghezza": 0.7,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "operative",
+      "tipo": "colonne",
+      "etichetta": "Operative",
+      "pile": 4,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 0.12,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "ficcanaso",
+      "tipo": "griglia",
+      "etichetta": "Ficcanaso",
+      "pile": 4,
+      "posizione": {
+        "x": 0.88,
+        "y": 0.25,
+        "larghezza": 0.12,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 8,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "operative",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 84,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "operativa_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "operative",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ficcanaso_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "ficcanaso",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_operativa",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "operative",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "scende,stesso_seme | vuote:ficcanaso, seme_unico",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ficcanaso_operativa",
+      "da": "ogni_pila(zona)",
+      "da_zona": "ficcanaso",
+      "a": "ogni_pila(zona)",
+      "a_zona": "operative",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "scende,stesso_seme | seme_unico",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_ficcanaso",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ficcanaso",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ricarica_riserva",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "sempre",
+      "parametro": "lascia:4",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "metti_ficcanaso",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ficcanaso",
+      "condizione": "zona_vuota",
+      "parametro": "ultime:4",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le basi sono 8 pile senza distinzione di zona per seme, ognuna avviata da un Asso tolto dal mazzo; la regola stesso_seme_sale garantisce che salgano per seme.",
+    "La pagina non dice se le operative possano spostarsi tra loro: qui non si spostano.",
+    "La pagina non dice come si riempie un'operativa vuota: qui con qualsiasi carta della riserva (o dei Ficcanaso).",
+    "Le operative si distribuiscono una carta per colonna (4 pile); la riserva è di 8 pile da una carta, di cui è libera solo la carta in fondo.",
+    "Le ricariche dal tallone sono 10 da 8 carte (84 - 80 = 4 carte restano come Ficcanaso).",
+    "La riserva smette di costruire sulle operative quando i Ficcanaso sono stati posati (vincolo vuote:ficcanaso). I Ficcanaso possono andare sulle operative, perché la pagina dice che le carte della riserva possono farlo dopo esservi passate.",
+    "Sconfitta: nessuna mossa possibile (la pagina dice solo che il gioco è bloccato se non si creano vuoti fra i Ficcanaso)."
+  ],
+  "alternative": [
+    {
+      "assunzione": "La pagina non dice se le operative possano spostarsi tra loro: qui non si spostano.",
+      "modifiche": [
+        [
+          "cp",
+          "riserva_operativa",
+          "riserva_operativa_tra_operative",
+          {
+            "da_zona": "operative",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina non dice se le operative possano spostarsi tra loro: qui non si spostano.",
+          "Risposta «No»: le operative si spostano anche tra loro."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La riserva smette di costruire sulle operative quando i Ficcanaso sono stati posati (vincolo vuote:ficcanaso). I Ficcanaso possono andare sulle operative, perché la pagina dice che le carte della riserva possono farlo dopo esservi passate.",
+      "modifiche": [
+        [
+          "-v",
+          "riserva_operativa",
+          "vuote"
+        ]
+      ],
+      "frasi": [
+        [
+          "La riserva smette di costruire sulle operative quando i Ficcanaso sono stati posati (vincolo vuote:ficcanaso). I Ficcanaso possono andare sulle operative, perché la pagina dice che le carte della riserva possono farlo dopo esservi passate.",
+          "Risposta «No»: la riserva continua a costruire sulle operative anche con i Ficcanaso."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le basi sono 8 pile senza distinzione di zona per seme, ognuna avviata da un Asso tolto dal mazzo; la regola stesso_seme_sale garantisce che salgano per seme.",
+    "Le ricariche dal tallone sono 10 da 8 carte (84 - 80 = 4 carte restano come Ficcanaso)."
+  ]
+}

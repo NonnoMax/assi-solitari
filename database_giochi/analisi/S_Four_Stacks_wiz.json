@@ -1,0 +1,96 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Four_Stacks_wiz",
+    "titolo": "Four Stacks",
+    "fonte": "https://pysolfc.sourceforge.io/doc/rules/fourstacks.html",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne: 4 da 13 carte (52 in tutto) e 6 vuote.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate a colori alterni, intere o in parte.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le colonne contengono 4 sequenze complete a colori alterni, dal Re all'Asso.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori dalle 4 sequenze complete (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.05,
+        "larghezza": 1.0,
+        "altezza": 0.9
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "quante",
+      "carte": 1,
+      "scelte": "13,13,13,13,0,0,0,0,0,0",
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sequenza_su_colonna",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "tutte"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "fuori_serie(colonne:colori_alterni)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": []
+}

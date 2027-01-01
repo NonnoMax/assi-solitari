@@ -1,0 +1,240 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Quattro_Dame_wiz",
+    "titolo": "Quattro Dame",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 48, un mazzo da 52 senza le 4 Donne.\n- Ordine dei valori: dal Re si passa all'Asso e si sale fino al Fante, senza la Donna.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo, da 0 a 5 (2).\n\n2. Preparazione del tavolo\n- Tavolo: 4 caselle con un Re e 4 caselle con un Fante, uno per seme.\n- Carte coperte: nessuna.\n- Tallone: 40 carte coperte.\n- Altre zone: pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima del pozzo e quella delle caselle dei Fanti.\n- Eliminazioni: non applicabile.\n- Basi: 4, quelle dei Re: Re, Asso, 2, 3 e così via fino al Fante, dello stesso seme.\n- Spostamenti: sulle caselle dei Fanti vanno nell'ordine 9, 7, 5 e 3 dello stesso seme; da qui passano ai Re.\n- Gruppi di carte: dal 3 in su le carte vanno sui Re a due a due: il 4 si porta dietro il 3 che è in cima al suo Fante, il 6 il 5, l'8 il 7, il 10 il 9.\n- Posti vuoti: in una casella di Fante rimasta vuota va la cima del pozzo, qualunque sia.\n- Uso del tallone: si gira una carta alla volta sul pozzo.\n- Giri del tallone: tre: il pozzo si ribalta due volte, senza mescolarlo.\n- Regole particolari: il Fante va sul 10 da solo.\n\n4. Condizione di vittoria\n- Vittoria: sui 4 Re ci sono tutte le carte fino al Fante.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle caselle dei Re (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: le 4 Donne, che starebbero ferme al centro, sono tolte dal mazzo; la carta del tallone passa sempre dal pozzo.\n- Regole non applicate: le Donne messe sui Fanti alla fine, che non cambiano il risultato.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "senza": "Q"
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "re",
+      "tipo": "griglia",
+      "etichetta": "Caselle dei Re",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 1.0,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "fanti",
+      "tipo": "griglia",
+      "etichetta": "Caselle dei Fanti",
+      "pile": 4,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.65,
+        "larghezza": 1.0,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "re",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "K:c,K:q,K:f,K:p",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "fanti",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "J:c,J:q,J:f,J:p",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 40,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pozzo_su_re",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "re",
+      "condizione": "costruzione",
+      "parametro": "sequenza:K.A.2,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su_fante",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fanti",
+      "condizione": "costruzione",
+      "parametro": "sequenza:J.9.7.5.3,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia_su_re",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "re",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,passo:2 | ponte:fanti",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "fante_su_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fanti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "re",
+      "condizione": "costruzione",
+      "parametro": "sequenza:10.J,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_su_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fanti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "re",
+      "condizione": "costruzione",
+      "parametro": "sequenza:K.A.2,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_su_fante",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fanti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fanti",
+      "condizione": "costruzione",
+      "parametro": "sequenza:J.9.7.5.3,stesso_seme | da_max:1",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_coppia_su_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fanti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "re",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,passo:2 | ponte:fanti",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_in_casella_libera",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fanti",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le 4 Donne, che starebbero ferme al centro, sono tolte dal mazzo.",
+    "La carta del tallone passa sempre dal pozzo."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La carta del tallone passa sempre dal pozzo."
+  ]
+}

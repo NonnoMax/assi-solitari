@@ -1,0 +1,166 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Good_Thirteen_wiz",
+    "titolo": "Good Thirteen",
+    "fonte": "https://en.wikipedia.org/wiki/Good_Thirteen",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante 11, Donna 12, Re 13.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 posti in due file da 5, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 42 carte coperte.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo.\n- Eliminazioni: i Re da soli; due carte che insieme fanno 13.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito dal tallone.\n- Uso del tallone: serve solo a riempire i posti vuoti.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.22,
+        "y": 0.05,
+        "larghezza": 0.15,
+        "altezza": 0.15
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 10,
+      "posizione": {
+        "x": 0.05,
+        "y": 0.35,
+        "larghezza": 0.9,
+        "altezza": 0.55
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 42,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_vuoto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "elimina_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "elimina_coppia_13",
+      "da": "coppia(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "condizione": "somma_target",
+      "parametro": "13",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "I 10 posti sul tavolo sono disposti su 2 file da 5 per una migliore leggibilità a schermo, come menzionato nella variante di Morehead & Mott-Smith.",
+    "Il riempimento dei posti vuoti lasciati dalle rimozioni è immediato e obbligatorio prima di procedere con altre eliminazioni.",
+    "Se ci sono scelte tra più coppie eliminabili, la strategia usa un look-ahead per decidere quale mossa massimizza le probabilità di successo."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il riempimento dei posti vuoti lasciati dalle rimozioni è immediato e obbligatorio prima di procedere con altre eliminazioni.",
+      "modifiche": [
+        [
+          "m",
+          "riempi_vuoto",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento dei posti vuoti lasciati dalle rimozioni è immediato e obbligatorio prima di procedere con altre eliminazioni.",
+          "Risposta «No»: riempire i posti vuoti è facoltativo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "I 10 posti sul tavolo sono disposti su 2 file da 5 per una migliore leggibilità a schermo, come menzionato nella variante di Morehead & Mott-Smith.",
+    "Se ci sono scelte tra più coppie eliminabili, la strategia usa un look-ahead per decidere quale mossa massimizza le probabilità di successo."
+  ]
+}

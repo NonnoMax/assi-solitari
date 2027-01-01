@@ -1,0 +1,191 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Danaidi_wiz",
+    "titolo": "Danaidi",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 32, un mazzo da 52 senza le carte dal 2 al 6.\n- Ordine dei valori: conta solo che i valori siano uguali.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile da una carta (4 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 28 carte coperte.\n- Altre zone: scarti, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: le 4 carte in cima alle pile, se hanno tutte lo stesso valore.\n- Basi: non applicabile.\n- Spostamenti: una carta in cima va su quella dello stesso valore più a sinistra.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: ricevono una carta alla distribuzione successiva.\n- Uso del tallone: quando non ci sono altre mosse si dà una carta a ogni pila, anche a quelle vuote.\n- Giri del tallone: senza limite: finito il tallone si raccolgono le pile dalla quarta alla prima, si capovolge il mazzetto e si riparte senza mescolare.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono scartate.\n- Sconfitta: la partita torna a una situazione già vista.\n- Risultato: carte non scartate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie; si sposta solo la carta in cima, non tutta la pila.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "senza": "2,3,4,5,6"
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "pile",
+      "tipo": "colonne",
+      "etichetta": "Pile",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.35,
+        "larghezza": 0.6,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "pile",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 28,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarta_quattro",
+      "da": "gruppo(zona)",
+      "da_zona": "pile",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_valore",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "carte:4",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sposta_su_uguale",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "stesso_valore",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "a_sinistra",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "nessuna_altra_mossa",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ribalta",
+      "da": "tutta(zona)",
+      "da_zona": "pile",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "tallone_vuoto",
+      "operatore": "e",
+      "condizione2": "nessuna_altra_mossa",
+      "parametro": "inverso",
+      "effetto": "capovolgi"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Lo spostamento sposta solo la carta in cima alla pila di destra, non l'intero pacchetto: la pagina dice solo che, delle due, la carta di sinistra riceve quella di destra. È la stessa scelta del gioco Perpetual Motion.",
+    "Con più pile di uguale valore, la carta più a destra va sulla pila più a sinistra che mostra quel valore: la pagina non lo precisa.",
+    "Il mazzo da 32 carte è il mazzo da 52 senza i valori 2-6 (`mazzo.senza`).",
+    "Lo scarto vale solo per quattro carte uguali in cima alle quattro pile dopo una distribuzione: la pagina le vuole arrivate con la stessa ricarica.",
+    "La distribuzione dal tallone avviene solo quando non ci sono altri spostamenti, perché la pagina fa distribuire dopo aver esaurito gli spostamenti.",
+    "Il ricaricamento posa una carta su ogni pila, anche vuota, in ordine da sinistra a destra.",
+    "Il ribaltamento: i pacchetti si raccolgono dalla quarta pila alla prima e il mazzetto si capovolge senza mescolare. Se il «quarto sul terzo» va letto in altro modo, la cima del nuovo tallone cambia.",
+    "Le smazzate sono illimitate; la partita finisce con una sconfitta se si ripete una posizione già vista, perché la pagina non dice quando si perde.",
+    "Gioco D_: nessuna scelta per il giocatore, strategia `nessuno`."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La distribuzione dal tallone avviene solo quando non ci sono altri spostamenti, perché la pagina fa distribuire dopo aver esaurito gli spostamenti.",
+      "modifiche": [
+        [
+          "m",
+          "distribuisci",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La distribuzione dal tallone avviene solo quando non ci sono altri spostamenti, perché la pagina fa distribuire dopo aver esaurito gli spostamenti.",
+          "Risposta «No»: si può distribuire in qualsiasi momento."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Gioco D_: nessuna scelta per il giocatore, strategia `nessuno`.",
+    "Il mazzo da 32 carte è il mazzo da 52 senza i valori 2-6 (`mazzo.senza`)."
+  ]
+}

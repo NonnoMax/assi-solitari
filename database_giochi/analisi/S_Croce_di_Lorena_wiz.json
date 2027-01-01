@@ -1,0 +1,293 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Croce_di_Lorena_wiz",
+    "titolo": "Croce di Lorena",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: 18 posti con una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 82 carte coperte.\n- Altre zone: 4 basi con un Asso per seme; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle dei 18 posti e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: cuori, quadri e fiori dall'Asso al Re per seme; quella di picche in salita con qualsiasi seme, dopo il Re l'Asso; le carte non tornano indietro.\n- Spostamenti: sui 18 posti non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un posto vuoto va qualsiasi carta, dal pozzo o dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: la disposizione a croce, che è solo grafica, e il limite di 65 carte sulla base di picche.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "croce",
+      "tipo": "griglia",
+      "etichetta": "Croce",
+      "pile": 18,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.0,
+        "larghezza": 0.5,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 3
+      }
+    },
+    {
+      "nome": "basi_semi",
+      "tipo": "griglia",
+      "etichetta": "Basi per seme (cuori, quadri, fiori)",
+      "pile": 3,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.75,
+        "larghezza": 0.4,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "onnivora",
+      "tipo": "pila",
+      "etichetta": "Base onnivora (Asso di picche)",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.8,
+        "y": 0.75,
+        "larghezza": 0.15,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.8,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_semi",
+      "schema": "scelte",
+      "carte": 1,
+      "coperte": "nessuna",
+      "scelte": "A:c,A:q,A:f"
+    },
+    {
+      "zona": "onnivora",
+      "schema": "scelte",
+      "carte": 1,
+      "coperte": "nessuna",
+      "scelte": "A:p"
+    },
+    {
+      "zona": "croce",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 82,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "croce_a_basi_semi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "croce",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_semi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_a_basi_semi",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_semi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "croce_a_onnivora",
+      "da": "ogni_pila(zona)",
+      "da_zona": "croce",
+      "a": "cima(zona)",
+      "a_zona": "onnivora",
+      "condizione": "costruzione",
+      "parametro": "sale,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_a_onnivora",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "cima(zona)",
+      "a_zona": "onnivora",
+      "condizione": "costruzione",
+      "parametro": "sale,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi_da_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi_da_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina testuale non riporta il disegno della croce (fig. 20): le 18 carte sono messe in una griglia di 18 posti, senza la forma a croce.",
+    "«Smazzate tre»: tallone percorso tre volte, cioè due ribaltamenti del pozzo senza rimescolare (n_round = 2), secondo la ripetizione indicata dalla pagina.",
+    "I mazzi sono due da 52 (104 carte): le tre basi per seme prendono 13 carte ciascuna (39) e la base onnivora 65, cioè cinque sequenze Asso-Re (39 + 65 = 104).",
+    "Sulla base onnivora si sale di un valore con qualsiasi seme; dopo il Re si riparte dall'Asso, per costruire le sequenze consecutive.",
+    "Le basi di cuori, quadri e fiori partono dai rispettivi Assi tolti dal mazzo; le carte di quei semi, anche del secondo mazzo, possono andare sulla base per seme oppure sulla onnivora a scelta del giocatore (da cui la strategia con look-ahead).",
+    "Le caselle vuote della croce si riempiono dal tallone e, in alternativa, dal pozzo, con priorità dopo le mosse verso le basi.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [
+    "Il disegno a croce delle 18 carte (fig. 20) e la posizione separata dell'Asso di picche.",
+    "Il limite di 65 carte sulla base onnivora (cinque sequenze complete) non è imposto."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Le caselle vuote della croce si riempiono dal tallone e, in alternativa, dal pozzo, con priorità dopo le mosse verso le basi.",
+      "modifiche": [
+        [
+          "-m",
+          "riempi_da_pozzo"
+        ]
+      ],
+      "frasi": [
+        [
+          "Le caselle vuote della croce si riempiono dal tallone e, in alternativa, dal pozzo, con priorità dopo le mosse verso le basi.",
+          "Risposta «No»: le caselle vuote della croce si riempiono solo dal tallone."
+        ]
+      ]
+    },
+    {
+      "assunzione": "«Smazzate tre»: tallone percorso tre volte, cioè due ribaltamenti del pozzo senza rimescolare (n_round = 2), secondo la ripetizione indicata dalla pagina.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 0
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«Smazzate tre»: tallone percorso tre volte, cioè due ribaltamenti del pozzo senza rimescolare (n_round = 2), secondo la ripetizione indicata dalla pagina.",
+          "Risposta «No»: un solo passaggio del tallone."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "I mazzi sono due da 52 (104 carte): le tre basi per seme prendono 13 carte ciascuna (39) e la base onnivora 65, cioè cinque sequenze Asso-Re (39 + 65 = 104).",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ]
+}

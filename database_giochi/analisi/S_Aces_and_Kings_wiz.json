@@ -1,0 +1,1535 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Aces_and_Kings_wiz",
+    "titolo": "Aces and Kings",
+    "fonte": "https://en.wikipedia.org/wiki/Aces_and_Kings",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 4 posti con una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 74 carte coperte.\n- Altre zone: due riserve da 13 carte; pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: quelle dei 4 posti, la cima delle due riserve, del pozzo e delle basi.\n- Eliminazioni: non applicabile.\n- Basi: 4 dall'Asso al Re e 4 dal Re all'Asso, di qualsiasi seme.\n- Spostamenti: la cima di una base può passare su un'altra base non vuota.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: i 4 posti si riempiono subito dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: i semi non contano, quindi il programma usa solo carte di cuori.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 8,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "su1",
+      "tipo": "basi_seme",
+      "etichetta": "Crescente 1",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "su2",
+      "tipo": "basi_seme",
+      "etichetta": "Crescente 2",
+      "posizione": {
+        "x": 0.11,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "su3",
+      "tipo": "basi_seme",
+      "etichetta": "Crescente 3",
+      "posizione": {
+        "x": 0.22,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "su4",
+      "tipo": "basi_seme",
+      "etichetta": "Crescente 4",
+      "posizione": {
+        "x": 0.33,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "giu1",
+      "tipo": "basi_seme",
+      "etichetta": "Decrescente 1",
+      "posizione": {
+        "x": 0.57,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "giu2",
+      "tipo": "basi_seme",
+      "etichetta": "Decrescente 2",
+      "posizione": {
+        "x": 0.68,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "giu3",
+      "tipo": "basi_seme",
+      "etichetta": "Decrescente 3",
+      "posizione": {
+        "x": 0.79,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "giu4",
+      "tipo": "basi_seme",
+      "etichetta": "Decrescente 4",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "riserva_sx",
+      "tipo": "pila",
+      "etichetta": "Riserva sinistra",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.33,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "riserva_dx",
+      "tipo": "pila",
+      "etichetta": "Riserva destra",
+      "posizione": {
+        "x": 0.6,
+        "y": 0.33,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.7,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.7,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 4,
+      "posizione": {
+        "x": 0.52,
+        "y": 0.7,
+        "larghezza": 0.48,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva_sx",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva_dx",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 74,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_tavolo",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riservasx_su1",
+      "da": "cima(zona)",
+      "da_zona": "riserva_sx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservasx_su2",
+      "da": "cima(zona)",
+      "da_zona": "riserva_sx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservasx_su3",
+      "da": "cima(zona)",
+      "da_zona": "riserva_sx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservasx_su4",
+      "da": "cima(zona)",
+      "da_zona": "riserva_sx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservasx_giu1",
+      "da": "cima(zona)",
+      "da_zona": "riserva_sx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservasx_giu2",
+      "da": "cima(zona)",
+      "da_zona": "riserva_sx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservasx_giu3",
+      "da": "cima(zona)",
+      "da_zona": "riserva_sx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservasx_giu4",
+      "da": "cima(zona)",
+      "da_zona": "riserva_sx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservadx_su1",
+      "da": "cima(zona)",
+      "da_zona": "riserva_dx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservadx_su2",
+      "da": "cima(zona)",
+      "da_zona": "riserva_dx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservadx_su3",
+      "da": "cima(zona)",
+      "da_zona": "riserva_dx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservadx_su4",
+      "da": "cima(zona)",
+      "da_zona": "riserva_dx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservadx_giu1",
+      "da": "cima(zona)",
+      "da_zona": "riserva_dx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservadx_giu2",
+      "da": "cima(zona)",
+      "da_zona": "riserva_dx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservadx_giu3",
+      "da": "cima(zona)",
+      "da_zona": "riserva_dx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riservadx_giu4",
+      "da": "cima(zona)",
+      "da_zona": "riserva_dx",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_su1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_su2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_su3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_su4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_giu1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_giu2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_giu3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_giu4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su1",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su2",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su3",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su4",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_giu1",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_giu2",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_giu3",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_giu4",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su1_su2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su1_su3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su1_su4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su1_giu1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su1_giu2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su1_giu3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su1_giu4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su2_su1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su2_su3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su2_su4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su2_giu1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su2_giu2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su2_giu3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su2_giu4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su3_su1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su3_su2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su3_su4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su3_giu1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su3_giu2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su3_giu3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su3_giu4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su4_su1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su4_su2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su4_su3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su4_giu1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su4_giu2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su4_giu3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su4_giu4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "su4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu1_su1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu1_su2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu1_su3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu1_su4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu1_giu2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu1_giu3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu1_giu4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu2_su1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu2_su2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu2_su3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu2_su4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu2_giu1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu2_giu3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu2_giu4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu2",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu3_su1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu3_su2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu3_su3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu3_su4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu3_giu1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu3_giu2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu3_giu4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu3",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu4",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu4_su1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su1",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu4_su2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su2",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu4_su3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su3",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu4_su4",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "su4",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu4_giu1",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu1",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu4_giu2",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu2",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "giu4_giu3",
+      "da": "base_del_seme(zona)",
+      "da_zona": "giu4",
+      "a": "base_del_seme(zona)",
+      "a_zona": "giu3",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le basi partono vuote e accolgono Assi (crescenti) e Re (decrescenti) quando diventano disponibili: la pagina dice che «iniziano» con un Asso o un Re, ma non che vengano tolti dal mazzo alla distribuzione.",
+    "Poiché nessuna regola dipende dal seme, il mazzo è simulato con 8 serie di cuori, e ognuna delle 8 basi è una zona «basi_seme» con una sola pila.",
+    "La carta in cima al pozzo si può giocare sulle basi (regola classica; la pagina nomina il pozzo ma non lo dice).",
+    "Dal tallone si gira una carta alla volta e il pozzo non si ribalta: la pagina dice solo che a tallone vuoto la partita è finita.",
+    "A tallone vuoto si possono ancora giocare le carte disponibili di pozzo, riserve e tavolo: la partita finisce quando non restano mosse.",
+    "I posti vuoti del tavolo si riempiono subito dal tallone; a tallone finito restano vuoti.",
+    "Una carta si trasferisce da una base solo su un'altra base non vuota, crescente o decrescente; spostare un Asso o un Re su una base vuota non cambierebbe nulla.",
+    "Le due riserve sono mostrate come pile di cui si gioca solo la carta in cima; la pagina non dice se le carte sotto siano visibili."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Dal tallone si gira una carta alla volta e il pozzo non si ribalta: la pagina dice solo che a tallone vuoto la partita è finita.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Dal tallone si gira una carta alla volta e il pozzo non si ribalta: la pagina dice solo che a tallone vuoto la partita è finita.",
+          "Risposta «No»: il pozzo si ribalta una volta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "I posti vuoti del tavolo si riempiono subito dal tallone; a tallone finito restano vuoti.",
+      "modifiche": [
+        [
+          "m",
+          "riempi_tavolo",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "I posti vuoti del tavolo si riempiono subito dal tallone; a tallone finito restano vuoti.",
+          "Risposta «No»: riempire i posti vuoti è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Una carta si trasferisce da una base solo su un'altra base non vuota, crescente o decrescente; spostare un Asso o un Re su una base vuota non cambierebbe nulla.",
+      "modifiche": [
+        [
+          "-m",
+          "su1_su2"
+        ],
+        [
+          "-m",
+          "su1_su3"
+        ],
+        [
+          "-m",
+          "su1_su4"
+        ],
+        [
+          "-m",
+          "su1_giu1"
+        ],
+        [
+          "-m",
+          "su1_giu2"
+        ],
+        [
+          "-m",
+          "su1_giu3"
+        ],
+        [
+          "-m",
+          "su1_giu4"
+        ],
+        [
+          "-m",
+          "su2_su1"
+        ],
+        [
+          "-m",
+          "su2_su3"
+        ],
+        [
+          "-m",
+          "su2_su4"
+        ],
+        [
+          "-m",
+          "su2_giu1"
+        ],
+        [
+          "-m",
+          "su2_giu2"
+        ],
+        [
+          "-m",
+          "su2_giu3"
+        ],
+        [
+          "-m",
+          "su2_giu4"
+        ],
+        [
+          "-m",
+          "su3_su1"
+        ],
+        [
+          "-m",
+          "su3_su2"
+        ],
+        [
+          "-m",
+          "su3_su4"
+        ],
+        [
+          "-m",
+          "su3_giu1"
+        ],
+        [
+          "-m",
+          "su3_giu2"
+        ],
+        [
+          "-m",
+          "su3_giu3"
+        ],
+        [
+          "-m",
+          "su3_giu4"
+        ],
+        [
+          "-m",
+          "su4_su1"
+        ],
+        [
+          "-m",
+          "su4_su2"
+        ],
+        [
+          "-m",
+          "su4_su3"
+        ],
+        [
+          "-m",
+          "su4_giu1"
+        ],
+        [
+          "-m",
+          "su4_giu2"
+        ],
+        [
+          "-m",
+          "su4_giu3"
+        ],
+        [
+          "-m",
+          "su4_giu4"
+        ],
+        [
+          "-m",
+          "giu1_su1"
+        ],
+        [
+          "-m",
+          "giu1_su2"
+        ],
+        [
+          "-m",
+          "giu1_su3"
+        ],
+        [
+          "-m",
+          "giu1_su4"
+        ],
+        [
+          "-m",
+          "giu1_giu2"
+        ],
+        [
+          "-m",
+          "giu1_giu3"
+        ],
+        [
+          "-m",
+          "giu1_giu4"
+        ],
+        [
+          "-m",
+          "giu2_su1"
+        ],
+        [
+          "-m",
+          "giu2_su2"
+        ],
+        [
+          "-m",
+          "giu2_su3"
+        ],
+        [
+          "-m",
+          "giu2_su4"
+        ],
+        [
+          "-m",
+          "giu2_giu1"
+        ],
+        [
+          "-m",
+          "giu2_giu3"
+        ],
+        [
+          "-m",
+          "giu2_giu4"
+        ],
+        [
+          "-m",
+          "giu3_su1"
+        ],
+        [
+          "-m",
+          "giu3_su2"
+        ],
+        [
+          "-m",
+          "giu3_su3"
+        ],
+        [
+          "-m",
+          "giu3_su4"
+        ],
+        [
+          "-m",
+          "giu3_giu1"
+        ],
+        [
+          "-m",
+          "giu3_giu2"
+        ],
+        [
+          "-m",
+          "giu3_giu4"
+        ],
+        [
+          "-m",
+          "giu4_su1"
+        ],
+        [
+          "-m",
+          "giu4_su2"
+        ],
+        [
+          "-m",
+          "giu4_su3"
+        ],
+        [
+          "-m",
+          "giu4_su4"
+        ],
+        [
+          "-m",
+          "giu4_giu1"
+        ],
+        [
+          "-m",
+          "giu4_giu2"
+        ],
+        [
+          "-m",
+          "giu4_giu3"
+        ]
+      ],
+      "frasi": [
+        [
+          "Una carta si trasferisce da una base solo su un'altra base non vuota, crescente o decrescente; spostare un Asso o un Re su una base vuota non cambierebbe nulla.",
+          "Risposta «No»: le carte delle basi non passano su altre basi."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La carta in cima al pozzo si può giocare sulle basi (regola classica; la pagina nomina il pozzo ma non lo dice).",
+      "modifiche": [
+        [
+          "-m",
+          "pozzo_su1"
+        ],
+        [
+          "-m",
+          "pozzo_su2"
+        ],
+        [
+          "-m",
+          "pozzo_su3"
+        ],
+        [
+          "-m",
+          "pozzo_su4"
+        ],
+        [
+          "-m",
+          "pozzo_giu1"
+        ],
+        [
+          "-m",
+          "pozzo_giu2"
+        ],
+        [
+          "-m",
+          "pozzo_giu3"
+        ],
+        [
+          "-m",
+          "pozzo_giu4"
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta in cima al pozzo si può giocare sulle basi (regola classica; la pagina nomina il pozzo ma non lo dice).",
+          "Risposta «No»: la cima del pozzo non va sulle basi."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Poiché nessuna regola dipende dal seme, il mazzo è simulato con 8 serie di cuori, e ognuna delle 8 basi è una zona «basi_seme» con una sola pila."
+  ]
+}

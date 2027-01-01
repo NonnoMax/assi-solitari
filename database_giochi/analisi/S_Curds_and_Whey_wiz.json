@@ -1,0 +1,132 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Curds_and_Whey_wiz",
+    "titolo": "Curds and Whey",
+    "fonte": "https://www.parlettgames.uk/patience/curdsand.html",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 13 colonne da 4 carte (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne in discesa per seme, oppure su una carta dello stesso valore.\n- Gruppi di carte: sequenze ordinate dello stesso seme, oppure carte dello stesso valore, intere o in parte.\n- Posti vuoti: in una colonna vuota va solo un Re, con le carte che si muovono con lui.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: un gruppo misto, un po' in sequenza e un po' dello stesso valore, non si sposta insieme.\n\n4. Condizione di vittoria\n- Vittoria: le colonne contengono 4 sequenze complete per seme, dal Re all'Asso.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori dalle 4 sequenze complete (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 13,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.05,
+        "larghezza": 1.0,
+        "altezza": 0.9
+      },
+      "forma": {
+        "colonne": 13,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sequenza_su_seme",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "effetto": "nessuno",
+      "parametro": "tutte",
+      "operatore": "o",
+      "condizione2": "re_su_vuota"
+    },
+    {
+      "nome": "sequenza_su_valore",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "stesso_valore",
+      "effetto": "nessuno",
+      "parametro": "tutte | ordine:scende_stesso_seme"
+    },
+    {
+      "nome": "gruppo_su_valore",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "stesso_valore",
+      "effetto": "nessuno",
+      "parametro": "tutte | ordine:stesso_valore",
+      "operatore": "o",
+      "condizione2": "re_su_vuota"
+    },
+    {
+      "nome": "gruppo_su_seme",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "effetto": "nessuno",
+      "parametro": "tutte | ordine:stesso_valore"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "fuori_serie(colonne)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Sconfitta impostata su nessuna_mossa poiché la fonte non definisce esplicitamente una condizione formale di sconfitta oltre all'impossibilità di completare le quattro sequenze."
+  ],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": [],
+  "note": [
+    "Sconfitta impostata su nessuna_mossa poiché la fonte non definisce esplicitamente una condizione formale di sconfitta oltre all'impossibilità di completare le quattro sequenze."
+  ]
+}

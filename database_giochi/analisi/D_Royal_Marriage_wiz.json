@@ -1,0 +1,144 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Royal_Marriage_wiz",
+    "titolo": "Royal Marriage",
+    "fonte": "https://en.wikipedia.org/wiki/Royal_Marriage",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo che valori o semi siano uguali.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: una fila che comincia con la Donna di cuori.\n- Carte coperte: nessuna.\n- Tallone: 51 carte coperte, con il Re di cuori in fondo.\n- Altre zone: scarti, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della fila.\n- Eliminazioni: una o due carte vicine, se si trovano fra due carte dello stesso valore o dello stesso seme.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: la fila si stringe.\n- Uso del tallone: si aggiunge una carta alla volta in fondo alla fila.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: la Donna e il Re di cuori restano vicini, senza altre carte.\n- Sconfitta: fra la Donna e il Re restano carte che non si possono eliminare.\n- Risultato: carte rimaste oltre alla Donna e al Re (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: gli sposi sono sempre quelli di cuori; ogni eliminazione possibile si fa subito.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "regina",
+      "tipo": "pila",
+      "etichetta": "Donna",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "fila",
+      "tipo": "file_aperte",
+      "etichetta": "Fila",
+      "pile": 1,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.3,
+        "larghezza": 0.85,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "regina",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "Q:c"
+    },
+    {
+      "zona": "tallone",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:c"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 50
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sposa",
+      "da": "ogni_carta(zona)",
+      "da_zona": "fila",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "tra_uguali",
+      "effetto": "obbligatoria",
+      "parametro": "regina"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila",
+      "condizione": "sempre",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_rimaste - 2"
+  },
+  "assunzioni": [
+    "La coppia reale è quella di cuori."
+  ],
+  "regole_non_esprimibili": []
+}

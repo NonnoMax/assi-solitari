@@ -1,0 +1,212 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Triangle_wiz",
+    "titolo": "Triangle (Piramide rovesciata)",
+    "fonte": "https://en.wikipedia.org/wiki/Pyramid_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante 11, Donna 12, Re 13.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: una piramide rovesciata di 7 file, da 7 carte in alto a una in basso (28 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 24 carte coperte.\n- Altre zone: posto per la carta girata e pozzo, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: quelle della piramide non coperte da carte della fila sotto, la carta girata e la cima del pozzo.\n- Eliminazioni: un Re da solo o due carte che insieme fanno 13.\n- Basi: non applicabile.\n- Spostamenti: la carta girata, se non serve, va sul pozzo.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si gira una carta alla volta, che va eliminata o messa sul pozzo prima di girare la successiva.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pescata",
+      "tipo": "pila",
+      "etichetta": "Carta pescata",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.24,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "eliminate",
+      "tipo": "scarti",
+      "etichetta": "Carte eliminate",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    },
+    {
+      "nome": "piramide",
+      "tipo": "griglia",
+      "pile": 28,
+      "etichetta": "Piramide rovesciata",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.2,
+        "larghezza": 0.8,
+        "altezza": 0.8
+      },
+      "disposizione": "celle:0,0;1,0;2,0;3,0;4,0;5,0;6,0;0.5,0.5;1.5,0.5;2.5,0.5;3.5,0.5;4.5,0.5;5.5,0.5;1,1;2,1;3,1;4,1;5,1;1.5,1.5;2.5,1.5;3.5,1.5;4.5,1.5;2,2;3,2;4,2;2.5,2.5;3.5,2.5;3,3"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "piramide",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re_piramide",
+      "da": "ogni_pila(zona)",
+      "da_zona": "piramide",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "valori_elenco",
+      "parametro": "K | rovesciata:piramide",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_pescata",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia",
+      "da": "coppia(zona)",
+      "da_zona": "piramide,pescata,pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "somma_target",
+      "parametro": "13 | rovesciata:piramide",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "scarta",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "pescata",
+      "condizione": "zona_vuota",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice solo che la distribuzione iniziale è una piramide rovesciata e rimanda a un sito esterno, non consultato. Tutte le altre regole sono quelle della Piramide base descritta nella sezione «Rules».",
+    "«Rovesciata» è intesa come file da 7, 6, 5, 4, 3, 2 e 1 carte dall'alto, ognuna sovrapposta alla precedente, con la sola punta libera all'inizio. Se si capovolgesse solo il disegno, lasciando libere le 7 carte della fila lunga, il gioco coinciderebbe con la Piramide.",
+    "Vittoria: la pagina dà il punteggio come carte rimaste nella piramide (0 = perfetto), ma dice anche che per vincere vanno eliminate tutte le carte, comprese quelle del tallone. Si è scelta la seconda regola, e il risultato conta tutte le carte non eliminate.",
+    "Il tallone si scorre una volta sola: i giri supplementari compaiono solo come varianti (Par Pyramid ne concede due).",
+    "Si eliminano solo carte completamente libere: non si può abbinare una carta a quella che essa stessa copre, cosa ammessa solo da alcune varianti.",
+    "La carta appena pescata ha un posto suo, per poterla abbinare alla cima del pozzo; se non si usa, passa nel pozzo.",
+    "Mazzo da 52 carte con somma 13; il mazzo spagnolo da 48 carte con somma 12 non è considerato.",
+    "La piramide rovesciata è disegnata come una griglia: le file sono di 7, 6, 5… carte, una di seguito all'altra."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La piramide rovesciata è disegnata come una griglia: le file sono di 7, 6, 5… carte, una di seguito all'altra."
+  ]
+}

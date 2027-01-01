@@ -1,0 +1,337 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Braid_wiz",
+    "titolo": "Braid",
+    "fonte": "https://www.bvssolitaire.com/rules/braid.htm",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: 12 posti da una carta: 4 riforniti dalla treccia e 8 di appoggio.\n- Carte coperte: nessuna.\n- Tallone: 71 carte coperte.\n- Altre zone: treccia di 20 carte; 8 basi, la prima con una carta che dà il valore di partenza a tutte; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle dei 12 posti, l'ultima della treccia e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sui 12 posti non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: i 4 posti della treccia si riempiono subito con la sua ultima carta, gli altri con la cima del pozzo; finita la treccia, il pozzo riempie tutti.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il verso delle basi è sempre in salita.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi_a",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (prima serie)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.8
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "treccia",
+      "tipo": "pila",
+      "etichetta": "Treccia",
+      "posizione": {
+        "x": 0.42,
+        "y": 0.0,
+        "larghezza": 0.14,
+        "altezza": 0.75
+      }
+    },
+    {
+      "nome": "basi_b",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (seconda serie)",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.8
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.37,
+        "y": 0.8,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.52,
+        "y": 0.8,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "campi",
+      "tipo": "griglia",
+      "etichetta": "Campi della treccia",
+      "pile": 4,
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.22,
+        "altezza": 0.38
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "celle",
+      "tipo": "griglia",
+      "etichetta": "Campi di appoggio",
+      "pile": 8,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.22,
+        "altezza": 0.78
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "treccia",
+      "schema": "n_carte",
+      "carte": 20,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "campi",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "celle",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_a",
+      "schema": "prima_carta",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 71,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "treccia_base_a",
+      "da": "cima(zona)",
+      "da_zona": "treccia",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "treccia_base_b",
+      "da": "cima(zona)",
+      "da_zona": "treccia",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "campo_base_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "campi",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "campo_base_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "campi",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "cella_base_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "cella_base_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_a",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_b",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "treccia_campo",
+      "da": "cima(zona)",
+      "da_zona": "treccia",
+      "a": "ogni_pila(zona)",
+      "a_zona": "campi",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "pozzo_campo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "campi",
+      "condizione": "zona_vuota",
+      "parametro": "| vuote:treccia",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_cella",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "I 12 posti della fonte sono divisi in 4 riforniti dalla treccia e 8 dal pozzo, come nel «Braid» di PySol FC (che permette anche di scegliere il verso in discesa: qui le basi salgono soltanto).",
+    "Finita la treccia, i suoi campi si riempiono dal pozzo."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Finita la treccia, i suoi campi si riempiono dal pozzo.",
+      "modifiche": [
+        [
+          "q",
+          "pozzo_campo",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Finita la treccia, i suoi campi si riempiono dal pozzo.",
+          "Risposta «No»: finita la treccia, i suoi campi accettano la carta del pozzo come mossa obbligata."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "I 12 posti della fonte sono divisi in 4 riforniti dalla treccia e 8 dal pozzo, come nel «Braid» di PySol FC (che permette anche di scegliere il verso in discesa: qui le basi salgono soltanto)."
+  ]
+}

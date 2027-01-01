@@ -1,0 +1,383 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Heads_and_Tails_wiz",
+    "titolo": "Heads and Tails",
+    "fonte": "https://en.wikipedia.org/wiki/Heads_and_Tails_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 teste da una carta (8 in tutto), 8 mazzetti di riserva da 11 carte (88 in tutto) e 8 code da una carta (8 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni pila di riserva.\n- Tallone: non applicabile.\n- Altre zone: 8 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni testa e di ogni coda.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sulle teste e sulle code su una carta dello stesso seme che vale uno in più o in meno.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: una testa o una coda vuota si riempie subito con la cima del mazzetto della sua colonna; se è vuoto, con quella del primo mazzetto non vuoto a sinistra.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; la riserva serve solo a riempire i posti vuoti.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "crescenti",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.46,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "decrescenti",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti",
+      "posizione": {
+        "x": 0.54,
+        "y": 0.0,
+        "larghezza": 0.46,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "teste",
+      "tipo": "colonne",
+      "etichetta": "Teste",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.21,
+        "larghezza": 1.0,
+        "altezza": 0.28
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserve",
+      "tipo": "griglia",
+      "etichetta": "Riserve",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.51,
+        "larghezza": 1.0,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "code",
+      "tipo": "colonne",
+      "etichetta": "Code",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.72,
+        "larghezza": 1.0,
+        "altezza": 0.28
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "teste",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserve",
+      "schema": "per_pila",
+      "carte": 11,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "code",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_teste",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserve",
+      "a": "ogni_pila(zona)",
+      "a_zona": "teste",
+      "condizione": "zona_vuota",
+      "parametro": "| riserva_vicina:riserve",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_code",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserve",
+      "a": "ogni_pila(zona)",
+      "a_zona": "code",
+      "condizione": "zona_vuota",
+      "parametro": "| riserva_vicina:riserve",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "teste_crescenti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "teste",
+      "a": "base_del_seme(zona)",
+      "a_zona": "crescenti",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "code_crescenti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "code",
+      "a": "base_del_seme(zona)",
+      "a_zona": "crescenti",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "teste_decrescenti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "teste",
+      "a": "base_del_seme(zona)",
+      "a_zona": "decrescenti",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "code_decrescenti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "code",
+      "a": "base_del_seme(zona)",
+      "a_zona": "decrescenti",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "teste_teste",
+      "da": "ogni_pila(zona)",
+      "da_zona": "teste",
+      "a": "ogni_pila(zona)",
+      "a_zona": "teste",
+      "condizione": "adiacente_rango",
+      "operatore": "e",
+      "condizione2": "stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "teste_code",
+      "da": "ogni_pila(zona)",
+      "da_zona": "teste",
+      "a": "ogni_pila(zona)",
+      "a_zona": "code",
+      "condizione": "adiacente_rango",
+      "operatore": "e",
+      "condizione2": "stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "code_teste",
+      "da": "ogni_pila(zona)",
+      "da_zona": "code",
+      "a": "ogni_pila(zona)",
+      "a_zona": "teste",
+      "condizione": "adiacente_rango",
+      "operatore": "e",
+      "condizione2": "stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "code_code",
+      "da": "ogni_pila(zona)",
+      "da_zona": "code",
+      "a": "ogni_pila(zona)",
+      "a_zona": "code",
+      "condizione": "adiacente_rango",
+      "operatore": "e",
+      "condizione2": "stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Un buco si può riempire dalla cima di un qualsiasi mazzetto di riserva. Il gioco vero impone il mazzetto della stessa colonna; l'approssimazione dà più scelta e rende il gioco più facile.",
+    "Se il mazzetto della colonna è vuoto la pagina riporta due regole: il mazzetto subito a sinistra (Solsuite, BVS Solitaire Collection) oppure un qualsiasi altro mazzetto (Pretty Good Solitaire). L'analisi è compatibile con la seconda.",
+    "Il riempimento dei buchi è obbligatorio e immediato: la pagina dice che il buco «è riempito» dalla riserva.",
+    "Nei mazzetti di riserva è scoperta solo la carta in cima: la pagina non lo dice.",
+    "Le basi partono vuote e Assi e Re vi si portano quando diventano disponibili, come suggerisce l'obiettivo di «liberare» un Asso e un Re per seme.",
+    "Si sposta una sola carta alla volta tra le pile di Teste e Code: la pagina non parla di spostare sequenze.",
+    "Le carte già sulle basi non tornano in gioco e non passano da una base all'altra: la pagina non lo prevede.",
+    "Quando tutta la riserva è finita i posti vuoti restano vuoti.",
+    "Sconfitta quando non ci sono più mosse (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si sposta una sola carta alla volta tra le pile di Teste e Code: la pagina non parla di spostare sequenze.",
+      "modifiche": [
+        [
+          "m",
+          "teste_teste",
+          {
+            "da": "sequenza(zona)"
+          }
+        ],
+        [
+          "m",
+          "code_code",
+          {
+            "da": "sequenza(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si sposta una sola carta alla volta tra le pile di Teste e Code: la pagina non parla di spostare sequenze.",
+          "Risposta «No»: si spostano anche intere sequenze ordinate."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il riempimento dei buchi è obbligatorio e immediato: la pagina dice che il buco «è riempito» dalla riserva.",
+      "modifiche": [
+        [
+          "m",
+          "riempi_teste",
+          {
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "m",
+          "riempi_code",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento dei buchi è obbligatorio e immediato: la pagina dice che il buco «è riempito» dalla riserva.",
+          "Risposta «No»: riempire i buchi è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte già sulle basi non tornano in gioco e non passano da una base all'altra: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "teste_teste",
+          "teste_teste_riporta_su",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "crescenti"
+          }
+        ],
+        [
+          "cp",
+          "teste_teste",
+          "teste_teste_riporta_giu",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "decrescenti"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non tornano in gioco e non passano da una base all'altra: la pagina non lo prevede.",
+          "Risposta «No»: le carte delle basi possono tornare in gioco."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Nei mazzetti di riserva è scoperta solo la carta in cima: la pagina non lo dice.",
+      "modifiche": [
+        [
+          "d",
+          "riserve",
+          {
+            "coperte": "nessuna"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Nei mazzetti di riserva è scoperta solo la carta in cima: la pagina non lo dice.",
+          "Risposta «No»: tutte le carte dei mazzetti di riserva sono scoperte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta quando non ci sono più mosse (la pagina non la definisce)."
+  ]
+}

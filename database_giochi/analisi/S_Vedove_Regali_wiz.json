@@ -1,0 +1,171 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Vedove_Regali_wiz",
+    "titolo": "Vedove Regali",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 pacchetti, da 10 a 3 carte (52 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni pacchetto.\n- Tallone: non applicabile.\n- Altre zone: 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pacchetto; nel primo pacchetto tutte.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui pacchetti in discesa per seme.\n- Gruppi di carte: solo dal primo pacchetto: una carta qualsiasi con tutte quelle che ha sopra, anche non in ordine.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: un Re scoperto in cima a un pacchetto va in fondo al pacchetto; la carta coperta che resta in cima a un pacchetto si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: dagli altri pacchetti si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (Assi)",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pacchetti",
+      "tipo": "colonne",
+      "etichetta": "Pacchetti",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "pacchetti",
+      "schema": "quante",
+      "carte": 52,
+      "coperte": "tranne_ultima",
+      "scelte": "10,9,8,7,6,5,4,3"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pacchetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "| re_in_fondo:pacchetti",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pacchetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pacchetti",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme | re_in_fondo:pacchetti",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "scava_primo",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "pacchetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pacchetti",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme | re_in_fondo:pacchetti, posti:1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il testo della pagina è incompleto (OCR rovinato): l'ultimo passo, cioè la ricerca nel primo pacchetto di una carta che prosegua una discesa, è ricostruito come lo spostamento di una carta con tutte quelle che la coprono, verso un altro pacchetto, con costruzione discendente per seme.",
+    "La pagina dice «dieci mazzetti» ma lo schieramento ne ha otto (10+9+8+7+6+5+4+3 = 52): si usano otto pacchetti.",
+    "Si assume che di ogni pacchetto sia scoperta solo la carta in cima e che le carte scorse nel primo pacchetto si scoprano scorrendole; il formato le tiene coperte finché non restano in cima.",
+    "Una pila vuota non accetta carte (la casella resa libera non si può riutilizzare): le mosse sui pacchetti non hanno la condizione «zona_vuota».",
+    "Sulle basi un Asso apre la casella del suo seme, poi si sale per seme fino al Re.",
+    "La sconfitta non è definita dalla pagina: si usa «nessuna_mossa».",
+    "La posizione delle zone sul tavolo è scelta a piacere (basi in alto, pacchetti in fila sotto).",
+    "Un Re scoperto in cima a un mazzetto, alla distribuzione o durante la partita, va in fondo al mazzetto (vincolo re_in_fondo); si scorre solo il primo mazzetto (vincolo posti:1)."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Una pila vuota non accetta carte (la casella resa libera non si può riutilizzare): le mosse sui pacchetti non hanno la condizione «zona_vuota».",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "colonna_colonna_vuota",
+          {
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una pila vuota non accetta carte (la casella resa libera non si può riutilizzare): le mosse sui pacchetti non hanno la condizione «zona_vuota».",
+          "Risposta «No»: una casella resa libera accetta qualsiasi carta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La posizione delle zone sul tavolo è scelta a piacere (basi in alto, pacchetti in fila sotto).",
+    "La sconfitta non è definita dalla pagina: si usa «nessuna_mossa»."
+  ]
+}

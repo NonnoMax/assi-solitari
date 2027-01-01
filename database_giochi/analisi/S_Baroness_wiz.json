@@ -1,0 +1,241 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Baroness_wiz",
+    "titolo": "Baroness",
+    "fonte": "https://en.wikipedia.org/wiki/Baroness_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (1) al Re (13).\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 5 pile da una carta (5 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 47 carte coperte.\n- Altre zone: due posti per le ultime carte e scarti, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila e le ultime due carte del tallone, quando sono uscite.\n- Eliminazioni: i Re da soli; due carte giocabili che insieme fanno 13.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: ricevono una carta solo alla distribuzione successiva.\n- Uso del tallone: quando non c'è più niente da eliminare si dà una carta a ogni pila, anche se è vuota; le ultime 2 vanno nei due posti a parte.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si distribuisce solo quando non c'è più niente da eliminare.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    },
+    {
+      "nome": "scartate",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.86,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Pile",
+      "pile": 5,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.68,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "grazia",
+      "tipo": "griglia",
+      "etichetta": "Ultime due carte",
+      "pile": 2,
+      "posizione": {
+        "x": 0.72,
+        "y": 0.3,
+        "larghezza": 0.27,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 47,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re_pile",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "scartate",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_ultime",
+      "da": "ogni_pila(zona)",
+      "da_zona": "grazia",
+      "a": "fuori_gioco",
+      "a_zona": "scartate",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia_13",
+      "da": "coppia(zona)",
+      "da_zona": "colonne,grazia",
+      "a": "fuori_gioco",
+      "a_zona": "scartate",
+      "condizione": "somma_target",
+      "parametro": "13",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "per_pila:1,lascia:2",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ultime_carte",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "grazia",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "ultime:2",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "I Re si scartano da soli durante il gioco, come nelle versioni più recenti; nelle regole più antiche si tolgono dal mazzo all'inizio.",
+    "Le ultime 2 carte vanno in due posti a parte in fondo alla fila (versione di Arnold); le regole originali non lo dicono e lasciano intendere che vadano sulle prime due pile.",
+    "Si distribuisce solo quando non c'è più nulla da scartare: la pagina dice di farlo dopo aver fatto tutti gli scarti possibili.",
+    "Una pila vuota non si riempie con carte spostate: riceve una carta solo alla distribuzione successiva. Le ultime due carte non vengono spostate sulle pile.",
+    "Non si usano le varianti di Keller (6 o 7 pile, spostamenti negli spazi vuoti, coppia con la carta sottostante).",
+    "Sconfitta: tallone finito e nessuno scarto possibile (la pagina definisce solo la vittoria)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si distribuisce solo quando non c'è più nulla da scartare: la pagina dice di farlo dopo aver fatto tutti gli scarti possibili.",
+      "modifiche": [
+        [
+          "q",
+          "distribuisci",
+          "scelta"
+        ],
+        [
+          "q",
+          "ultime_carte",
+          "scelta"
+        ]
+      ],
+      "frasi": [
+        [
+          "Si distribuisce solo quando non c'è più nulla da scartare: la pagina dice di farlo dopo aver fatto tutti gli scarti possibili.",
+          "Risposta «No»: si può distribuire in qualsiasi momento."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Una pila vuota non si riempie con carte spostate: riceve una carta solo alla distribuzione successiva. Le ultime due carte non vengono spostate sulle pile.",
+      "modifiche": [
+        [
+          "cp",
+          "re_pile",
+          "re_pile_riempi",
+          {
+            "a": "ogni_pila(zona)",
+            "a_zona": "colonne",
+            "condizione": "zona_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una pila vuota non si riempie con carte spostate: riceve una carta solo alla distribuzione successiva. Le ultime due carte non vengono spostate sulle pile.",
+          "Risposta «No»: una pila vuota accetta la cima di un'altra pila."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: tallone finito e nessuno scarto possibile (la pagina definisce solo la vittoria)."
+  ]
+}

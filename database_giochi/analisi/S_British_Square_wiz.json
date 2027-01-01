@@ -1,0 +1,340 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_British_Square_wiz",
+    "titolo": "British Square",
+    "fonte": "https://en.wikipedia.org/wiki/British_Square_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 16 pile da una carta, in quadrato 4×4.\n- Carte coperte: nessuna.\n- Tallone: 88 carte coperte.\n- Altre zone: pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e poi, sullo stesso seme, dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sulle pile per seme, in salita o in discesa: il verso scelto con la seconda carta resta quello della pila.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila vuota va qualsiasi carta, dal pozzo o dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; la serie dal Re all'Asso comincia solo quando quella dello stesso seme è arrivata al Re.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi in salita",
+      "posizione": {
+        "x": 0.35,
+        "y": 0.0,
+        "larghezza": 0.3,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi in discesa",
+      "posizione": {
+        "x": 0.69,
+        "y": 0.0,
+        "larghezza": 0.3,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Quadrato",
+      "pile": 16,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.25,
+        "larghezza": 0.6,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 88,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tavolo_base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_su",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "| dopo_completa:basi_su",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_giu",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "| dopo_completa:basi_su",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_vuota",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_vuota",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_scende",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| verso_fisso",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_sale",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| verso_fisso",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_scende",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| verso_fisso",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_sale",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| verso_fisso",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Tavolo di 16 pile da una carta in un quadrato 4×4 (regola americana). La pagina riporta anche una versione con 4 colonne da 4 carte.",
+    "Ogni base riceve 26 carte, prima dall'Asso al Re e poi dal Re all'Asso. È rappresentata con due gruppi di basi per seme, in salita e in discesa.",
+    "Le pile vuote si riempiono solo con la carta in cima al pozzo o al tallone, non con carte di altre pile. Il giocatore sceglie quale delle due e quando.",
+    "La carta girata dal tallone va nel pozzo e la cima del pozzo resta giocabile.",
+    "Si può pescare anche se ci sono altre mosse; nella priorità delle regole la pescata viene per ultima.",
+    "Le carte sulle basi non tornano sul tavolo (la pagina non lo prevede).",
+    "Sconfitta quando il tallone è finito e non ci sono più mosse."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le pile vuote si riempiono solo con la carta in cima al pozzo o al tallone, non con carte di altre pile. Il giocatore sceglie quale delle due e quando.",
+      "modifiche": [
+        [
+          "cp",
+          "tavolo_scende",
+          "tavolo_scende_vuota",
+          {
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le pile vuote si riempiono solo con la carta in cima al pozzo o al tallone, non con carte di altre pile. Il giocatore sceglie quale delle due e quando.",
+          "Risposta «No»: le pile vuote accettano anche le carte di altre pile."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si può pescare anche se ci sono altre mosse; nella priorità delle regole la pescata viene per ultima.",
+      "modifiche": [
+        [
+          "q",
+          "pesca",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Si può pescare anche se ci sono altre mosse; nella priorità delle regole la pescata viene per ultima.",
+          "Risposta «No»: si pesca solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non tornano sul tavolo (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "tavolo_scende",
+          "tavolo_scende_riporta_su",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_su",
+            "param": ""
+          }
+        ],
+        [
+          "cp",
+          "tavolo_sale",
+          "tavolo_sale_riporta_giu",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_giu",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sul tavolo (la pagina non lo prevede).",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La carta girata dal tallone va nel pozzo e la cima del pozzo resta giocabile.",
+    "Ogni base riceve 26 carte, prima dall'Asso al Re e poi dal Re all'Asso. È rappresentata con due gruppi di basi per seme, in salita e in discesa.",
+    "Sconfitta quando il tallone è finito e non ci sono più mosse.",
+    "Tavolo di 16 pile da una carta in un quadrato 4×4 (regola americana). La pagina riporta anche una versione con 4 colonne da 4 carte."
+  ]
+}

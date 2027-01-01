@@ -1,0 +1,256 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Queen_of_Italy_wiz",
+    "titolo": "Queen of Italy (Terrace)",
+    "fonte": "https://en.wikipedia.org/wiki/Queen_of_Italy",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 9 pile da una carta (9 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 84 carte coperte.\n- Altre zone: riserva di 11 carte; pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila, la cima della riserva e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: 8, in salita a colori alterni fino a 13 carte, dal valore della prima carta portata su una base; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle pile in discesa a colori alterni.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: una pila vuota si riempie subito dal tallone o, se è finito, con la cima del pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: la prima base si apre con una carta delle pile, scelta dal giocatore; la riserva dà carte solo alle basi.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; la carta che apre la prima base si sceglie con le 9 pile già distribuite.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.13,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0,
+        "y": 0.3,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "tableau",
+      "tipo": "colonne",
+      "etichetta": "Tableau",
+      "pile": 9,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.3,
+        "larghezza": 0.85,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 9,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "pile": 8,
+      "etichetta": "Basi",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.28,
+        "y": 0,
+        "larghezza": 0.72,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 11
+    },
+    {
+      "zona": "tableau",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 84
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_da_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "zona_vuota",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_da_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "zona_vuota",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "prima_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "valore_delle_basi",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tableau_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,colori_alterni,giro,massimo:13"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,colori_alterni,giro,massimo:13"
+    },
+    {
+      "nome": "riserva_apre",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "valore_basi_avviate",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,colori_alterni,giro,massimo:13"
+    },
+    {
+      "nome": "pozzo_apre",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "valore_basi_avviate",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tableau_tableau",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,colori_alterni"
+    },
+    {
+      "nome": "pozzo_tableau",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,colori_alterni"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "1"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,pozzo,riserva,tableau)"
+  },
+  "assunzioni": [
+    "Si utilizzano 8 basi, una per ciascuna combinazione di seme e mazzo: la pagina non specifica esplicitamente il numero delle basi.",
+    "Il tableau viene rappresentato con 9 pile, corrispondenti alle 4 carte iniziali e alle 5 aggiunte successivamente.",
+    "La strategia è impostata su lookahead_regole perché il giocatore può scegliere tra diverse mosse sul tableau e diverse basi.",
+    "La sconfitta è rappresentata con nessuna_mossa, come approssimazione della condizione descritta nella pagina.",
+    "La carta che avvia la prima base si sceglie tra quelle scoperte del tableau, con tutte le 9 già distribuite."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Il tableau viene rappresentato con 9 pile, corrispondenti alle 4 carte iniziali e alle 5 aggiunte successivamente.",
+    "La sconfitta è rappresentata con nessuna_mossa, come approssimazione della condizione descritta nella pagina.",
+    "La strategia è impostata su lookahead_regole perché il giocatore può scegliere tra diverse mosse sul tableau e diverse basi.",
+    "Si utilizzano 8 basi, una per ciascuna combinazione di seme e mazzo: la pagina non specifica esplicitamente il numero delle basi."
+  ]
+}

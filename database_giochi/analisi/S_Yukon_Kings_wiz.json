@@ -1,0 +1,102 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Yukon_Kings_wiz",
+    "titolo": "Yukon Kings",
+    "fonte": "https://pysolfc.sourceforge.io/doc/rules/yukonkings.html",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne: una da 1 carta e sei da 6 a 11 carte (52 in tutto).\n- Carte coperte: da 1 a 6 nelle colonne dalla seconda alla settima.\n- Tallone: non applicabile.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle scoperte.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: una carta scoperta con tutte quelle che ha sopra, anche non in ordine.\n- Posti vuoti: in una colonna vuota va solo un Re, con le carte che ha sopra.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la carta coperta che resta in cima a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le colonne contengono 4 sequenze complete a colori alterni, dal Re all'Asso.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori dalle 4 sequenze complete (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.05,
+        "larghezza": 1.0,
+        "altezza": 0.9
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "quante",
+      "carte": 1,
+      "scelte": "0,1,2,3,4,5,6",
+      "coperte": "tutte"
+    },
+    {
+      "zona": "colonne",
+      "schema": "quante",
+      "carte": 1,
+      "scelte": "1,5,5,5,5,5,5",
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "gruppo_su_colonna",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "fuori_serie(colonne:colori_alterni)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": []
+}

@@ -1,0 +1,197 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Knockout_wiz",
+    "titolo": "Knockout (Hope Deferred)",
+    "fonte": "https://en.wikipedia.org/wiki/Hope_Deferred",
+    "descrizione": "1. Tipo mazzo\n- Carte: 32, un mazzo da 52 senza le carte dal 2 al 6.\n- Ordine dei valori: contano solo i semi.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 3 posti in fila, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 29 carte coperte.\n- Altre zone: carte messe da parte e fiori eliminati, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della fila.\n- Eliminazioni: ogni carta di fiori.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito dal tallone.\n- Uso del tallone: quando nella fila non ci sono fiori, le tre carte si mettono da parte e se ne danno altre tre: cinque gruppi per giro.\n- Giri del tallone: tre: a fine giro si mescolano tutte le carte tranne i fiori eliminati.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: gli 8 fiori sono tutti eliminati.\n- Sconfitta: il terzo giro è finito e manca qualche fiore.\n- Risultato: fiori non eliminati (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "senza": "2,3,4,5,6"
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.05,
+        "larghezza": 0.14,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "riga",
+      "tipo": "griglia",
+      "etichetta": "Fila",
+      "pile": 3,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.4,
+        "larghezza": 0.5,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "da_parte",
+      "tipo": "pila",
+      "etichetta": "Carte messe da parte",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.65,
+        "larghezza": 0.14,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "eliminati",
+      "tipo": "scarti",
+      "etichetta": "Fiori eliminati",
+      "posizione": {
+        "x": 0.84,
+        "y": 0.05,
+        "larghezza": 0.14,
+        "altezza": 0.3
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riga",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 29,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "elimina_fiore",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga",
+      "a": "fuori_gioco",
+      "a_zona": "eliminati",
+      "condizione": "sempre",
+      "effetto": "obbligatoria",
+      "parametro": "| semi:f"
+    },
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "metti_da_parte",
+      "da": "tutta(zona)",
+      "da_zona": "riga",
+      "a": "cima(zona)",
+      "a_zona": "da_parte",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "| volte:4"
+    },
+    {
+      "nome": "rimescola",
+      "da": "tutta(zona)",
+      "da_zona": "da_parte,riga,tallone",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "nessuna_altra_mossa",
+      "effetto": "mescola",
+      "parametro": "| volte:2, azzera:metti_da_parte"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Fiori non eliminati",
+    "asse_y": "Frequenza",
+    "risultato": "carte_rimaste - 24",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La richiesta colloca Knockout nella sezione «Variants», ma la pagina lo descrive sotto «Rules», come altro nome di Hope Deferred. Si è analizzato Knockout/Hope Deferred, non le varianti Abandon Hope e Herz zu Herz né l'originale Hope.",
+    "Il rimpiazzo di un fiore eliminato è immediato e vale anche per i fiori usciti come rimpiazzo.",
+    "Le 3 carte rimaste in fila vengono messe da parte prima del gruppo successivo e tornano nel mazzo al rimescolamento di fine giro. La pagina non dice dove vadano.",
+    "Ogni giro, compreso il terzo, ha 5 gruppi di 3 carte. Per l'originale Hope la pagina dice solo che nel terzo passaggio si distribuiscono gruppi di tre, senza ripetere il numero.",
+    "Al rimescolamento si riuniscono il resto del tallone, le carte messe da parte e quelle scoperte; restano fuori solo i fiori eliminati."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il rimpiazzo di un fiore eliminato è immediato e vale anche per i fiori usciti come rimpiazzo.",
+      "modifiche": [
+        [
+          "m",
+          "riempi",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il rimpiazzo di un fiore eliminato è immediato e vale anche per i fiori usciti come rimpiazzo.",
+          "Risposta «No»: il rimpiazzo del fiore eliminato è facoltativo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Al rimescolamento si riuniscono il resto del tallone, le carte messe da parte e quelle scoperte; restano fuori solo i fiori eliminati.",
+    "La richiesta colloca Knockout nella sezione «Variants», ma la pagina lo descrive sotto «Rules», come altro nome di Hope Deferred. Si è analizzato Knockout/Hope Deferred, non le varianti Abandon Hope e Herz zu Herz né l'originale Hope."
+  ]
+}

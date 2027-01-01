@@ -1,0 +1,228 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Apophis_wiz",
+    "titolo": "Apophis",
+    "fonte": "https://en.wikipedia.org/wiki/Pyramid_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (1) al Re (13).\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: una piramide di 7 file, da 1 a 7 carte (28 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 24 carte coperte.\n- Altre zone: 3 pozzi e carte eliminate, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: quelle della piramide non coperte da carte della fila sotto, e la cima dei tre pozzi.\n- Eliminazioni: i Re da soli; due carte giocabili che insieme fanno 13.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si dà una carta scoperta a ogni pozzo.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: due carte della piramide, di cui una copre l'altra, non si eliminano insieme.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzi",
+      "tipo": "griglia",
+      "etichetta": "Pozzi",
+      "pile": 3,
+      "posizione": {
+        "x": 0.13,
+        "y": 0.0,
+        "larghezza": 0.32,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "eliminate",
+      "tipo": "scarti",
+      "etichetta": "Carte eliminate",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "piramide",
+      "tipo": "piramide",
+      "etichetta": "Piramide",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.26,
+        "larghezza": 0.9,
+        "altezza": 0.74
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.6,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "piramide",
+      "schema": "piramide",
+      "carte": 7,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re_piramide",
+      "da": "esposta(zona)",
+      "da_zona": "piramide",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_pozzo",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia_13",
+      "da": "coppia(zona)",
+      "da_zona": "piramide,pozzi",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "somma_target",
+      "parametro": "13",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pozzi",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice solo «tre pozzi invece di uno»: si è deciso che ogni pescata distribuisce tre carte scoperte, una su ciascun pozzo (versione consueta di Apophis), e non una carta alla volta su un pozzo a scelta.",
+    "Nessun ridare: il tallone si usa una volta sola, come nel gioco base. La pagina non ne prevede per Apophis; i ridare sono citati come varianti a parte.",
+    "Le carte in cima ai tre pozzi sono tutte libere e si possono accoppiare tra loro o con le carte libere della piramide.",
+    "La carta in cima al tallone non è giocabile prima di essere distribuita sui pozzi.",
+    "Vittoria come nel gioco base descritto dalla pagina: vanno eliminate tutte le carte, anche quelle di tallone e pozzi, non solo la piramide. Il risultato conta quindi tutte le carte non eliminate, mentre la pagina per il punteggio conta quelle rimaste nella piramide.",
+    "Per accoppiare due carte della piramide devono essere entrambe già libere: non si elimina una carta insieme a quella che copre.",
+    "Mazzo da 52 carte; la variante con il mazzo spagnolo da 48 non è considerata.",
+    "Le eliminazioni non sono obbligatorie: si può distribuire dal tallone anche se ci sono coppie disponibili."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Nessun ridare: il tallone si usa una volta sola, come nel gioco base. La pagina non ne prevede per Apophis; i ridare sono citati come varianti a parte.",
+      "modifiche": [
+        [
+          "cp",
+          "distribuisci",
+          "distribuisci_ridai",
+          {
+            "da": "tutta(zona)",
+            "da_zona": "pozzi",
+            "a": "pozzo",
+            "a_zona": "tallone",
+            "condizione": "tallone_vuoto",
+            "effetto": "capovolgi"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Nessun ridare: il tallone si usa una volta sola, come nel gioco base. La pagina non ne prevede per Apophis; i ridare sono citati come varianti a parte.",
+          "Risposta «No»: il pozzo si ridà una volta (ribaltando i tre pozzi)."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le eliminazioni non sono obbligatorie: si può distribuire dal tallone anche se ci sono coppie disponibili.",
+      "modifiche": [
+        [
+          "q",
+          "distribuisci",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Le eliminazioni non sono obbligatorie: si può distribuire dal tallone anche se ci sono coppie disponibili.",
+          "Risposta «No»: le eliminazioni hanno la precedenza sulla distribuzione."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La carta in cima al tallone non è giocabile prima di essere distribuita sui pozzi.",
+    "Mazzo da 52 carte; la variante con il mazzo spagnolo da 48 non è considerata.",
+    "Vittoria come nel gioco base descritto dalla pagina: vanno eliminate tutte le carte, anche quelle di tallone e pozzi, non solo la piramide. Il risultato conta quindi tutte le carte non eliminate, mentre la pagina per il punteggio conta quelle rimaste nella piramide."
+  ]
+}

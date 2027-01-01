@@ -1,0 +1,151 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Biscione_wiz",
+    "titolo": "Biscione",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 32, un mazzo da 52 senza le carte dal 2 al 6.\n- Ordine dei valori: conta solo che valori o semi siano uguali.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: una fila a serpentina, vuota all'inizio.\n- Carte coperte: tutto il mazzo.\n- Tallone: tutto il mazzo.\n- Altre zone: carte eliminate, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della fila.\n- Eliminazioni: una carta che sta fra due vicine dello stesso seme o valore.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: la fila si stringe.\n- Uso del tallone: si aggiunge una carta alla volta in fondo alla fila.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: finito il tallone, nella fila restano 7 carte o meno.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste oltre le 7 (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: quando ci sono più eliminazioni possibili il giocatore sceglie; l'eliminazione viene prima di una nuova carta.\n- Regole non applicate: la variante in cui la carta di mezzo si sovrappone alla prima, formando pacchetti.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "senza": "2,3,4,5,6"
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Carte eliminate",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.0,
+        "larghezza": 0.13,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "banco",
+      "tipo": "file_aperte",
+      "etichetta": "Banco (serpentina)",
+      "pile": 1,
+      "disposizione": "serpente",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 32,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "elimina",
+      "da": "ogni_carta(zona)",
+      "da_zona": "banco",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "seme_o_valore",
+      "parametro": "+2m",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "banco",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "7"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_rimaste - 7"
+  },
+  "assunzioni": [
+    "Mazzo base da 32 carte (picchetto), reso con 52 carte senza i valori da 2 a 6; la pagina dà anche le soglie per 40 e 52 carte.",
+    "Le carte si pongono in una sola fila a serpentina (disposizione «serpente»), perché la pagina lascia libero il numero di carte per riga.",
+    "Si usa la versione base (carta di mezzo negli scarti), non la variante con i pacchetti.",
+    "La pagina non definisce la sconfitta: si assume che la partita finisca quando non ci sono più mosse.",
+    "Vittoria: restano in banco 7 carte o meno (criterio della pagina).",
+    "Elimina la carta di mezzo tra due vicine dello stesso seme o valore; l'eliminazione ha la precedenza sulla distribuzione di una nuova carta.",
+    "Vittoria: restano in banco 7 carte o meno (criterio della pagina).",
+    "Elimina la carta di mezzo tra due vicine dello stesso seme o valore; l'eliminazione ha la precedenza sulla distribuzione di una nuova carta."
+  ],
+  "regole_non_esprimibili": [
+    "Variante con i pacchetti: la carta di mezzo si sovrappone alla prima e il pacchetto conta come la sua carta in cima."
+  ],
+  "note": [
+    "Elimina la carta di mezzo tra due vicine dello stesso seme o valore; l'eliminazione ha la precedenza sulla distribuzione di una nuova carta.",
+    "La pagina non definisce la sconfitta: si assume che la partita finisca quando non ci sono più mosse.",
+    "Le carte si pongono in una sola fila a serpentina (disposizione «serpente»), perché la pagina lascia libero il numero di carte per riga.",
+    "Vittoria: restano in banco 7 carte o meno (criterio della pagina)."
+  ]
+}

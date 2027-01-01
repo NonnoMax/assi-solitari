@@ -1,0 +1,168 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Monte_Carlo_wiz",
+    "titolo": "Monte Carlo",
+    "fonte": "https://en.wikipedia.org/wiki/Monte_Carlo_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo che i valori siano uguali.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 25 posti in quadrato 5×5, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 27 carte coperte.\n- Altre zone: coppie eliminate, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo.\n- Eliminazioni: due carte dello stesso valore vicine in orizzontale, in verticale o in diagonale.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si chiudono quando il giocatore compatta il quadrato.\n- Uso del tallone: quando si compatta, le carte scorrono verso l'inizio in ordine di lettura e il tallone riempie i posti rimasti in fondo.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si può compattare anche quando restano coppie da eliminare.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 25,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 5
+      }
+    },
+    {
+      "nome": "eliminate",
+      "tipo": "scarti",
+      "etichetta": "Coppie eliminate",
+      "posizione": {
+        "x": 0.86,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 27,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "coppia",
+      "da": "coppia(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "stesso_valore",
+      "parametro": "| adiacenti:5",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "compatta",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "compatta"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La griglia è 5×5 con 25 carte, la versione principale della pagina; la variante meno comune 5×4 con 20 carte non è considerata.",
+    "La compattazione è facoltativa e si può fare dopo una o più coppie: la pagina dice «dopo aver eliminato alcune o tutte le coppie».",
+    "Le carte si compattano in ordine di lettura: ogni carta scorre a sinistra e passa in fondo alla riga precedente se ci sono posti liberi.",
+    "A tallone esaurito si continua a compattare le carte rimaste: la pagina non lo dice, ma parla di fasi finali in cui si gioca ancora.",
+    "Nell'approssimazione generata si può eliminare qualsiasi coppia dello stesso valore sul tavolo, anche non adiacente, perché il formato non sa esprimere l'adiacenza."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La compattazione è facoltativa e si può fare dopo una o più coppie: la pagina dice «dopo aver eliminato alcune o tutte le coppie».",
+      "modifiche": [
+        [
+          "q",
+          "compatta",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "La compattazione è facoltativa e si può fare dopo una o più coppie: la pagina dice «dopo aver eliminato alcune o tutte le coppie».",
+          "Risposta «No»: si compatta solo quando non restano coppie."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La griglia è 5×5 con 25 carte, la versione principale della pagina; la variante meno comune 5×4 con 20 carte non è considerata."
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_One234_wiz",
+    "titolo": "Calculation (variante con scarto da una carta)",
+    "fonte": "https://en.wikipedia.org/wiki/Calculation_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: in giro: dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile, vuote.\n- Carte coperte: nessuna.\n- Tallone: 48 carte coperte.\n- Altre zone: 4 basi, con un Asso, un 2, un 3 e un 4; posto per la carta girata, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata e la cima di ogni pila.\n- Eliminazioni: non applicabile.\n- Basi: 4, di qualsiasi seme, in salita di 1 in 1 dall'Asso, di 2 in 2 dal 2, di 3 in 3 dal 3 e di 4 in 4 dal 4, fino a 13 carte; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a una pila qualsiasi; le pile danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila vuota va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarto",
+      "tipo": "pila",
+      "etichetta": "Scarto (una carta)",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi (+1, +2, +3, +4)",
+      "pile": 4,
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.7,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Pile del tavolo",
+      "pile": 4,
+      "posizione": {
+        "x": 0.3,
+        "y": 0.3,
+        "larghezza": 0.7,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "1:*,2:*,3:*,4:*"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 48,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarto_base",
+      "da": "cima(zona)",
+      "da_zona": "scarto",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,passo:posto,massimo:13"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,passo:posto,massimo:13"
+    },
+    {
+      "nome": "scarto_colonna",
+      "da": "cima(zona)",
+      "da_zona": "scarto",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "scarto",
+      "condizione": "zona_vuota",
+      "parametro": "1",
+      "effetto": "scarta_in_pozzo"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "risultato": "carte_in(tallone,scarto,colonne)",
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina non contiene nessuna variante chiamata «One234»: ho scelto la variante della sezione «Variants» con lo scarto da una sola carta, giocata con le regole base (4 pile del tavolo, basi che partono da A, 2, 3, 4). Le altre varianti (52 carte senza le carte di partenza, 3 pile) non sono state analizzate.",
+    "Nella variante la carta pescata va prima nello scarto e da lì sulle basi o sulle pile del tavolo; lo scarto tiene una carta sola, quindi si pesca solo se è vuoto.",
+    "Le carte delle pile del tavolo vanno solo sulle basi (la pagina non ne prevede spostamenti tra pile).",
+    "La pagina non definisce la sconfitta se non come «nessuna mossa possibile»: uso nessuna_mossa.",
+    "Le 4 basi sono una zona a 4 pile (non basi_seme, perché non hanno seme); le carte sulle basi non escono dal gioco, quindi il risultato conta solo le carte nel tallone, nello scarto e sulle pile del tavolo."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La pagina non definisce la sconfitta se non come «nessuna mossa possibile»: uso nessuna_mossa.",
+    "Le 4 basi sono una zona a 4 pile (non basi_seme, perché non hanno seme); le carte sulle basi non escono dal gioco, quindi il risultato conta solo le carte nel tallone, nello scarto e sulle pile del tavolo."
+  ]
+}

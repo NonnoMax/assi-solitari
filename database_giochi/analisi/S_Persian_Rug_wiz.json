@@ -1,0 +1,245 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Persian_Rug_wiz",
+    "titolo": "Persian Rug (variante di Crazy Quilt)",
+    "fonte": "https://en.wikipedia.org/wiki/Crazy_Quilt_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: un tappeto di 8 file da 8 carte (64 in tutto), alternate in verticale e in orizzontale, e 8 pile di riserva da 4 carte (32 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re.\n\n3. Mosse ammesse\n- Carte giocabili: quelle del tappeto con almeno un lato corto libero e l'ultima di ogni pila di riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: dal tappeto alle pile di riserva, su una carta dello stesso seme che vale uno in più o in meno.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: Asso e Re non sono vicini; fra le pile di riserva non si spostano carte.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.68
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "tappeto",
+      "tipo": "griglia",
+      "etichetta": "Trapunta",
+      "pile": 64,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.72,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 8
+      },
+      "disposizione": "trapunta"
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.68
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "riserve",
+      "tipo": "colonne",
+      "etichetta": "Riserve",
+      "pile": 8,
+      "posizione": {
+        "x": 0.1,
+        "y": 0.75,
+        "larghezza": 0.8,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "re",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tappeto",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserve",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tappeto_base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tappeto",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| trapunta:8",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tappeto_base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tappeto",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| trapunta:8",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserve",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserve",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tappeto_riserva",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tappeto",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserve",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "stesso_seme_sale",
+      "parametro": "| trapunta:8",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice solo che in Persian Rug le carte fuori dal tavolo vanno in riserve invece che in tallone e pozzo, senza dire quante né come. Si è deciso per 8 riserve scoperte da 4 carte, con la sola cima giocabile.",
+    "Il gioco principale permette di costruire sul pozzo, su o giù per seme, con carte della trapunta. Senza pozzo, la stessa regola è applicata alle cime delle riserve.",
+    "La costruzione sulle riserve non è circolare (il Re non va sull'Asso e viceversa): la pagina non lo dice.",
+    "Le riserve vuote non si riempiono e non si spostano carte tra le riserve o tra le basi: la pagina non prevede queste mosse.",
+    "Il ridistribuire il pozzo una volta non si applica, perché la variante non ha tallone né pozzo.",
+    "Per lato corto «non a contatto con un'altra carta» si intende il posto adiacente vuoto in quella direzione oppure il bordo della trapunta."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il gioco principale permette di costruire sul pozzo, su o giù per seme, con carte della trapunta. Senza pozzo, la stessa regola è applicata alle cime delle riserve.",
+      "modifiche": [
+        [
+          "-m",
+          "tappeto_riserva"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il gioco principale permette di costruire sul pozzo, su o giù per seme, con carte della trapunta. Senza pozzo, la stessa regola è applicata alle cime delle riserve.",
+          "Risposta «No»: sulle riserve non si costruisce con le carte del tappeto."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La costruzione sulle riserve non è circolare (il Re non va sull'Asso e viceversa): la pagina non lo dice.",
+      "modifiche": [
+        [
+          "m",
+          "tappeto_riserva",
+          {
+            "condizione": "stesso_seme_adiacente_circolare",
+            "op": "",
+            "condizione2": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La costruzione sulle riserve non è circolare (il Re non va sull'Asso e viceversa): la pagina non lo dice.",
+          "Risposta «No»: sulle riserve il Re e l'Asso sono adiacenti."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il ridistribuire il pozzo una volta non si applica, perché la variante non ha tallone né pozzo."
+  ]
+}

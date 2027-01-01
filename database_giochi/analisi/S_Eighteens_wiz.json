@@ -1,0 +1,133 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Eighteens_wiz",
+    "titolo": "Eighteens",
+    "fonte": "https://politaire.com/help/eighteens",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante, Donna e Re non hanno un numero.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 posti con una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 40 carte coperte.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo.\n- Eliminazioni: gli Assi da soli; una figura con tre carte numerali di valore diverso che insieme fanno 18.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito dal tallone, finché ce n'è.\n- Uso del tallone: serve solo a riempire i posti vuoti.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.1,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "griglia",
+      "etichetta": "Tableau",
+      "pile": 12,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.1,
+        "larghezza": 0.7,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 40,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "elimina_asso",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "1",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "elimina_gruppo_18",
+      "da": "gruppo(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "| di:4, figura_e_somma:18"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Sconfitta impostata su nessuna_mossa poiché la fonte non esplicita la condizione di perdita oltre al non riuscire a rimuovere tutte le carte."
+  ],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": [],
+  "note": [
+    "Sconfitta impostata su nessuna_mossa poiché la fonte non esplicita la condizione di perdita oltre al non riuscire a rimuovere tutte le carte."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Osmosis_wiz",
+    "titolo": "Osmosis (Treasure Trove)",
+    "fonte": "https://en.wikipedia.org/wiki/Osmosis_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo il valore di partenza; poi le carte non seguono un ordine.\n- Opzioni: Carte per pescata, da 1 a 5 (3); Con rimescolamento (no); Max ribaltamenti (3).\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile di riserva da 4 carte (16 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni pila di riserva.\n- Tallone: 35 carte coperte.\n- Altre zone: 4 basi in colonna, la prima con una carta che dà il valore di partenza a tutte; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila di riserva e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, aperte dall'alto in basso con una carta del valore di partenza; sulla prima va qualsiasi carta del suo seme, sulle altre solo se quel valore c'è già nella base sopra; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Max ribaltamenti» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: la carta coperta che resta in cima a una pila di riserva si gira.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.26,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "riserve",
+      "tipo": "griglia",
+      "etichetta": "Riserve",
+      "pile": 4,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.14,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.34,
+        "y": 0.0,
+        "larghezza": 0.66,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      },
+      "pile": 4,
+      "sistemate": true
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.55,
+        "larghezza": 0.1,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserve",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "basi",
+      "schema": "a_giro",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 35,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserve",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "scopri_sotto",
+      "condizione": "osmosi"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "osmosi"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "3",
+      "effetto": "ricicla_illimitato"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,pozzo,riserve)"
+  },
+  "assunzioni": [
+    "La condizione sulle basi è approssimata con «sale_dalla_base» (per seme, in ordine di valore dal valore di partenza, con l'Asso dopo il Re). Il gioco vero non richiede alcun ordine di valore, ma per le tre basi inferiori richiede il valore già presente nella base sopra: il gioco generato non è quindi Osmosis e le sue statistiche non valgono per Osmosis.",
+    "«La base sopra» è intesa come quella immediatamente superiore, come nell'esempio della pagina (il 2 di quadri attende il 2 di picche).",
+    "Le basi inferiori prendono posto nell'ordine in cui vengono avviate; il seme di ciascuna è quello della carta del valore di partenza che la apre.",
+    "La pagina dice di scoprire le carte successive delle riserve dopo aver giocato tutte le carte possibili; qui la carta sotto si scopre appena resta in cima.",
+    "La pagina dice che le carte delle riserve devono andare sulle basi se possibile. Resta al giocatore la scelta dell'ordine tra più carte giocabili, che può decidere quale seme avvia la base successiva: per questo il gioco è considerato con scelte (S_).",
+    "Se nel tallone restano meno di 3 carte, si girano quelle rimaste.",
+    "Il pozzo si ribalta senza mescolare; la pagina non dà un limite di giri, qui limitati dal parametro «Max ribaltamenti» (predefinito 3); la partita finisce anche quando non si raggiunge più nessuna posizione utile.",
+    "Una riserva vuota non viene riempita.",
+    "Le varianti «Peek» (riserve scoperte) e «Bridesmaids» non sono considerate."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il pozzo si ribalta senza mescolare; la pagina non dà un limite di giri, qui limitati dal parametro «Max ribaltamenti» (predefinito 3); la partita finisce anche quando non si raggiunge più nessuna posizione utile.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 0
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il pozzo si ribalta senza mescolare; la pagina non dà un limite di giri, qui limitati dal parametro «Max ribaltamenti» (predefinito 3); la partita finisce anche quando non si raggiunge più nessuna posizione utile.",
+          "Risposta «No»: il pozzo non si ribalta: un solo passaggio."
+        ]
+      ]
+    }
+  ]
+}

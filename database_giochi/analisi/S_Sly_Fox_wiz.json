@@ -1,0 +1,239 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Sly_Fox_wiz",
+    "titolo": "Sly Fox",
+    "fonte": "https://en.wikipedia.org/wiki/Colorado_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 20 pile di riserva da una carta (20 in tutto), in 4 file da 5.\n- Carte coperte: nessuna.\n- Tallone: 76 carte coperte.\n- Altre zone: 8 basi, 4 con i Re e 4 con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila di riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: fra le pile di riserva non si spostano carte.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: prima della prima distribuzione si riempiono subito dal tallone; poi ricevono carte solo con la distribuzione.\n- Uso del tallone: si danno 20 carte, una alla volta, ognuna su una pila a scelta del giocatore.\n- Giri del tallone: non applicabile.\n- Regole particolari: durante una distribuzione non si gioca sulle basi finché non sono state date tutte e 20 le carte.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_asc",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti (dall'Asso)",
+      "posizione": {
+        "x": 0.13,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_disc",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti (dal Re)",
+      "posizione": {
+        "x": 0.57,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 20,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.25,
+        "larghezza": 0.6,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_asc",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_disc",
+      "schema": "re",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 76,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base_crescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asc",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| fine_turno:distribuisci_carta",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_decrescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_disc",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| fine_turno:distribuisci_carta",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi_vuoto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "| mai:distribuisci_carta",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "distribuisci_carta",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "effetto": "nessuno",
+      "condizione": "a_turno",
+      "parametro": "| turno:20"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina non dà le regole di Sly Fox: nella sezione «Variations» dice solo che è un gioco a due mazzi, con un tableau di 20 carte, della famiglia di Sir Tommy e affine a Colorado. Tutte le altre regole vengono dalla versione comunemente nota del gioco, non dalla fonte, e vanno verificate.",
+    "Basi: un Asso e un Re per seme messi sul tavolo prima della distribuzione. La pagina descrive per Colorado Assi e Re cercati e portati sulle basi quando diventano disponibili; in alcune versioni anche Sly Fox può differire su questo punto.",
+    "Riserva disposta in 4 file da 5: per Colorado la pagina suggerisce 2 file da 10 e lascia libera la disposizione.",
+    "Le carte non passano da una base crescente a una decrescente dello stesso seme.",
+    "Durante la distribuzione delle 20 carte ogni carta va sulla riserva, non direttamente sulle basi.",
+    "Approssimazione nelle mosse: il tallone si distribuisce una carta alla volta su una pila a scelta e le basi si possono giocare anche tra una carta e l'altra. Il gioco generato è quindi più facile di Sly Fox e si avvicina a Colorado.",
+    "Approssimazione nelle mosse: un posto vuoto si riempie sempre subito dal tallone, anche dopo la prima distribuzione, perché il formato non distingue le fasi della partita.",
+    "Le carte distribuite vanno sulle pile della riserva a giro (sulla prima tra quelle con meno carte): la scelta libera del giocatore non è simulata, perché il motore non saprebbe valutarla."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Riserva disposta in 4 file da 5: per Colorado la pagina suggerisce 2 file da 10 e lascia libera la disposizione."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Basi: un Asso e un Re per seme messi sul tavolo prima della distribuzione. La pagina descrive per Colorado Assi e Re cercati e portati sulle basi quando diventano disponibili; in alcune versioni anche Sly Fox può differire su questo punto.",
+      "modifiche": [
+        [
+          "d",
+          "basi_asc",
+          {
+            "carte": 0
+          }
+        ],
+        [
+          "d",
+          "basi_disc",
+          {
+            "carte": 0
+          }
+        ],
+        [
+          "m",
+          "riserva_base_crescente",
+          {
+            "condizione2": "asso_su_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "riserva_base_decrescente",
+          {
+            "condizione2": "re_su_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Basi: un Asso e un Re per seme messi sul tavolo prima della distribuzione. La pagina descrive per Colorado Assi e Re cercati e portati sulle basi quando diventano disponibili; in alcune versioni anche Sly Fox può differire su questo punto.",
+          "Risposta «No»: le carte di partenza delle basi sono mescolate nel mazzo e ci vanno quando escono."
+        ]
+      ]
+    }
+  ]
+}

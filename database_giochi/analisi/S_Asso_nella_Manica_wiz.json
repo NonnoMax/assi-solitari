@@ -1,0 +1,171 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Asso_nella_Manica_wiz",
+    "titolo": "Asso nella Manica",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\nDue mazzi da 52 carte (104 carte).\n\n2. Preparazione del tavolo\n- 30 carte scoperte nello schieramento: 5 righe di 6 carte (6 colonne di 5), una carta per posto.\n- Le altre 74 carte formano il tallone coperto.\n- Ai lati dello schieramento ci sono 8 caselle per le basi (4 a sinistra e 4 a destra), all'inizio vuote.\n- Non ci sono pozzo, riserva né ricaricamento del tallone.\n\n3. Mosse ammesse\n- Guardando lo schieramento si sceglie la carta di base più favorevole; otto carte di base, prese dallo schieramento e dal tallone, vanno nelle otto caselle. Si sceglie anche se le sequenze sono tutte ascendenti, tutte discendenti, o quattro ascendenti e quattro discendenti.\n- Le sequenze si costruiscono solo sulle basi, per seme (otto sequenze, due per seme). Con base Asso o Re sono lineari; con un altro valore sono a cerchio chiuso (dopo il Re l'Asso e viceversa).\n- Fatte le basi si mescola il tallone. Si prende una carta alla volta dal tallone: va su una base oppure riempie un vuoto dello schieramento.\n- Quando nessuna carta può andare sulle basi il gioco è bloccato. Si osservano allora lo schieramento e le sequenze sulle basi e si sceglie la carta che, uscendo per prima dal tallone, offrirebbe più possibilità; la si prende dal tallone, la si mette al suo posto e si mescola il tallone (una sola volta).\n- Se il gioco si blocca di nuovo, il solitario non è riuscito.\n\n4. Condizione di vittoria\n- Si vince completando le otto sequenze sulle basi, con tutte le 104 carte.\n- Si perde quando il gioco si blocca per la seconda volta.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 0.15,
+        "altezza": 0.78
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Schieramento",
+      "pile": 30,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.22,
+        "larghezza": 0.8,
+        "altezza": 0.78
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 5
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 74,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tavolo_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "valore_delle_basi",
+      "parametro": "sale,stesso_seme,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_base",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "valore_delle_basi",
+      "parametro": "sale,stesso_seme,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le otto basi sono due per seme (otto sequenze per seme, 104 carte): la pagina chiede otto sequenze per seme, interpretate come due per ciascun seme.",
+    "Le basi sono tutte ascendenti, con giro dopo il Re: la pagina ammette anche tutte discendenti o quattro e quattro, ma il formato non permette di sceglierlo.",
+    "Il valore di partenza lo sceglie la prima carta che apre una base (valore_delle_basi), non una scelta ponderata sull'intero schieramento; il seme delle basi aperte non è vincolato dal formato.",
+    "Le otto carte di base sono prese dallo schieramento e dal tallone appena possibile, invece che scelte prima di mescolare il tallone.",
+    "Il tallone è mescolato una volta sola, alla distribuzione, e parte con 74 carte (la pagina dice che le basi si estraggono prima, quindi il tallone iniziale sarebbe più piccolo).",
+    "Sconfitta: nessuna mossa possibile (la pagina dice che al secondo blocco il solitario non è riuscito)."
+  ],
+  "regole_non_esprimibili": [
+    "Scelta delle otto carte di base tra schieramento e tallone prima di cominciare, con scelta del verso (tutte ascendenti, tutte discendenti, o quattro e quattro).",
+    "Al primo blocco: scelta della carta dal tallone che deve uscire per prima, che si mette al suo posto, seguita dal mescolamento del tallone; il secondo blocco è la sconfitta."
+  ]
+}

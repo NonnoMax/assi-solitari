@@ -1,0 +1,250 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Toni_wiz",
+    "titolo": "Toni",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 pile da una carta (12 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 84 carte coperte.\n- Altre zone: 8 basi, 4 con i Re e 4 con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sulle pile per seme, in salita o in discesa, solo a tallone finito.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila vuota va qualsiasi carta, solo a tallone finito.\n- Uso del tallone: si dà una carta scoperta a ogni banco, anche se è vuoto.\n- Giri del tallone: tre: quando non ci sono più mosse, le pile si raccolgono senza mescolare e tornano tallone, due volte.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; si può distribuire in qualsiasi momento.\n- Regole non applicate: la variante «Ricevimento a Corte», con 20 carte in quadrato attorno alle basi.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 0.135,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei Re (discendenti)",
+      "posizione": {
+        "x": 0.416,
+        "y": 0.0,
+        "larghezza": 0.169,
+        "altezza": 0.702
+      },
+      "disposizione": "celle:0,0;0,1;0,2;0,3"
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi degli Assi (ascendenti)",
+      "posizione": {
+        "x": 0.084,
+        "y": 0.0,
+        "larghezza": 0.831,
+        "altezza": 0.18
+      },
+      "disposizione": "celle:0,0;1,0;3,0;4,0"
+    },
+    {
+      "nome": "pile",
+      "tipo": "griglia",
+      "etichetta": "Banco",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.739,
+        "larghezza": 1.0,
+        "altezza": 0.261
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 2
+      },
+      "disposizione": "celle:0,0;1,0;2,0;3,0;4,0;5,0;0,1;1,1;2,1;3,1;4,1;5,1"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "A:c,A:q,A:f,A:p",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "K:c,K:q,K:f,K:p",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "pile",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 84,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "banco_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| vuote:tallone",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "banco_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| vuote:tallone",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "banco_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "zona_vuota",
+      "parametro": "| vuote:tallone",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raccogli",
+      "da": "tutta(zona)",
+      "da_zona": "pile",
+      "a": "sotto(zona)",
+      "a_zona": "tallone",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "giri:2",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le basi sono 8, ognuna completa a 13 carte (Assi fino al Re, Re fino all'Asso): la pagina dice «sequenze ascendenti/discendenti per seme» senza indicare il termine; con 104 carte è la scelta coerente (la variante Ricevimento a Corte si ferma invece alla Donna).",
+    "Le 4 basi dei Re e le 4 degli Assi sono una per seme, quindi due carte di partenza dello stesso seme non stanno nella stessa zona; le carte di partenza escono dal mazzo mescolato (un Re e un Asso per seme).",
+    "La pagina mette due Assi ai lati di un Re rialzato: l'esatta disposizione a T è solo grafica e non cambia le mosse; tallone e basi sono collocati in alto.",
+    "Nelle pile del banco si spostano le carte una per volta (stesso seme, un valore in più o in meno); questi spostamenti sono ammessi solo a tallone finito, come dice la pagina.",
+    "Le pile vuote si possono occupare a tallone finito con una carta qualsiasi (la pagina permette di riempire i posti rimasti liberi).",
+    "Le ricariche dal tallone mettono una carta su ognuna delle 12 pile, vuote o no. Con 84 carte sono 7 ricariche esatte; nei giri successivi l'ultima può essere parziale.",
+    "La raccolta dei pacchetti e il ribaltamento sono resi con 'tutta(pile)' verso 'sotto(tallone)', al massimo 2 volte (3 smazzate), solo quando non ci sono altre mosse. L'ordine esatto di raccolta delle pile non è specificato dalla pagina («ordinatamente»): si assume l'ordine delle pile.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [
+    "La variante «Ricevimento a Corte» (20 carte in quadrato attorno alle basi Aq, Jq, due 10c, due 10f, due 10p) non è simulata."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Nelle pile del banco si spostano le carte una per volta (stesso seme, un valore in più o in meno); questi spostamenti sono ammessi solo a tallone finito, come dice la pagina.",
+      "modifiche": [
+        [
+          "-v",
+          "banco_su",
+          "vuote"
+        ],
+        [
+          "-v",
+          "banco_giu",
+          "vuote"
+        ],
+        [
+          "-v",
+          "banco_vuota",
+          "vuote"
+        ]
+      ],
+      "frasi": [
+        [
+          "Nelle pile del banco si spostano le carte una per volta (stesso seme, un valore in più o in meno); questi spostamenti sono ammessi solo a tallone finito, come dice la pagina.",
+          "Risposta «No»: gli spostamenti tra le pile sono ammessi anche prima che il tallone sia finito."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina mette due Assi ai lati di un Re rialzato: l'esatta disposizione a T è solo grafica e non cambia le mosse; tallone e basi sono collocati in alto.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ]
+}

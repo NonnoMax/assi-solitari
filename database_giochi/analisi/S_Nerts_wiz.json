@@ -1,0 +1,236 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Nerts_wiz",
+    "titolo": "Nerts",
+    "fonte": "https://en.wikipedia.org/wiki/Nerts",
+    "descrizione": "1. Tipo mazzo\nUn mazzo standard da 52 carte francesi per ciascun giocatore (da 2 a 8 giocatori), con dorsi distinti per ogni mazzo.\n\n2. Preparazione del tavolo\n- Ogni giocatore prepara nella propria area: una pila «Nerts» (o Pounce) di 13 carte (12 coperte e la tredicesima scoperta in cima); un tableau personale («River») di 4 colonne con una carta scoperta ciascuna; le rimanenti 35 carte formano il tallone coperto personale («Stream»).\n- Al centro del tavolo («Lake»): area comune per le basi condivise per seme, dall'Asso al Re, su cui tutti i giocatori possono costruire.\n\n3. Mosse ammesse\n- Il gioco si svolge in tempo reale e in simultanea: tutti i giocatori agiscono contemporaneamente senza turni.\n- Gli Assi vengono posti al centro del tavolo per aprire le basi; chiunque può costruire su qualsiasi base aperta in ordine crescente per seme (dall'Asso al Re).\n- Nel proprio tableau (River) si costruisce a colori alterni in ordine decrescente; una colonna vuota può essere riempita con qualsiasi carta o sequenza, prioritariamente dalla propria pila Nerts.\n- Dal proprio tallone si girano 3 carte alla volta nel proprio pozzo; finito il tallone, il pozzo si gira senza penalità, al massimo per il numero di ribaltamenti del parametro «Max ribaltamenti» (predefinito 3).\n- La carta in cima alla pila Nerts, le cime delle colonne del tableau e la cima del proprio pozzo sono giocabili sulle basi centrali o sul tableau.\n- Non appena un giocatore svuota completamente la propria pila Nerts, dichiara ad alta voce «Nerts!» e la mano termina immediatamente.\n\n4. Condizione di vittoria\n- Al termine di ogni mano si calcola il punteggio: ogni giocatore riceve 1 punto per ogni propria carta finita nelle basi centrali e perde 2 punti per ogni carta rimasta nella propria pila Nerts (spesso chi chiude riceve 10 punti bonus).\n- Si giocano più mani fino al raggiungimento di un traguardo prefissato (solitamente 100 punti).\n- Risultato: carte rimaste nella pila Nerts nella versione solitario (0 = vittoria).",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "nerts",
+      "tipo": "colonne",
+      "etichetta": "Pila Nerts",
+      "pile": 1,
+      "posizione": {
+        "x": 0.05,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.22,
+        "y": 0.05,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.35,
+        "y": 0.05,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi centrali",
+      "posizione": {
+        "x": 0.52,
+        "y": 0.05,
+        "larghezza": 0.43,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "river",
+      "tipo": "colonne",
+      "etichetta": "River",
+      "pile": 4,
+      "posizione": {
+        "x": 0.1,
+        "y": 0.35,
+        "larghezza": 0.8,
+        "altezza": 0.6
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "nerts",
+      "schema": "per_pila",
+      "carte": 13,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "river",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 35,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "nerts_a_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "nerts",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "river_a_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "river",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_a_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "nerts_a_river_vuoto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "nerts",
+      "a": "ogni_pila(zona)",
+      "a_zona": "river",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "nerts_a_river",
+      "da": "ogni_pila(zona)",
+      "da_zona": "nerts",
+      "a": "ogni_pila(zona)",
+      "a_zona": "river",
+      "condizione": "colore_alterno_scende",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "sposta_river",
+      "da": "sequenza(zona)",
+      "da_zona": "river",
+      "a": "ogni_pila(zona)",
+      "a_zona": "river",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_a_river",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "river",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "3",
+      "effetto": "ricicla_illimitato"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "nerts"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste nella pila Nerts",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Nella modellazione come solitario a singolo giocatore, l'obiettivo primario è svuotare la propria pila Nerts di 13 carte.",
+    "Le basi centrali partono dall'Asso e accolgono solo le 4 serie del singolo mazzo.",
+    "La pesca dal tallone avviene a gruppi di 3 carte con ricicli limitati dal parametro «Max ribaltamenti» (predefinito 3)."
+  ],
+  "regole_non_esprimibili": [
+    "Gioco multigiocatore simultaneo in tempo reale per 2-8 giocatori con mazzi individuali a dorso distinto.",
+    "Basi centrali (Lake) comuni condivise su cui tutti i giocatori gareggiano contemporaneamente.",
+    "Sistema di conteggio dei punti a manche: +1 per ogni carta nelle basi centrali, -2 per ogni carta rimasta nella pila Nerts, bonus chiusura e vittoria a 100 punti."
+  ]
+}

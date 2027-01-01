@@ -1,0 +1,234 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Quadriglia_wiz",
+    "titolo": "Quadriglia",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: di 2 in 2, in giro: dopo il Fante il Re, dopo la Donna l'Asso, dopo il Re il 2.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: un mazzetto centrale di 13 carte.\n- Carte coperte: nessuna.\n- Tallone: 83 carte coperte.\n- Altre zone: 8 basi attorno al mazzetto, con gli Assi e i 2 di un mazzo; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima del mazzetto centrale e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, una dall'Asso e una dal 2, in salita di 2 in 2 fino a 13 carte; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "centro",
+      "tipo": "pila",
+      "etichetta": "Pacchetto centrale",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.4,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "circolare",
+      "etichetta": "Basi",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 1.0
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.78,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 8,
+      "scelte": "A:c,A:q,A:f,A:p,2:c,2:q,2:f,2:p",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "centro",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 83,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,passo:2,giro,massimo:13",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "centro_base",
+      "da": "cima(zona)",
+      "da_zona": "centro",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,passo:2,giro,massimo:13",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Nella prima sequenza riportata dalla pagina manca il 5: è un errore di stampa evidente, si legge A, 3, 5, 7, 9, J, K, 2, 4, 6, 8, 10, Q (passi di due, 13 carte).",
+    "Le basi sono 8 (un Asso e un 2 per seme), perché 8 basi da 13 carte esauriscono le 104 carte; la pagina dice solo di togliere dal mazzo Assi e 2. Ogni base è per un seme preciso.",
+    "Il pacchetto centrale ha 13 carte prese dalla cima del mazzo, senza imporre valori diversi: il formato non sa estrarre un valore per volta. Gli A e i 2 delle basi si tolgono prima del pacchetto, quindi il pacchetto non contiene l'Asso e il 2 destinati alle basi.",
+    "Il pacchetto centrale è scoperto e si gioca solo la carta in cima; la pagina dice solo che «quando serve» se ne prende una carta per volta, quindi si può giocare in qualsiasi momento.",
+    "Il pozzo è vuoto all'inizio; il tallone si gira una carta per volta. Una carta girata che può andare su una base va nel pozzo e da lì sulla base: l'effetto è lo stesso di metterla subito sulla base.",
+    "Ripetizione indicata dalla pagina: il pozzo si ribalta al massimo due volte (n_round = 2, tre passate in tutto, «Smazzate: tre»), senza mescolare.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce); vittoria con tutte le basi complete.",
+    "Le carte sulle basi non tornano sul tavolo; la pagina non lo permette."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il pacchetto centrale è scoperto e si gioca solo la carta in cima; la pagina dice solo che «quando serve» se ne prende una carta per volta, quindi si può giocare in qualsiasi momento.",
+      "modifiche": [
+        [
+          "q",
+          "centro_base",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il pacchetto centrale è scoperto e si gioca solo la carta in cima; la pagina dice solo che «quando serve» se ne prende una carta per volta, quindi si può giocare in qualsiasi momento.",
+          "Risposta «No»: il pacchetto centrale si usa solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non tornano sul tavolo; la pagina non lo permette.",
+      "modifiche": [
+        [
+          "cp",
+          "pesca",
+          "pesca_riporta_basi",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sul tavolo; la pagina non lo permette.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Ripetizione indicata dalla pagina: il pozzo si ribalta al massimo due volte (n_round = 2, tre passate in tutto, «Smazzate: tre»), senza mescolare.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Ripetizione indicata dalla pagina: il pozzo si ribalta al massimo due volte (n_round = 2, tre passate in tutto, «Smazzate: tre»), senza mescolare.",
+          "Risposta «No»: un solo ribaltamento (due passaggi in tutto)."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il pozzo è vuoto all'inizio; il tallone si gira una carta per volta. Una carta girata che può andare su una base va nel pozzo e da lì sulla base: l'effetto è lo stesso di metterla subito sulla base.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce); vittoria con tutte le basi complete."
+  ]
+}

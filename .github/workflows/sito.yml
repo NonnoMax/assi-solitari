@@ -1,0 +1,45 @@
+# Costruisce il sito e lo mette su GitHub Pages. Si avvia a mano (Actions → Run workflow), quando
+# il repository è pubblico e in Settings → Pages la sorgente è «GitHub Actions».
+name: Sito / Website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sito:
+    if: github.repository != 'NonnoMax/analizzatore_solitari'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblica.outputs.page_url }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Pacchetti di sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+      - name: Librerie
+        run: pip install -r docs/requirements.txt
+      - name: Costruzione
+        run: python -m tools.crea_sito
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: distribuzione/sito
+      - id: pubblica
+        uses: actions/deploy-pages@v5

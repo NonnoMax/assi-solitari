@@ -1,0 +1,408 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Sixty_Thieves_wiz",
+    "titolo": "Sixty Thieves",
+    "fonte": "https://en.wikipedia.org/wiki/Napoleon_at_St_Helena",
+    "descrizione": "1. Tipo mazzo\n- Carte: 156, tre mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 12 colonne da 5 carte (60 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 96 carte coperte.\n- Altre zone: pozzo e 12 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: tre per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa per seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna vuota va qualsiasi carta.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 156 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 3,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.07,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.08,
+        "y": 0.0,
+        "larghezza": 0.07,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi1",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (prima serie)",
+      "posizione": {
+        "x": 0.17,
+        "y": 0.0,
+        "larghezza": 0.26,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi2",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (seconda serie)",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.26,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi3",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (terza serie)",
+      "posizione": {
+        "x": 0.73,
+        "y": 0.0,
+        "larghezza": 0.26,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 12,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 5,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 96,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi3",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base1",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base2",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base3",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi3",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Della variante la pagina dice solo che usa tre mazzi e distribuisce 12 colonne da 5 carte: tutte le altre regole sono quelle di Napoleon at St Helena.",
+    "Le carte delle colonne sono tutte scoperte, come nel gioco base.",
+    "Con tre mazzi le basi sono 12, tre per seme, tutte crescenti dall'Asso al Re: la pagina non ne indica il numero per la variante. Sono rese con tre zone di basi per seme.",
+    "Gli Assi non vanno sulle basi alla distribuzione: partono mescolati nel mazzo, come nel gioco base.",
+    "Si sposta una sola carta alla volta, senza muovere sequenze in blocco.",
+    "Una colonna vuota accetta qualsiasi carta, dalle colonne o dal pozzo.",
+    "La carta pescata che va direttamente su una base o su una colonna è simulata passando prima dal pozzo, con lo stesso effetto.",
+    "Le carte sulle basi non tornano sul tavolo: la pagina non lo prevede.",
+    "Sconfitta: tallone finito e nessuna mossa utile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si sposta una sola carta alla volta, senza muovere sequenze in blocco.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "da": "sequenza(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si sposta una sola carta alla volta, senza muovere sequenze in blocco.",
+          "Risposta «No»: si spostano anche intere sequenze ordinate."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Una colonna vuota accetta qualsiasi carta, dalle colonne o dal pozzo.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ],
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota accetta qualsiasi carta, dalle colonne o dal pozzo.",
+          "Risposta «No»: su un posto vuoto va solo un Re."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non tornano sul tavolo: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "riporta_basi1",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi1",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi1",
+          "riporta_basi2",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi2",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi2",
+          "riporta_basi3",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi3",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sul tavolo: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte delle colonne sono tutte scoperte, come nel gioco base.",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "coperte": "tranne_ultima"
+          }
+        ],
+        [
+          "m",
+          "colonna_base1",
+          {
+            "effetto": "scopri_sotto"
+          }
+        ],
+        [
+          "m",
+          "colonna_base2",
+          {
+            "effetto": "scopri_sotto"
+          }
+        ],
+        [
+          "m",
+          "colonna_base3",
+          {
+            "effetto": "scopri_sotto"
+          }
+        ],
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "effetto": "scopri_sotto"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte delle colonne sono tutte scoperte, come nel gioco base.",
+          "Risposta «No»: le carte delle colonne sono coperte tranne l'ultima."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Della variante la pagina dice solo che usa tre mazzi e distribuisce 12 colonne da 5 carte: tutte le altre regole sono quelle di Napoleon at St Helena.",
+    "Gli Assi non vanno sulle basi alla distribuzione: partono mescolati nel mazzo, come nel gioco base.",
+    "La carta pescata che va direttamente su una base o su una colonna è simulata passando prima dal pozzo, con lo stesso effetto.",
+    "Sconfitta: tallone finito e nessuna mossa utile (la pagina non la definisce)."
+  ]
+}

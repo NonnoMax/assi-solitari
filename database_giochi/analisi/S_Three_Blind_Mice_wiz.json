@@ -1,0 +1,316 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Three_Blind_Mice_wiz",
+    "titolo": "Three Blind Mice (Tre topolini ciechi)",
+    "fonte": "https://en.wikipedia.org/wiki/Scorpion_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne da 5 carte (50 in tutto); le ultime 3 sono i topolini.\n- Carte coperte: le prime 3 delle ultime 3 colonne.\n- Tallone: non applicabile.\n- Altre zone: 2 carte di riserva; pila delle sequenze complete, vuota.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle scoperte delle colonne e quelle della riserva.\n- Eliminazioni: una sequenza completa per seme, dal Re all'Asso, esce dal gioco.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne in discesa per seme.\n- Gruppi di carte: una carta scoperta con tutte quelle che ha sopra, anche non in ordine, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va solo un Re, con le carte che ha sopra; la riserva non si riempie.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 4 sequenze complete sono uscite.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 2,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.2,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "completate",
+      "tipo": "scarti",
+      "etichetta": "Sequenze complete",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 0.69,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "topi",
+      "tipo": "colonne",
+      "etichetta": "Tre topolini",
+      "pile": 3,
+      "posizione": {
+        "x": 0.7,
+        "y": 0.25,
+        "larghezza": 0.3,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 5,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "topi",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "topi",
+      "schema": "per_pila",
+      "carte": 2,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonne_topi",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "topi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "rimuovi_sequenza"
+    },
+    {
+      "nome": "topi_topi",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "topi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "topi",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "rimuovi_sequenza"
+    },
+    {
+      "nome": "colonne_colonne",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "rimuovi_sequenza"
+    },
+    {
+      "nome": "topi_da_colonne",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "topi",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "rimuovi_sequenza"
+    },
+    {
+      "nome": "riserva_colonne",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "rimuovi_sequenza"
+    },
+    {
+      "nome": "riserva_topi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "topi",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "rimuovi_sequenza"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le 2 carte di riserva si giocano una alla volta, quando si vuole, su una carta dello stesso seme e di un punto più alta, oppure, se Re, in una colonna vuota. La pagina dice solo che si usano liberamente, al bisogno, e che il gioco è come in Scorpion (dove invece le carte di riserva si distribuiscono sulle colonne quando non ci sono più mosse).",
+    "Nella riserva non si rimettono carte.",
+    "Una colonna vuota accetta solo un Re o un gruppo che inizia con un Re (regola di Scorpion). La variante non cambia questa regola.",
+    "Una sequenza completa Re→Asso esce dal tavolo. La pagina dice solo che di norma la si lascia dov'è, salvo che copra una carta coperta. L'uscita può liberare una colonna in più rispetto al gioco vero.",
+    "Le 3 colonne con le carte coperte sono una zona a parte («topi») perché la distribuzione delle carte coperte vale per tutte le pile di una zona. Le regole di mossa sono identiche a quelle delle altre 7 colonne.",
+    "Sconfitta quando non esiste più nessuna mossa che porti a una posizione nuova: la pagina non la definisce."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Nella riserva non si rimettono carte.",
+      "modifiche": [
+        [
+          "cp",
+          "colonne_colonne",
+          "colonne_colonne_in_riserva",
+          {
+            "a": "ogni_pila(zona)",
+            "a_zona": "riserva",
+            "condizione": "zona_vuota",
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Nella riserva non si rimettono carte.",
+          "Risposta «No»: si possono rimettere carte nella riserva."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Una colonna vuota accetta solo un Re o un gruppo che inizia con un Re (regola di Scorpion). La variante non cambia questa regola.",
+      "modifiche": [
+        [
+          "m",
+          "colonne_topi",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "topi_topi",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "colonne_colonne",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "topi_da_colonne",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "riserva_colonne",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "riserva_topi",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota accetta solo un Re o un gruppo che inizia con un Re (regola di Scorpion). La variante non cambia questa regola.",
+          "Risposta «No»: una colonna vuota accetta qualsiasi carta o gruppo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le 3 colonne con le carte coperte sono una zona a parte («topi») perché la distribuzione delle carte coperte vale per tutte le pile di una zona. Le regole di mossa sono identiche a quelle delle altre 7 colonne.",
+    "Sconfitta quando non esiste più nessuna mossa che porti a una posizione nuova: la pagina non la definisce."
+  ]
+}

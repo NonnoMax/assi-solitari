@@ -1,0 +1,22 @@
+name: Idea or request
+description: Something you would like the program to do.
+title: '[Idea] '
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: 'This report is public: leave out personal data. To write in private: **Help → Write to the author…**
+      in the program.'
+- type: textarea
+  id: idea
+  attributes:
+    label: What you would like
+  validations:
+    required: true
+- type: textarea
+  id: why
+  attributes:
+    label: What you would use it for
+  validations:
+    required: false

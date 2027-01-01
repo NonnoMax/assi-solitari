@@ -1,0 +1,111 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Carcerato_wiz",
+    "titolo": "Carcerato (versione wizard)",
+    "fonte": "giochi/D_Carcerato.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40 o 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re, poi si ricomincia dall'Asso.\n- Opzioni: Tipo mazzo (40 carte).\n\n2. Preparazione del tavolo\n- Tavolo: vuoto.\n- Carte coperte: non applicabile.\n- Tallone: tutto il mazzo, coperto.\n- Altre zone: il mucchio delle carte girate, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: non applicabile.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si gira una carta alla volta sul mucchio.\n- Giri del tallone: uno solo.\n- Regole particolari: a ogni carta girata si dice a voce un valore, in ordine: Asso, 2, 3 e così via fino al Re; con 40 carte dopo il 7 viene il J.\n\n4. Condizione di vittoria\n- Vittoria: si gira tutto il mazzo senza che una carta abbia il valore detto.\n- Sconfitta: la carta girata ha il valore appena detto.\n- Risultato: carte rimaste nel tallone (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non ha scelte; se la coincidenza capita sull'ultima carta la partita vale come vinta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40|52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "girate",
+      "tipo": "scarti",
+      "etichetta": "Girate",
+      "posizione": {
+        "x": 0.18,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "detto",
+      "tipo": "contatore",
+      "etichetta": "Detto a voce",
+      "conta": "mosse(gira)",
+      "posizione": {
+        "x": 0.36,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.15
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "gira",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "girate",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "tallone"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "coincidenza",
+      "zona": "girate"
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone)"
+  },
+  "assunzioni": [
+    "Il numero detto a voce è il contatore delle carte girate: il valore detto è quello di posto (contatore - 1) modulo le carte per seme, come nell'originale.",
+    "Se la coincidenza avviene sull'ultima carta il tallone è vuoto e la partita vale come vinta (risultato 0), come nell'originale."
+  ],
+  "regole_non_esprimibili": []
+}

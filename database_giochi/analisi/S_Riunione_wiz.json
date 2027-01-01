@@ -1,0 +1,271 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Riunione_wiz",
+    "titolo": "Riunione",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile in quadrato, una carta ciascuna.\n- Carte coperte: nessuna.\n- Tallone: 47 carte coperte.\n- Altre zone: una base al centro, con una carta; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una sola, di qualsiasi seme, in salita, con l'Asso dopo il Re, per quattro giri; le carte non tornano indietro.\n- Spostamenti: sulle pile in discesa, di qualsiasi seme, con il Re sull'Asso.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila vuota va qualsiasi carta, solo dal pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulla base.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulla base (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "centro",
+      "tipo": "pila",
+      "etichetta": "Base centrale",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.45,
+        "y": 0.35,
+        "larghezza": 0.1,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "quadrato",
+      "tipo": "griglia",
+      "etichetta": "Quadrato",
+      "pile": 4,
+      "posizione": {
+        "x": 0.3,
+        "y": 0.25,
+        "larghezza": 0.4,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "quadrato",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "centro",
+      "schema": "n_carte",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 47,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "quadrato_centro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "quadrato",
+      "a": "cima(zona)",
+      "a_zona": "centro",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "sale,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_centro",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "cima(zona)",
+      "a_zona": "centro",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "sale,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "quadrato_quadrato",
+      "da": "ogni_pila(zona)",
+      "da_zona": "quadrato",
+      "a": "ogni_pila(zona)",
+      "a_zona": "quadrato",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "scende,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_quadrato",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "quadrato",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "scende,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "1",
+      "effetto": "scarta_in_pozzo"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina non dice quale carta va al centro rispetto al quadrato: si distribuiscono prima le 4 carte del quadrato e poi quella centrale.",
+    "Le quattro salite consecutive chieste dalla pagina sono intese come una sola pila centrale che sale per 4 giri da 13 carte, con il giro dopo il Re: si vince con tutte le 52 carte sul centro.",
+    "Sulle pile del quadrato si sposta una carta alla volta (la cima); la pagina non parla di spostare sequenze intere.",
+    "Un posto vuoto del quadrato si riempie solo dal pozzo o dal tallone, non con carte di un'altra pila del quadrato (la pagina parla solo di riempirlo con la carta pescata).",
+    "La pagina non dice se il pozzo si ribalta a tallone finito: si assume un solo passaggio del tallone.",
+    "Il pozzo è considerato giocabile dalla sua cima (la pagina prevede l'uso di entrambi, tallone e pozzo).",
+    "La sconfitta non è definita dalla pagina: si perde quando non ci sono più mosse.",
+    "Posizione di tallone, pozzo e quadrato sul tavolo scelte a piacere (la figura non è leggibile)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Sulle pile del quadrato si sposta una carta alla volta (la cima); la pagina non parla di spostare sequenze intere.",
+      "modifiche": [
+        [
+          "m",
+          "quadrato_quadrato",
+          {
+            "da": "sequenza(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sulle pile del quadrato si sposta una carta alla volta (la cima); la pagina non parla di spostare sequenze intere.",
+          "Risposta «No»: si spostano anche intere sequenze ordinate."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Un posto vuoto del quadrato si riempie solo dal pozzo o dal tallone, non con carte di un'altra pila del quadrato (la pagina parla solo di riempirlo con la carta pescata).",
+      "modifiche": [
+        [
+          "cp",
+          "quadrato_quadrato",
+          "quadrato_quadrato_vuoto",
+          {
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un posto vuoto del quadrato si riempie solo dal pozzo o dal tallone, non con carte di un'altra pila del quadrato (la pagina parla solo di riempirlo con la carta pescata).",
+          "Risposta «No»: un posto vuoto del quadrato accetta anche carte di altre pile."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina non dice se il pozzo si ribalta a tallone finito: si assume un solo passaggio del tallone.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina non dice se il pozzo si ribalta a tallone finito: si assume un solo passaggio del tallone.",
+          "Risposta «No»: il pozzo si ribalta una volta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il pozzo è considerato giocabile dalla sua cima (la pagina prevede l'uso di entrambi, tallone e pozzo).",
+    "La sconfitta non è definita dalla pagina: si perde quando non ci sono più mosse.",
+    "Posizione di tallone, pozzo e quadrato sul tavolo scelte a piacere (la figura non è leggibile)."
+  ]
+}

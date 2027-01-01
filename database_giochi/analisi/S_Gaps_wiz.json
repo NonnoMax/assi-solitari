@@ -1,0 +1,149 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Gaps_wiz",
+    "titolo": "Gaps (Montana)",
+    "fonte": "https://en.wikipedia.org/wiki/Gaps",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dal 2 al Re; gli Assi si tolgono.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 4 righe da 13 carte (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle che possono andare in uno spazio.\n- Eliminazioni: i 4 Assi, tolti all'inizio per aprire 4 spazi.\n- Basi: non applicabile.\n- Spostamenti: in uno spazio va la carta dello stesso seme che segue quella alla sua sinistra.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: all'inizio di una riga va un 2 qualsiasi; a destra di un Re o di un altro spazio non va niente.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono più mosse restano ferme le sequenze per seme che partono dal 2 a inizio riga; le altre carte si mescolano e si ridistribuiscono, due volte al massimo.\n\n4. Condizione di vittoria\n- Vittoria: ogni riga ha un seme in ordine, dal 2 al Re.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori dalle sequenze (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Righe",
+      "pile": 52,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.15,
+        "larghezza": 1.0,
+        "altezza": 0.85
+      },
+      "forma": {
+        "colonne": 13,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "griglia",
+      "schema": "a_giro",
+      "carte": 52,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "togli_assi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "griglia",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "parametro": "1",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_spazio",
+      "da": "ogni_pila(zona)",
+      "da_zona": "griglia",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "zona_vuota",
+      "parametro": "| accanto:13",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "griglia",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "righe:13,giri:2",
+      "effetto": "ridistribuisci"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "fuori_fila(griglia:13)"
+  },
+  "assunzioni": [
+    "Le carte raccolte si mescolano prima di ridistribuirle: la pagina riporta sia la versione con mescolata sia quella senza.",
+    "Tre giri in tutto (due ridistribuzioni), la regola usuale; alcune varianti ne ammettono quattro o infiniti.",
+    "Restano ferme solo le sequenze che partono dal 2 all'estrema sinistra di una riga: la pagina parla di «suit sequence» e porta come esempio 2-3-4-5.",
+    "Uno spazio a destra di un altro spazio non si può riempire: la pagina non lo dice, ma non c'è una carta a sinistra che determini quale mettere.",
+    "La mossa «riempi_spazio» è resa con «zona_vuota», che permette di spostare qualsiasi carta in qualsiasi spazio: è solo un segnaposto e il gioco generato non rispetta le regole.",
+    "Gli Assi si tolgono con una mossa obbligatoria all'inizio e di nuovo se tornano in gioco."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Uno spazio a destra di un altro spazio non si può riempire: la pagina non lo dice, ma non c'è una carta a sinistra che determini quale mettere."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Tre giri in tutto (due ridistribuzioni), la regola usuale; alcune varianti ne ammettono quattro o infiniti.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 3
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Tre giri in tutto (due ridistribuzioni), la regola usuale; alcune varianti ne ammettono quattro o infiniti.",
+          "Risposta «No»: quattro giri in tutto."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Perpetual_Motion_wiz",
+    "titolo": "Perpetual Motion (Moto perpetuo)",
+    "fonte": "https://en.wikipedia.org/wiki/Perpetual_Motion_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo che i valori siano uguali.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile da una carta (4 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 48 carte coperte.\n- Altre zone: carte scartate, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: le 4 carte appena date, se hanno tutte lo stesso valore.\n- Basi: non applicabile.\n- Spostamenti: una carta in cima va su quella dello stesso valore più a sinistra.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: ricevono una carta alla distribuzione successiva.\n- Uso del tallone: quando non ci sono altre mosse si dà una carta a ogni pila, anche a quelle vuote.\n- Giri del tallone: senza limite: finito il tallone si raccolgono le pile da destra a sinistra, senza cambiare l'ordine delle carte, e si riparte.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono scartate.\n- Sconfitta: la partita torna a una situazione già vista.\n- Risultato: carte non scartate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie; anche le carte che si scoprono con gli spostamenti si riuniscono prima di distribuire.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "scartate",
+      "tipo": "scarti",
+      "etichetta": "Scartate",
+      "posizione": {
+        "x": 0.86,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Pile",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.3,
+        "larghezza": 0.6,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 48,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarta_uguali",
+      "da": "gruppo(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "scartate",
+      "condizione": "stesso_valore",
+      "parametro": "| carte:4",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riunisci",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "stesso_valore",
+      "parametro": "| a_sinistra",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raccogli",
+      "da": "tutta(zona)",
+      "da_zona": "colonne",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "capovolgi"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Raccolta delle pile: la pagina dice solo di partire da quella più a destra e sovrapporle. Si è deciso di mettere la quarta pila sulla terza, il blocco sulla seconda e poi sulla prima, e di capovolgere tutto: la prima carta ridistribuita è quella in fondo alla pila più a sinistra.",
+    "Dopo uno spostamento, anche le carte appena scoperte che hanno lo stesso valore di un'altra carta in cima vanno riunite prima di distribuire.",
+    "Lo scarto di quattro carte uguali si controlla subito dopo la distribuzione, prima di ogni spostamento, e vale per le quattro carte appena distribuite.",
+    "Un ciclo (ritorno a una posizione già vista) conta come sconfitta: la pagina dice solo che in quel caso non sempre si può finire.",
+    "Si usa la regola principale, non le varianti che scartano coppie dello stesso valore o la carta più bassa dello stesso seme.",
+    "La pagina riporta percentuali di riuscita molto diverse (54% e 8,67%) a seconda delle regole esatte: l'ordine di raccolta delle pile influisce sull'esito."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La pagina riporta percentuali di riuscita molto diverse (54% e 8,67%) a seconda delle regole esatte: l'ordine di raccolta delle pile influisce sull'esito.",
+    "Si usa la regola principale, non le varianti che scartano coppie dello stesso valore o la carta più bassa dello stesso seme.",
+    "Un ciclo (ritorno a una posizione già vista) conta come sconfitta: la pagina dice solo che in quel caso non sempre si può finire."
+  ]
+}

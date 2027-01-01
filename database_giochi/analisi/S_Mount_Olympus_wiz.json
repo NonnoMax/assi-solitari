@@ -1,0 +1,298 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Mount_Olympus_wiz",
+    "titolo": "Mount Olympus",
+    "fonte": "https://en.wikipedia.org/wiki/Mount_Olympus_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: di 2 in 2: Asso, 3, 5, 7, 9, Fante, Re e 2, 4, 6, 8, 10, Donna.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 9 pile da una carta (9 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 79 carte coperte.\n- Altre zone: 16 basi, con gli 8 Assi e gli 8 2.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: non applicabile.\n- Basi: due per seme dall'Asso al Re e due per seme dal 2 alla Donna, di 2 in 2; le carte non tornano indietro.\n- Spostamenti: sulle pile in discesa per seme, di 2 in 2.\n- Gruppi di carte: solo la sequenza ordinata intera, da una pila all'altra.\n- Posti vuoti: ricevono carte solo dal tallone.\n- Uso del tallone: si dà una carta scoperta a ogni pila, anche se è vuota.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si può distribuire in qualsiasi momento.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.75,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi_assi",
+      "tipo": "griglia",
+      "etichetta": "Basi degli Assi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "basi_due",
+      "tipo": "griglia",
+      "etichetta": "Basi dei 2",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.2,
+        "larghezza": 1.0,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Pile del tavolo",
+      "pile": 9,
+      "posizione": {
+        "x": 0.12,
+        "y": 0.42,
+        "larghezza": 0.88,
+        "altezza": 0.58
+      },
+      "forma": {
+        "colonne": 9,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_assi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_due",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "2"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 79,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base_assi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_assi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,passo:2"
+    },
+    {
+      "nome": "colonna_base_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_due",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,passo:2"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,passo:2"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(tallone,colonne)",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si seguono le regole oggi più comuni, con lo spostamento di sequenze intere o parziali. La pagina dice che le regole originali tedesche (circa 1875) non parlano di sequenze né di distribuzione in stile Spider; la sezione «Rules» cita le sequenze intere e la sezione «Variations» anche quelle parziali.",
+    "Le pile vuote si riempiono solo con le carte distribuite dal tallone: la pagina dice «spaces are not filled» e poi parla di riempire i buchi con le carte nuove.",
+    "Si può distribuire in qualsiasi momento, anche con pile vuote e con altre mosse possibili.",
+    "L'ultima distribuzione ha solo 7 carte (79 = 8 × 9 + 7), date alle prime 7 pile.",
+    "Le carte non tornano dalle basi al tavolo e il tallone non si ridistribuisce.",
+    "Sconfitta: tallone finito e nessuna mossa possibile (la pagina non la definisce).",
+    "La V rovesciata è solo una disposizione grafica: le 9 pile sono disegnate in fila, come la pagina consente."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte non tornano dalle basi al tavolo e il tallone non si ridistribuisce.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi_assi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_assi",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi_assi",
+          "riporta_basi_due",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_due",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non tornano dalle basi al tavolo e il tallone non si ridistribuisce.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le pile vuote si riempiono solo con le carte distribuite dal tallone: la pagina dice «spaces are not filled» e poi parla di riempire i buchi con le carte nuove.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le pile vuote si riempiono solo con le carte distribuite dal tallone: la pagina dice «spaces are not filled» e poi parla di riempire i buchi con le carte nuove.",
+          "Risposta «No»: le pile vuote accettano qualsiasi carta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si può distribuire in qualsiasi momento, anche con pile vuote e con altre mosse possibili.",
+      "modifiche": [
+        [
+          "q",
+          "distribuisci",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Si può distribuire in qualsiasi momento, anche con pile vuote e con altre mosse possibili.",
+          "Risposta «No»: si distribuisce solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La V rovesciata è solo una disposizione grafica: le 9 pile sono disegnate in fila, come la pagina consente.",
+      "modifiche": [
+        [
+          "z",
+          "colonne",
+          {
+            "disposizione": "figura:0.0,1.8,0,basso;1.1,1.35,0,basso;2.2,0.9,0,basso;3.3,0.45,0,basso;4.4,0.0,0,basso;5.5,0.45,0,basso;6.6,0.9,0,basso;7.7,1.35,0,basso;8.8,1.8,0,basso"
+          }
+        ],
+        [
+          "t",
+          "colonne",
+          {
+            "x": 12,
+            "y": 160,
+            "w": 296,
+            "h": 230
+          }
+        ],
+        [
+          "t",
+          "tallone",
+          {
+            "x": 12,
+            "y": 400
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La V rovesciata è solo una disposizione grafica: le 9 pile sono disegnate in fila, come la pagina consente.",
+          "Risposta «No»: le 9 pile sono disposte a V rovesciata."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: tallone finito e nessuna mossa possibile (la pagina non la definisce)."
+  ]
+}

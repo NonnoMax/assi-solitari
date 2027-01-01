@@ -1,0 +1,165 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Mrs_Mop_wiz",
+    "titolo": "Mrs. Mop",
+    "fonte": "https://en.wikipedia.org/wiki/Mrs._Mop",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 13 colonne da 8 carte (104 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: serie completate, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: una sequenza completa per seme, dal Re all'Asso, esce dal gioco.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne in discesa, di qualsiasi seme.\n- Gruppi di carte: sequenze ordinate dello stesso seme, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 8 sequenze complete sono uscite.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "completate",
+      "tipo": "scarti",
+      "etichetta": "Serie completate",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.0,
+        "larghezza": 0.13,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 13,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 1.0,
+        "altezza": 0.78
+      },
+      "forma": {
+        "colonne": 13,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 8,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_seq_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "rimuovi_sequenza"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Una colonna vuota accetta qualsiasi carta o sequenza dello stesso seme: la pagina non lo dice, è la regola dello Spider.",
+    "Di una sequenza dello stesso seme si può spostare anche solo una parte, fino alla singola carta in fondo: la pagina dice che le carte in sequenza si muovono come un'unità, qui lo si intende come possibilità e non come obbligo.",
+    "La serie completa Re→Asso dello stesso seme esce subito dal gioco.",
+    "Sconfitta quando non c'è una mossa che porti a una posizione nuova: la pagina non la definisce.",
+    "La pagina non dice dove vanno le serie rimosse; qui in una zona in alto a destra."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La pagina non dice dove vanno le serie rimosse; qui in una zona in alto a destra.",
+    "Sconfitta quando non c'è una mossa che porti a una posizione nuova: la pagina non la definisce."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Una colonna vuota accetta qualsiasi carta o sequenza dello stesso seme: la pagina non lo dice, è la regola dello Spider.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "re_su_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota accetta qualsiasi carta o sequenza dello stesso seme: la pagina non lo dice, è la regola dello Spider.",
+          "Risposta «No»: in una colonna vuota va solo un Re."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Di una sequenza dello stesso seme si può spostare anche solo una parte, fino alla singola carta in fondo: la pagina dice che le carte in sequenza si muovono come un'unità, qui lo si intende come possibilità e non come obbligo.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Di una sequenza dello stesso seme si può spostare anche solo una parte, fino alla singola carta in fondo: la pagina dice che le carte in sequenza si muovono come un'unità, qui lo si intende come possibilità e non come obbligo.",
+          "Risposta «No»: una sequenza dello stesso seme si sposta solo per intero."
+        ]
+      ]
+    }
+  ]
+}

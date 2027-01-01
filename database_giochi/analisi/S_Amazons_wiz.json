@@ -1,0 +1,185 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Amazons_wiz",
+    "titolo": "Amazons (Amazzoni)",
+    "fonte": "https://en.wikipedia.org/wiki/Amazons_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 28, un mazzo da 52 senza le carte dal 2 al 6 e senza i Re.\n- Ordine dei valori: Asso, 7, 8, 9, 10, Fante, Donna.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile di riserva da una carta (4 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 24 carte coperte.\n- Altre zone: 4 basi, una sopra ogni pila di riserva, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila di riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso alla Donna; un Asso va nel primo posto libero da sinistra, le altre carte solo se partono dalla pila sotto la loro base.\n- Spostamenti: le carte non passano da una pila all'altra.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono solo con la distribuzione successiva.\n- Uso del tallone: si dà una carta scoperta a ogni pila di riserva, anche se è vuoto.\n- Giri del tallone: senza limite: finito il tallone, le pile si raccolgono da sinistra a destra senza mescolare e si ricomincia.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 28 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: portare una carta sulla base non è obbligatorio, nemmeno un Asso.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "senza": "2,3,4,5,6,K"
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.35,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.25,
+        "y": 0.02,
+        "larghezza": 0.6,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "pile": 4,
+      "sistemate": true
+    },
+    {
+      "nome": "riserva",
+      "tipo": "colonne",
+      "etichetta": "Riserva",
+      "pile": 4,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.35,
+        "larghezza": 0.6,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_avvio",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "prima_pila_vuota",
+      "operatore": "e",
+      "condizione2": "valori_elenco",
+      "parametro": "1"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,stessa_posizione"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raccogli",
+      "da": "tutta(zona)",
+      "da_zona": "riserva",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "capovolgi"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,riserva)"
+  },
+  "assunzioni": [
+    "La concessione di Morehead e Mott-Smith, che lascia salire la Donna da qualsiasi pila, non è adottata come regola dell'originale: Dick e Parlett non la citano.",
+    "Giocare una carta sulle basi è facoltativo, Assi compresi: la sezione sulla strategia consiglia di mettere un Asso alla volta, mentre le regole dicono che l'Asso disponibile si mette sulle basi.",
+    "Raccolta delle pile: Parlett le raccoglie da sinistra a destra, Dick le impila una sull'altra da destra a sinistra. Si segue Parlett, nei limiti dell'ordine usato dal wizard per «tutta(zona)».",
+    "Sconfitta quando non c'è una mossa che porti a una posizione nuova: le ridistribuzioni sono illimitate e la fonte dice solo che la partita si blocca."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Giocare una carta sulle basi è facoltativo, Assi compresi: la sezione sulla strategia consiglia di mettere un Asso alla volta, mentre le regole dicono che l'Asso disponibile si mette sulle basi.",
+      "modifiche": [
+        [
+          "q",
+          "riserva_avvio",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "riserva_base",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Giocare una carta sulle basi è facoltativo, Assi compresi: la sezione sulla strategia consiglia di mettere un Asso alla volta, mentre le regole dicono che l'Asso disponibile si mette sulle basi.",
+          "Risposta «No»: mettere una carta sulle basi è obbligatorio."
+        ]
+      ]
+    }
+  ]
+}

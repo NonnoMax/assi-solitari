@@ -1,0 +1,317 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Eagle_Wing_wiz",
+    "titolo": "Eagle Wing (Thirteen Down)",
+    "fonte": "https://en.wikipedia.org/wiki/Eagle_Wing",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: 8 posti con una carta ciascuno, le ali: 4 a sinistra e 4 a destra del tronco.\n- Carte coperte: il tronco.\n- Tallone: 30 carte coperte.\n- Altre zone: tronco di 13 carte; 4 basi, la prima con una carta che dà il valore di partenza a tutte; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle delle ali e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle ali non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: un posto vuoto delle ali si riempie subito dal tronco; finito il tronco, dal pozzo o dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: l'ultima carta del tronco può andare direttamente sulle basi.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: finito il tronco, riempire un posto vuoto non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.28,
+        "y": 0.0,
+        "larghezza": 0.44,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "ali",
+      "tipo": "griglia",
+      "etichetta": "Ali",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.32,
+        "larghezza": 1.0,
+        "altezza": 0.28
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tronco",
+      "tipo": "pila_coperta",
+      "etichetta": "Tronco (riserva)",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.66,
+        "larghezza": 0.1,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.25
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tronco",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "ali",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi",
+      "schema": "prima_carta",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 30,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_da_tronco",
+      "da": "cima(zona)",
+      "da_zona": "tronco",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ali",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "tronco_base",
+      "da": "cima(zona)",
+      "da_zona": "tronco",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "effetto": "nessuno",
+      "parametro": "| da_max:1"
+    },
+    {
+      "nome": "ala_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "ali",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_ala",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ali",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_ala",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ali",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si segue la regola principale della pagina, senza costruzioni sulle ali. La variante di Helen L. Coops (si scende per seme, al massimo tre carte per posto), usata da molti programmi, non è inclusa.",
+    "Il riempimento di un posto vuoto dal tronco è obbligatorio e immediato, come dice la pagina («immediately filled»).",
+    "Finito il tronco, riempire un posto vuoto è facoltativo (la pagina dice «may be filled»), con la cima del pozzo o la prima carta del tallone.",
+    "Una carta presa dal tallone per riempire un posto vuoto va direttamente sull'ala, senza passare dal pozzo.",
+    "La pagina dice di girare il tallone quando dalle ali non ci sono più mosse: la pesca ha la priorità più bassa, ma la strategia può sceglierla anche se restano altre mosse.",
+    "Le carte già sulle basi non si possono riprendere.",
+    "La posizione delle zone è scelta qui: le ali sono su un'unica fila, con il tronco sotto al centro, e tallone e pozzo in alto a sinistra."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il riempimento di un posto vuoto dal tronco è obbligatorio e immediato, come dice la pagina («immediately filled»).",
+      "modifiche": [
+        [
+          "m",
+          "riempi_da_tronco",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento di un posto vuoto dal tronco è obbligatorio e immediato, come dice la pagina («immediately filled»).",
+          "Risposta «No»: riempire un posto vuoto dal tronco è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Finito il tronco, riempire un posto vuoto è facoltativo (la pagina dice «may be filled»), con la cima del pozzo o la prima carta del tallone.",
+      "modifiche": [
+        [
+          "q",
+          "pozzo_ala",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "tallone_ala",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Finito il tronco, riempire un posto vuoto è facoltativo (la pagina dice «may be filled»), con la cima del pozzo o la prima carta del tallone.",
+          "Risposta «No»: finito il tronco, riempire un posto vuoto è obbligatorio."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina dice di girare il tallone quando dalle ali non ci sono più mosse: la pesca ha la priorità più bassa, ma la strategia può sceglierla anche se restano altre mosse.",
+      "modifiche": [
+        [
+          "q",
+          "pesca",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice di girare il tallone quando dalle ali non ci sono più mosse: la pesca ha la priorità più bassa, ma la strategia può sceglierla anche se restano altre mosse.",
+          "Risposta «No»: si gira il tallone solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte già sulle basi non si possono riprendere.",
+      "modifiche": [
+        [
+          "cp",
+          "riempi_da_tronco",
+          "riempi_da_tronco_riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non si possono riprendere.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La posizione delle zone è scelta qui: le ali sono su un'unica fila, con il tronco sotto al centro, e tallone e pozzo in alto a sinistra.",
+    "Si segue la regola principale della pagina, senza costruzioni sulle ali. La variante di Helen L. Coops (si scende per seme, al massimo tre carte per posto), usata da molti programmi, non è inclusa."
+  ]
+}

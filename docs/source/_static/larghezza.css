@@ -1,0 +1,22 @@
+/* La pagina occupa tutta la larghezza della finestra (il tema la ferma a 800px). */
+.wy-nav-content {
+    max-width: none;
+}
+
+/* Il testo delle celle va a capo, invece di allargare la tabella oltre la pagina. */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
+
+/* Anche nomi di file e percorsi dentro le celle possono andare a capo. */
+.wy-table-responsive table code.literal,
+.wy-table-responsive table code.literal span.pre {
+    white-space: normal;
+    overflow-wrap: break-word;   /* i nomi restano interi se c'è posto */
+}
+
+/* Anche le serie senza spazi (per esempio «a|b|c») si spezzano invece di sporgere. */
+.wy-table-responsive table td {
+    overflow-wrap: anywhere;
+}

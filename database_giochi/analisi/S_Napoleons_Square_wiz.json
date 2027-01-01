@@ -1,0 +1,318 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Napoleons_Square_wiz",
+    "titolo": "Napoleon's Square",
+    "fonte": "https://en.wikipedia.org/wiki/Napoleon%27s_Square",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 12 mazzetti da 4 carte (48 in tutto), su tre lati di un quadrato.\n- Carte coperte: nessuna.\n- Tallone: 56 carte coperte.\n- Altre zone: pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui mazzetti in discesa per seme.\n- Gruppi di carte: solo la sequenza ordinata intera, da un mazzetto all'altro.\n- Posti vuoti: in un mazzetto vuoto va qualsiasi carta o sequenza.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.78,
+        "larghezza": 0.08,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.78,
+        "larghezza": 0.08,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi1",
+      "tipo": "basi_seme",
+      "etichetta": "Basi 1",
+      "posizione": {
+        "x": 0.24,
+        "y": 0.78,
+        "larghezza": 0.35,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi2",
+      "tipo": "basi_seme",
+      "etichetta": "Basi 2",
+      "posizione": {
+        "x": 0.62,
+        "y": 0.78,
+        "larghezza": 0.35,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "tableau",
+      "tipo": "cornice",
+      "etichetta": "Tableau",
+      "pile": 12,
+      "lati": "sinistra:4,alto:4,destra:4",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.05,
+        "larghezza": 0.7,
+        "altezza": 0.68
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.35,
+        "larghezza": 0.12,
+        "altezza": 0.1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tableau",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 56,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tableau_a_base1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tableau_a_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_a_base1",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_a_base2",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sposta_sequenza_tableau",
+      "da": "sequenza(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_a_tableau",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le 48 carte del tableau sono distribuite scoperte nei 12 mazzetti (regola standard della famiglia Forty Thieves/Napoleon at St Helena; la pagina specifica che la carta in cima è giocabile e le sequenze si muovono come una sola unità).",
+    "Le 8 basi sono suddivise in due zone da 4 basi per seme (basi1 e basi2) crescenti dall'Asso al Re, posizionate sul quarto lato del quadrato.",
+    "Dal tallone si gira una carta alla volta nel pozzo senza alcun riciclo o rimescolamento (la pagina specifica che il tallone si scorre una volta sola).",
+    "Le carte sulle basi non possono tornare sul tableau.",
+    "La sequenza ordinata viene mossa per intero come unità ('sequences can be moved as a unit', parametro vuoto in sequenza(zona))."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non possono tornare sul tableau.",
+      "modifiche": [
+        [
+          "cp",
+          "sposta_sequenza_tableau",
+          "sposta_sequenza_tableau_riporta1",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi1"
+          }
+        ],
+        [
+          "cp",
+          "sposta_sequenza_tableau",
+          "sposta_sequenza_tableau_riporta2",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi2"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non possono tornare sul tableau.",
+          "Risposta «No»: le carte delle basi possono tornare sul tableau."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La sequenza ordinata viene mossa per intero come unità ('sequences can be moved as a unit', parametro vuoto in sequenza(zona)).",
+      "modifiche": [
+        [
+          "m",
+          "sposta_sequenza_tableau",
+          {
+            "param": "tutte"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La sequenza ordinata viene mossa per intero come unità ('sequences can be moved as a unit', parametro vuoto in sequenza(zona)).",
+          "Risposta «No»: di una sequenza si può spostare anche solo una parte."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Dal tallone si gira una carta alla volta nel pozzo senza alcun riciclo o rimescolamento (la pagina specifica che il tallone si scorre una volta sola).",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Dal tallone si gira una carta alla volta nel pozzo senza alcun riciclo o rimescolamento (la pagina specifica che il tallone si scorre una volta sola).",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le 48 carte del tableau sono distribuite scoperte nei 12 mazzetti (regola standard della famiglia Forty Thieves/Napoleon at St Helena; la pagina specifica che la carta in cima è giocabile e le sequenze si muovono come una sola unità).",
+      "modifiche": [
+        [
+          "d",
+          "tableau",
+          {
+            "coperte": "tranne_ultima"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le 48 carte del tableau sono distribuite scoperte nei 12 mazzetti (regola standard della famiglia Forty Thieves/Napoleon at St Helena; la pagina specifica che la carta in cima è giocabile e le sequenze si muovono come una sola unità).",
+          "Risposta «No»: solo l'ultima carta di ogni pila è scoperta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le 8 basi sono suddivise in due zone da 4 basi per seme (basi1 e basi2) crescenti dall'Asso al Re, posizionate sul quarto lato del quadrato."
+  ]
+}

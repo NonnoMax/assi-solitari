@@ -1,0 +1,211 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Nine_Across_wiz",
+    "titolo": "Nine Across",
+    "fonte": "https://en.wikipedia.org/wiki/Klondike_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Max ribaltamenti (3).\n\n2. Preparazione del tavolo\n- Tavolo: 9 colonne, da 1 a 9 carte (45 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 7 carte coperte.\n- Altre zone: pozzo e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, in salita fino a 13 carte dal valore della prima carta portata su una base; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va solo una carta, o una sequenza che comincia con una carta, del valore che precede quello di partenza delle basi.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Max ribaltamenti» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: la prima carta portata su una base, scelta dal giocatore, dà il valore di partenza a tutte; la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.11,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi",
+      "sistemate": true
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 9,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 1.0,
+        "altezza": 0.78
+      },
+      "forma": {
+        "colonne": 9,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 7,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "apre_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "valore_delle_basi",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,giro,massimo:13"
+    },
+    {
+      "nome": "pozzo_apre",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "valore_delle_basi",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,giro,massimo:13"
+    },
+    {
+      "nome": "sposta_sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "effetto": "nessuno",
+      "parametro": "tutte | sotto_le_basi:basi",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "effetto": "nessuno",
+      "parametro": "| sotto_le_basi:basi",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "effetto": "ricicla_illimitato",
+      "parametro": "1"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,pozzo,colonne)"
+  },
+  "assunzioni": [
+    "La disposizione a 9 colonne è intesa a scala da 1 a 9 carte (totale 45 carte, con 7 nel tallone), mantenendo l'impostazione triangolare di Klondike descritta nella pagina.",
+    "Il passaggio delle carte dal tallone al pozzo avviene carta per carta con riciclo ripetuto ('one by one as many times as required'), qui limitato dal parametro «Max ribaltamenti» (predefinito 3).",
+    "La costruzione sul tableau segue le regole generali di Klondike (colori alterni decrescenti)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il passaggio delle carte dal tallone al pozzo avviene carta per carta con riciclo ripetuto ('one by one as many times as required'), qui limitato dal parametro «Max ribaltamenti» (predefinito 3).",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 0
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il passaggio delle carte dal tallone al pozzo avviene carta per carta con riciclo ripetuto ('one by one as many times as required'), qui limitato dal parametro «Max ribaltamenti» (predefinito 3).",
+          "Risposta «No»: il pozzo non si ribalta: un solo passaggio."
+        ]
+      ]
+    }
+  ]
+}

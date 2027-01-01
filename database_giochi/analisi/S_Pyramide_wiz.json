@@ -1,0 +1,326 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Pyramide_wiz",
+    "titolo": "Pyramide (Big Harp)",
+    "fonte": "https://en.wikipedia.org/wiki/Pyramide_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne, da 1 a 10 carte (55 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 49 carte coperte.\n- Altre zone: pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va solo un Re, o una sequenza che comincia con un Re.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (prima serie)",
+      "posizione": {
+        "x": 0.22,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi2",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (seconda serie)",
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.23,
+        "larghezza": 1.0,
+        "altezza": 0.77
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 49,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base2",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Colonne vuote: la pagina offre due varianti, qualsiasi carta (facile) o solo un Re (difficile). Si è scelto solo il Re, la regola del Klondike a cui la pagina rimanda.",
+    "La pagina distribuisce 9, 8, …, 0 carte coperte più una fila scoperta, cioè colonne da 10 a 1. Qui le colonne vanno da 1 a 10, in ordine speculare, senza effetto sul gioco.",
+    "Le basi salgono per seme dall'Asso al Re: la pagina dice solo di costruire in ordine crescente dagli Assi su 8 basi. Si è usata la regola classica, due basi per seme.",
+    "Le sequenze ordinate a colori alterni si spostano intere o in parte, senza limite di carte, come nel Klondike.",
+    "Le carte sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+    "Si pesca una carta alla volta e il pozzo si ribalta una sola volta, quindi i passaggi del tallone sono due in tutto.",
+    "Sconfitta: nessuna mossa utile possibile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Colonne vuote: la pagina offre due varianti, qualsiasi carta (facile) o solo un Re (difficile). Si è scelto solo il Re, la regola del Klondike a cui la pagina rimanda.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "zona_vuota"
+          }
+        ],
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione2": "zona_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Colonne vuote: la pagina offre due varianti, qualsiasi carta (facile) o solo un Re (difficile). Si è scelto solo il Re, la regola del Klondike a cui la pagina rimanda.",
+          "Risposta «No»: su un posto vuoto va qualsiasi carta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi",
+          "riporta_basi2",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi2",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le sequenze ordinate a colori alterni si spostano intere o in parte, senza limite di carte, come nel Klondike.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le sequenze ordinate a colori alterni si spostano intere o in parte, senza limite di carte, come nel Klondike.",
+          "Risposta «No»: si sposta una carta alla volta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si pesca una carta alla volta e il pozzo si ribalta una sola volta, quindi i passaggi del tallone sono due in tutto.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si pesca una carta alla volta e il pozzo si ribalta una sola volta, quindi i passaggi del tallone sono due in tutto.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: nessuna mossa utile possibile (la pagina non la definisce)."
+  ]
+}

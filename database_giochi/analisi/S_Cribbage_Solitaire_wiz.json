@@ -1,0 +1,198 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Cribbage_Solitaire_wiz",
+    "titolo": "Cribbage Solitaire",
+    "fonte": "https://en.wikipedia.org/wiki/Cribbage_solitaire",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: quello del cribbage: l'Asso vale 1, le figure 10.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: due mani da 6 carte (12 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 40 carte coperte.\n- Altre zone: la terza mano (crib) e le carte già contate, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle delle due mani.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: due carte di ogni mano vanno nel crib.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: preparato il crib, si gira una carta comune che vale per le due mani e per il crib; poi si danno altre 12 carte.\n- Giri del tallone: uno solo, in quattro distribuzioni.\n- Regole particolari: punti del cribbage: 2 per ogni somma di 15 e per ogni coppia, uno per carta nelle scale, 4 o 5 per il colore, 1 per il Fante del seme della carta comune, 2 se la carta comune è un Fante.\n\n4. Condizione di vittoria\n- Vittoria: in quattro distribuzioni si fanno almeno 101 punti.\n- Sconfitta: dopo quattro distribuzioni i punti sono meno di 101.\n- Risultato: punti che mancano a 101 (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la soglia, che si potrebbe scegliere fra 101 e 121, è fissata a 101.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "crib",
+      "tipo": "pila",
+      "etichetta": "Crib",
+      "posizione": {
+        "x": 0.22,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "mano1",
+      "tipo": "pila",
+      "etichetta": "Prima mano",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.36,
+        "larghezza": 0.5,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "mano2",
+      "tipo": "pila",
+      "etichetta": "Seconda mano",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.72,
+        "larghezza": 0.5,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "punti",
+      "tipo": "contatore",
+      "etichetta": "Punti",
+      "posizione": {
+        "x": 0.61,
+        "y": 0.0,
+        "larghezza": 0.14,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "usate",
+      "tipo": "scarti",
+      "etichetta": "Carte contate",
+      "posizione": {
+        "x": 0.82,
+        "y": 0.0,
+        "larghezza": 0.18,
+        "altezza": 0.25
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "mano1",
+      "schema": "n_carte",
+      "carte": 6,
+      "scelte": "",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "mano2",
+      "schema": "n_carte",
+      "carte": 6,
+      "scelte": "",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 40,
+      "scelte": "",
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "crib_da_mano1",
+      "da": "ogni_carta(zona)",
+      "da_zona": "mano1",
+      "a": "cima(zona)",
+      "a_zona": "crib",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "| max:2"
+    },
+    {
+      "nome": "crib_da_mano2",
+      "da": "ogni_carta(zona)",
+      "da_zona": "mano2",
+      "a": "cima(zona)",
+      "a_zona": "crib",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "| min:2,max:4"
+    },
+    {
+      "nome": "conta",
+      "da": "tutta(zona)",
+      "da_zona": "crib,mano1,mano2",
+      "a": "fuori_gioco",
+      "a_zona": "usate",
+      "condizione": "sempre",
+      "effetto": "cribbage",
+      "parametro": "punti:4"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "punti_mancanti(punti:101)"
+  },
+  "assunzioni": [
+    "Si segue la versione di Peter Arnold: 13 carte per mano, quattro mani.",
+    "La soglia di vittoria è 101 punti (il giocatore può sceglierne una tra 101 e 121).",
+    "Lo starter si gira solo dopo aver completato il crib.",
+    "Risultato: punti che mancano alla soglia (0 = vittoria)."
+  ],
+  "regole_non_esprimibili": [],
+  "pulsanti": [
+    {
+      "azione": "conta",
+      "etichetta": "Conta",
+      "posizione": {
+        "x": 0.425,
+        "y": 0.08,
+        "larghezza": 0.16,
+        "altezza": 0.1
+      }
+    }
+  ],
+  "note": [
+    "Risultato: punti che mancano alla soglia (0 = vittoria).",
+    "Si segue la versione di Peter Arnold: 13 carte per mano, quattro mani."
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Fortezza_wiz",
+    "titolo": "Fortezza",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 12 posti a rettangolo, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 36 carte coperte.\n- Altre zone: 4 basi con gli Assi; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni posto e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui posti del rettangolo in discesa per seme.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da un posto all'altro.\n- Posti vuoti: in un posto vuoto va qualsiasi carta, solo dal pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.8,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (Assi)",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "rettangolo",
+      "tipo": "griglia",
+      "etichetta": "Rettangolo",
+      "pile": 12,
+      "disposizione": "celle:0,0;1,0;2,0;3,0;0,1;3,1;0,2;3,2;0,3;1,3;2,3;3,3",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.25,
+        "larghezza": 0.6,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "rettangolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 36,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "rettangolo_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "rettangolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "rettangolo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "rettangolo",
+      "condizione": "scende_stesso_seme",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_rettangolo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "rettangolo",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "«Smazzate: due» è interpretato come due passaggi del tallone: il pozzo si ribalta una sola volta (ricicla_tallone) e poi il gioco finisce.",
+    "La pagina dice che le carte pescate vanno sulle basi, nei vuoti o sulle sequenze, altrimenti nel pozzo. Nel modello ogni pescata va nel pozzo e da lì la carta si gioca subito con le mosse dal pozzo (pozzo_base, pozzo_rettangolo). Il risultato è lo stesso, perché le carte del pozzo sono liberamente riprendibili.",
+    "I vuoti del rettangolo si riempiono con la carta in cima al pozzo, quindi con quelle pescate dal tallone; la pagina non permette esplicitamente di riempirli con carte del rettangolo, e non lo si è ammesso.",
+    "Sulle carte del rettangolo si costruisce per seme in discesa (ordine inverso rispetto alle basi), come dice la pagina; le sequenze si spostano anche in parte («parametro: tutte»).",
+    "Sulle basi si sale dall'Asso al Re. La pagina non dice se dal rettangolo si possano riprendere carte dalle basi: si presume di no.",
+    "Sconfitta: nessuna mossa che porti a una posizione nuova (la pagina non la definisce).",
+    "Posizione delle zone sul tavolo: il disegno è illeggibile. Si è usato un rettangolo 4×4 con 12 posti sul bordo, Assi in alto (nel disegno stanno agli angoli) e pozzo in basso a destra."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "I vuoti del rettangolo si riempiono con la carta in cima al pozzo, quindi con quelle pescate dal tallone; la pagina non permette esplicitamente di riempirli con carte del rettangolo, e non lo si è ammesso.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "I vuoti del rettangolo si riempiono con la carta in cima al pozzo, quindi con quelle pescate dal tallone; la pagina non permette esplicitamente di riempirli con carte del rettangolo, e non lo si è ammesso.",
+          "Risposta «No»: i vuoti del rettangolo si riempiono anche con carte del rettangolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Sulle basi si sale dall'Asso al Re. La pagina non dice se dal rettangolo si possano riprendere carte dalle basi: si presume di no.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "sequenza_riporta",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sulle basi si sale dall'Asso al Re. La pagina non dice se dal rettangolo si possano riprendere carte dalle basi: si presume di no.",
+          "Risposta «No»: le carte delle basi possono tornare sul rettangolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "«Smazzate: due» è interpretato come due passaggi del tallone: il pozzo si ribalta una sola volta (ricicla_tallone) e poi il gioco finisce.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«Smazzate: due» è interpretato come due passaggi del tallone: il pozzo si ribalta una sola volta (ricicla_tallone) e poi il gioco finisce.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Sulle carte del rettangolo si costruisce per seme in discesa (ordine inverso rispetto alle basi), come dice la pagina; le sequenze si spostano anche in parte («parametro: tutte»).",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sulle carte del rettangolo si costruisce per seme in discesa (ordine inverso rispetto alle basi), come dice la pagina; le sequenze si spostano anche in parte («parametro: tutte»).",
+          "Risposta «No»: una sequenza si sposta solo per intero."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina dice che le carte pescate vanno sulle basi, nei vuoti o sulle sequenze, altrimenti nel pozzo. Nel modello ogni pescata va nel pozzo e da lì la carta si gioca subito con le mosse dal pozzo (pozzo_base, pozzo_rettangolo). Il risultato è lo stesso, perché le carte del pozzo sono liberamente riprendibili.",
+    "Posizione delle zone sul tavolo: il disegno è illeggibile. Si è usato un rettangolo 4×4 con 12 posti sul bordo, Assi in alto (nel disegno stanno agli angoli) e pozzo in basso a destra.",
+    "Sconfitta: nessuna mossa che porti a una posizione nuova (la pagina non la definisce)."
+  ]
+}

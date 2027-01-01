@@ -1,0 +1,141 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Edvige_wiz",
+    "titolo": "Edvige (40 carte)",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso alla Donna, un mazzetto per valore; i Re non hanno un mazzetto.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 mazzetti da 4 carte (48 in tutto), uno per valore dall'Asso alla Donna.\n- Carte coperte: tutte.\n- Tallone: 4 carte coperte.\n- Altre zone: posto per la carta in mano e per i Re scartati, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta in mano.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: la carta in mano va scoperta sotto il mazzetto del suo valore e si prende in mano la cima di quel mazzetto.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si pesca una carta all'inizio e dopo ogni Re.\n- Giri del tallone: non applicabile.\n- Regole particolari: un Re in mano si scarta.\n\n4. Condizione di vittoria\n- Vittoria: ogni mazzetto ha le quattro carte del suo valore.\n- Sconfitta: esce il quarto Re, o finisce il tallone, prima che i mazzetti siano a posto.\n- Risultato: mazzetti non a posto (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: ogni carta ha un solo posto.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti (Re)",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pacchetti",
+      "tipo": "griglia",
+      "etichetta": "Pacchetti",
+      "pile": 9,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.25,
+        "larghezza": 0.6,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 3
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "pacchetti",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 4,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarta_re",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "al_posto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "pacchetti",
+      "condizione": "sempre",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "scambia_cima"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Pacchetti non risolti",
+    "asse_y": "Frequenza",
+    "risultato": "fuori_posto(pacchetti)",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Mazzo da 40 carte (A-7, J, Q, K): la pagina indica 40 carte e nove pacchetti. Il J ha posto 8 e la Q posto 9, come dice il testo (per il J l'esempio è il pacchetto numero otto), quindi il rango coincide con il posto.",
+    "Le 4 carte restanti (40 - 36) formano il tallone coperto: la pagina non le nomina, ma sono le uniche che avanzano.",
+    "La carta che sta sotto la carta infilata in fondo al pacchetto e quella presa dalla cima tornano nel gioco come in D_Edvige (scambia_cima): la carta presa si tratta subito allo stesso modo.",
+    "Il Re estratto da un pacchetto torna, con lo scambio, in cima al tallone e da lì si scarta; l'effetto è quello descritto (scarto del Re e nuova carta dal tallone).",
+    "La pagina non definisce la sconfitta: si perde quando non ci sono più mosse e i pacchetti non sono tutti a posto.",
+    "Vittoria: tutti i pacchetti hanno solo carte del proprio valore (lo scopo dichiarato); i Re sono per forza tutti scartati, perché non possono stare in un pacchetto.",
+    "Pacchetti e tallone sono disposti sul tavolo a piacere (disegno della fig. 23 non disponibile): griglia 3×3 al centro, tallone in alto a sinistra e scarti in alto a destra."
+  ],
+  "regole_non_esprimibili": []
+}

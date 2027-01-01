@@ -1,0 +1,192 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_King_Tut_wiz",
+    "titolo": "King Tut (Tut's Tomb)",
+    "fonte": "https://en.wikipedia.org/wiki/Pyramid_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante 11, Donna 12, Re 13.\n- Opzioni: Carte per pescata, da 1 a 5 (3); Con rimescolamento (no); Max ribaltamenti (3).\n\n2. Preparazione del tavolo\n- Tavolo: una piramide di 7 file, da 1 a 7 carte (28 in tutto), con il Re di picche in punta.\n- Carte coperte: nessuna.\n- Tallone: 24 carte coperte.\n- Altre zone: pozzo e carte eliminate, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: quelle della piramide non coperte da carte della fila sotto e la cima del pozzo.\n- Eliminazioni: i Re da soli; due carte giocabili che insieme fanno 13.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Max ribaltamenti» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate, comprese quelle del tallone e del pozzo.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "eliminate",
+      "tipo": "scarti",
+      "etichetta": "Carte eliminate",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "piramide",
+      "tipo": "piramide",
+      "etichetta": "Piramide",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.25,
+        "larghezza": 0.8,
+        "altezza": 0.75
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "piramide",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:p"
+    },
+    {
+      "zona": "piramide",
+      "schema": "piramide",
+      "carte": 7,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re_piramide",
+      "da": "esposta(zona)",
+      "da_zona": "piramide",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_pozzo",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia_13",
+      "da": "coppia(zona)",
+      "da_zona": "piramide,pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "somma_target",
+      "parametro": "13",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "3",
+      "effetto": "ricicla_illimitato"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il Re di picche è la carta al vertice della piramide ed è una delle 28 carte: la pagina dice che si posa per primo e rappresenta il re in cima alla piramide.",
+    "Ciò che la variante non cambia segue il Pyramid principale: mazzo da 52, piramide di 7 file scoperte, 24 carte nel tallone, Re eliminati da soli.",
+    "Le 3 carte vanno insieme sul pozzo e si può usare solo quella in cima; usata quella, si libera la successiva.",
+    "Il pozzo si ribalta senza mescolare: la pagina dice di ripetere finché non si possono più fare coppie e non dà un numero massimo di giri, quindi i ribaltamenti sono limitati dal parametro «Max ribaltamenti» (predefinito 3).",
+    "«Placing all cards totalling 13 in a stack» è inteso come: le carte eliminate vanno in un'unica pila fuori gioco.",
+    "Per vincere vanno eliminate tutte le carte, anche quelle di tallone e pozzo, come nelle regole principali (la sola piramide basta nella variante distinta «Relaxed Pyramid»)."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Il Re di picche è la carta al vertice della piramide ed è una delle 28 carte: la pagina dice che si posa per primo e rappresenta il re in cima alla piramide.",
+    "«Placing all cards totalling 13 in a stack» è inteso come: le carte eliminate vanno in un'unica pila fuori gioco."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Il pozzo si ribalta senza mescolare: la pagina dice di ripetere finché non si possono più fare coppie e non dà un numero massimo di giri, quindi i ribaltamenti sono limitati dal parametro «Max ribaltamenti» (predefinito 3).",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 0
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il pozzo si ribalta senza mescolare: la pagina dice di ripetere finché non si possono più fare coppie e non dà un numero massimo di giri, quindi i ribaltamenti sono limitati dal parametro «Max ribaltamenti» (predefinito 3).",
+          "Risposta «No»: il pozzo non si ribalta: un solo passaggio."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Grand_Duchess_wiz",
+    "titolo": "Grand Duchess",
+    "fonte": "https://en.wikipedia.org/wiki/Duchess_of_Luynes",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (3).\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile da una carta (4 in tutto).\n- Carte coperte: la riserva.\n- Tallone: 98 carte coperte.\n- Altre zone: riserva di 2 carte; 8 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila; a tallone finito, anche tutte le carte della riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: ricevono carte solo dal tallone.\n- Uso del tallone: si dà una carta scoperta a ogni pila e se ne mettono 2 coperte nella riserva; finito il tallone, la riserva si scopre.\n- Giri del tallone: finite le mosse, pile e riserva si raccolgono senza mescolare e tornano tallone, 3 volte; dopo l'ultima non si danno più carte alla riserva.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 3,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.05,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila_coperta",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.05,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_crescenti",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti (A->K)",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.05,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_decrescenti",
+      "tipo": "griglia",
+      "etichetta": "Basi decrescenti (K->A)",
+      "pile": 4,
+      "posizione": {
+        "x": 0.45,
+        "y": 0.3,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "tableau",
+      "tipo": "colonne",
+      "etichetta": "Tableau",
+      "pile": 4,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.55,
+        "larghezza": 0.7,
+        "altezza": 0.4
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.85,
+        "larghezza": 0.1,
+        "altezza": 0.1
+      }
+    },
+    {
+      "nome": "scoperta",
+      "tipo": "pila",
+      "etichetta": "Riserva scoperta"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tableau",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 2,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 98,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tableau_a_base_crescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_crescenti",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tableau_a_base_decrescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_decrescenti",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "riserva_a_base_crescente",
+      "da": "ogni_carta(zona)",
+      "da_zona": "scoperta",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_crescenti",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_a_base_decrescente",
+      "da": "ogni_carta(zona)",
+      "da_zona": "scoperta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_decrescenti",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "tableau_a_avvio",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_decrescenti",
+      "effetto": "nessuno",
+      "condizione": "base_unica",
+      "operatore": "e",
+      "condizione2": "valori_elenco",
+      "parametro": "K"
+    },
+    {
+      "nome": "riserva_a_avvio",
+      "da": "ogni_carta(zona)",
+      "da_zona": "scoperta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_decrescenti",
+      "effetto": "nessuno",
+      "condizione": "base_unica",
+      "operatore": "e",
+      "condizione2": "valori_elenco",
+      "parametro": "K"
+    },
+    {
+      "nome": "scopri_riserva",
+      "da": "tutta(zona)",
+      "da_zona": "riserva",
+      "a": "cima(zona)",
+      "a_zona": "scoperta",
+      "condizione": "tallone_vuoto",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "extra:2>riserva,salvo_ultimo"
+    },
+    {
+      "nome": "raccogli",
+      "da": "tutta(zona)",
+      "da_zona": "tableau,riserva,scoperta",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "tallone_vuoto",
+      "operatore": "e",
+      "condizione2": "nessuna_altra_mossa",
+      "parametro": "giri:3,inverso",
+      "effetto": "capovolgi"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le basi decrescenti sono state modellate come 4 colonne che accettano un Re su colonna vuota e poi scendono per seme, per distinguerle dalle 4 basi_seme crescenti.",
+    "Sconfitta dichiarata quando non ci sono più mosse giocabili e non sono rimasti redeal disponibili."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Le basi decrescenti sono state modellate come 4 colonne che accettano un Re su colonna vuota e poi scendono per seme, per distinguerle dalle 4 basi_seme crescenti.",
+    "Sconfitta dichiarata quando non ci sono più mosse giocabili e non sono rimasti redeal disponibili."
+  ]
+}

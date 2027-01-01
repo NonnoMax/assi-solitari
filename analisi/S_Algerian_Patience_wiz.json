@@ -1,0 +1,283 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Algerian_Patience_wiz",
+    "titolo": "Algerian Patience",
+    "fonte": "",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 colonne da una carta e 6 pile di riserva da 4 carte (32 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 64 carte coperte.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e di ogni pila di riserva, e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; la cima può passare sull'altra base dello stesso seme.\n- Spostamenti: sulle colonne in salita o in discesa per seme, con Asso e Re vicini.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna vuota va qualsiasi carta; le pile di riserva ne ricevono solo dal tallone.\n- Uso del tallone: si danno 2 carte a ogni pila di riserva; le ultime 8 vanno una per colonna.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si può distribuire in qualsiasi momento; la carta di partenza di una base non si sposta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti (Asso → Re)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.47,
+        "altezza": 0.17
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti (Re → Asso)",
+      "posizione": {
+        "x": 0.53,
+        "y": 0.0,
+        "larghezza": 0.47,
+        "altezza": 0.17
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.21,
+        "larghezza": 1.0,
+        "altezza": 0.43
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "colonne",
+      "etichetta": "Riserva",
+      "pile": 6,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.67,
+        "larghezza": 0.72,
+        "altezza": 0.33
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.67,
+        "larghezza": 0.11,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.67,
+        "larghezza": 0.12,
+        "altezza": 0.1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "re",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 64,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base_crescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base_decrescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_crescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_decrescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "stesso_seme_adiacente_circolare",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "stesso_seme_adiacente_circolare",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_crescente_a_decrescente",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_su",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_decrescente_a_crescente",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_giu",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci_riserva",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "sempre",
+      "parametro": "per_pila:2,lascia:8",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci_colonne",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "ultime:8",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Forma classica: 1 carta in ciascuna delle 8 colonne e 6 pile di riserva da 4 carte (le regole citano anche 4 colonne da 1 e 4 da 2, e riserve da 6: non usate).",
+    "Gli 8 Assi e Re di partenza si tolgono dal mazzo prima di distribuire: restano 64 carte nel tallone.",
+    "Le carte della riserva sono tutte scoperte; si muove solo quella in cima.",
+    "Distribuzione dal tallone: 64 carte non si dividono in giri da 12 più un ultimo giro da 8. Si fanno 4 giri da 12 (2 per pila di riserva), un giro da 8 sulla riserva (2 alle prime due pile, 1 alle altre) e l'ultimo da 8, una per colonna.",
+    "Dal tallone si può distribuire in qualsiasi momento, anche con colonne o pile di riserva vuote. Le pile di riserva vuote si riempiono solo con le distribuzioni.",
+    "Passaggio tra le basi dello stesso seme (indicato come variante): ammesso in qualsiasi momento, una carta alla volta, tranne la carta di partenza.",
+    "Le carte sulle basi non tornano sulle colonne.",
+    "Ordine di priorità: basi, poi dalla riserva alle colonne, tra colonne, tra basi e infine il tallone. Strategia (look-ahead 2), numero di partite (100) e posizione delle zone sono scelte dell'analisi."
+  ],
+  "regole_non_esprimibili": []
+}

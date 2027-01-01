@@ -1,0 +1,193 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Simple_Simon_wiz",
+    "titolo": "Simple Simon",
+    "fonte": "https://en.wikipedia.org/wiki/Simple_Simon_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne, da sinistra 8, 8, 8, 7, 6, 5, 4, 3, 2 e 1 carte (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: pila delle sequenze complete, vuota.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: una sequenza completa per seme, dal Re all'Asso, esce dal gioco.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne in discesa, di qualsiasi seme.\n- Gruppi di carte: sequenze ordinate dello stesso seme, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 4 sequenze complete sono uscite.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "completate",
+      "tipo": "scarti",
+      "etichetta": "Basi (serie completate)",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.0,
+        "larghezza": 0.13,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 10,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 9,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 8,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 7,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 6,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 5,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 3,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_seq_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "rimuovi_sequenza"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Tutte le carte sono scoperte: la pagina dice che sono distribuite «rivolte verso il giocatore».",
+    "La distribuzione è fatta a giri successivi (10, 9, 8, 7, 6, 5, 4 e 3 carte, sempre dalla prima colonna): dà colonne da 8, 8, 8, 7, 6, 5, 4, 3, 2, 1. La pagina indica solo le lunghezze, non l'ordine in cui si danno le carte.",
+    "Su una carta si può posare una carta di qualsiasi seme che vale un punto in meno. Non c'è giro dal Re all'Asso.",
+    "Si può spostare anche solo una parte finale di una sequenza dello stesso seme, senza limiti di lunghezza.",
+    "In una colonna vuota va una carta o una sequenza dello stesso seme. Le sequenze di semi misti si spostano solo un blocco alla volta, come alcune versioni descritte dalla pagina richiedono al giocatore.",
+    "La serie completa dal Re all'Asso va nelle basi automaticamente: la pagina dice solo che «può» essere spostata.",
+    "Sconfitta: nessuna mossa che porti a una posizione nuova (la pagina non la definisce).",
+    "La pagina non dice dove stanno le basi sul tavolo: sono in alto a destra."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La distribuzione è fatta a giri successivi (10, 9, 8, 7, 6, 5, 4 e 3 carte, sempre dalla prima colonna): dà colonne da 8, 8, 8, 7, 6, 5, 4, 3, 2, 1. La pagina indica solo le lunghezze, non l'ordine in cui si danno le carte.",
+    "La pagina non dice dove stanno le basi sul tavolo: sono in alto a destra.",
+    "Sconfitta: nessuna mossa che porti a una posizione nuova (la pagina non la definisce).",
+    "Tutte le carte sono scoperte: la pagina dice che sono distribuite «rivolte verso il giocatore»."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Si può spostare anche solo una parte finale di una sequenza dello stesso seme, senza limiti di lunghezza.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si può spostare anche solo una parte finale di una sequenza dello stesso seme, senza limiti di lunghezza.",
+          "Risposta «No»: una sequenza dello stesso seme si sposta solo per intero."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Salic_Law_wiz",
+    "titolo": "Salic Law (Legge salica)",
+    "fonte": "https://en.wikipedia.org/wiki/Salic_Law_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Fante; i Re aprono le colonne e le Donne si scartano.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: una colonna aperta da un Re; ogni altro Re ne apre una nuova, fino a 8.\n- Carte coperte: nessuna.\n- Tallone: 95 carte coperte.\n- Altre zone: 8 basi con gli Assi; Donne scartate, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la carta girata.\n- Eliminazioni: le Donne, appena arrivano in cima a una colonna.\n- Basi: 8 dall'Asso al Fante, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna con il solo Re va qualsiasi carta di un'altra colonna.\n- Uso del tallone: si gira una carta alla volta, che va su una base o in fondo all'ultima colonna aperta.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi, tranne le Donne scartate e gli 8 Re che restano nelle colonne.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nel tallone e nelle colonne, senza contare i Re (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: sulle colonne non si costruisce; i semi non contano, quindi il programma usa solo carte di cuori.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 8,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Mazzo",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.4,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi (dall'Asso al Fante)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.84,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "regine",
+      "tipo": "scarti",
+      "etichetta": "Donne (fuori gioco)",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.4,
+        "larghezza": 0.84,
+        "altezza": 0.6
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1
+    },
+    {
+      "zona": "colonne",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:*"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 95
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarta_regina",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "regine",
+      "condizione": "valori_elenco",
+      "parametro": "Q",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "solo_carta_di_partenza",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza"
+    },
+    {
+      "nome": "dai_carta",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "apre_o_continua",
+      "parametro": "K"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "carte_in(tallone,colonne) - 8",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "I semi non contano: le 104 carte sono simulate come 8 serie di cuori.",
+    "Le Donne, che la pagina toglie prima di distribuire, restano nel mazzo simulato e vengono scartate obbligatoriamente appena arrivano in cima a una colonna: così non bloccano nessuna carta.",
+    "I Re stanno in una zona separata sopra le colonne: una colonna vuota del gioco simulato corrisponde a una colonna con il solo Re.",
+    "Gli 8 Assi sono sulle basi fin dall'inizio, mentre nel gioco vero vi arrivano quando escono durante la distribuzione.",
+    "Le 88 carte restanti (comprese le 8 Donne) sono distribuite a giro, 11 per colonna, invece che in colonne di lunghezza variabile delimitate dai Re.",
+    "Un posto vuoto accetta una carta qualsiasi, come nelle regole principali e nella variante di Parlett. La pagina avverte che alcuni programmi lo vietano, rendendo il gioco molto più difficile.",
+    "Sconfitta quando non ci sono più mosse utili (la pagina non la definisce).",
+    "Le basi sono una griglia di 8 pile, perché il formato non ha 8 basi indipendenti dal seme: la strategia potrebbe non valutare le carte sulle basi come sistemate."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "I Re stanno in una zona separata sopra le colonne: una colonna vuota del gioco simulato corrisponde a una colonna con il solo Re.",
+    "I semi non contano: le 104 carte sono simulate come 8 serie di cuori.",
+    "Le Donne, che la pagina toglie prima di distribuire, restano nel mazzo simulato e vengono scartate obbligatoriamente appena arrivano in cima a una colonna: così non bloccano nessuna carta.",
+    "Le basi sono una griglia di 8 pile, perché il formato non ha 8 basi indipendenti dal seme: la strategia potrebbe non valutare le carte sulle basi come sistemate.",
+    "Sconfitta quando non ci sono più mosse utili (la pagina non la definisce)."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Gli 8 Assi sono sulle basi fin dall'inizio, mentre nel gioco vero vi arrivano quando escono durante la distribuzione.",
+      "modifiche": [
+        [
+          "d",
+          "basi",
+          {
+            "carte": 0
+          }
+        ],
+        [
+          "m",
+          "colonna_base",
+          {
+            "condizione2": "asso_su_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Gli 8 Assi sono sulle basi fin dall'inizio, mentre nel gioco vero vi arrivano quando escono durante la distribuzione.",
+          "Risposta «No»: le carte di partenza delle basi sono mescolate nel mazzo e ci vanno quando escono."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Vertical_wiz",
+    "titolo": "Nestor - variante Vertical",
+    "fonte": "https://en.wikipedia.org/wiki/Nestor_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo che i valori siano uguali.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne da 6 carte (42 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 10 carte di riserva.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e tutte le carte della riserva.\n- Eliminazioni: due carte dello stesso valore.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: in una colonna non ci sono due carte dello stesso valore: nella distribuzione la carta doppia si cambia con un'altra.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.82,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Coppie eliminate",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.0,
+        "larghezza": 0.13,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.27,
+        "larghezza": 1.0,
+        "altezza": 0.73
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila_distinte",
+      "carte": 6,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "coppia",
+      "da": "coppia(zona)",
+      "da_zona": "colonne,riserva",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_valore",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive Vertical solo con «7 colonne da 6 e una riserva di 10 carte»: tutte le altre regole sono quelle di Nestor base.",
+    "Tutte le 10 carte della riserva sono libere, come le 4 del gioco base. La riserva sovrapposta con la sola carta in cima disponibile è un'altra variante e non si applica.",
+    "La pagina permette di tenere la riserva scoperta o coperta: si è scelto scoperta, dato che tutte le sue carte sono utilizzabili.",
+    "Il divieto di valori ripetuti in una colonna vale anche per Vertical, perché la variante cambia solo il numero di colonne e di carte di riserva.",
+    "Poiché il formato non sa imporre quel divieto, il gioco generato distribuisce le carte mescolate senza vincoli.",
+    "Le carte delle colonne sono scoperte e sovrapposte, ed è libera solo l'ultima di ogni colonna.",
+    "Sconfitta: nessuna coppia libera con carte ancora sul tavolo (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La pagina permette di tenere la riserva scoperta o coperta: si è scelto scoperta, dato che tutte le sue carte sono utilizzabili.",
+    "Le carte delle colonne sono scoperte e sovrapposte, ed è libera solo l'ultima di ogni colonna.",
+    "Sconfitta: nessuna coppia libera con carte ancora sul tavolo (la pagina non la definisce)."
+  ]
+}

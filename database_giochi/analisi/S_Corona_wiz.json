@@ -1,0 +1,357 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Corona_wiz",
+    "titolo": "Corona",
+    "fonte": "https://en.wikipedia.org/wiki/Corona_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 12 colonne da 3 carte (36 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 68 carte coperte.\n- Altre zone: pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa per seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: una colonna vuota si riempie subito dal tallone; finito il tallone resta vuota.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.08,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.09,
+        "y": 0.0,
+        "larghezza": 0.08,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (prima serie)",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.34,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_bis",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (seconda serie)",
+      "posizione": {
+        "x": 0.56,
+        "y": 0.0,
+        "larghezza": 0.34,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.91,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.12
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.26,
+        "larghezza": 1.0,
+        "altezza": 0.74
+      },
+      "forma": {
+        "colonne": 12,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 68,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_colonna",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base_bis",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_bis",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_bis",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_bis",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Distribuzione iniziale di 3 carte scoperte per ognuna delle 12 colonne (68 nel tallone): la pagina non la indica nel testo e rimanda a Limited, quasi identico, che si distribuisce così.",
+    "Le 8 basi partono vuote e gli Assi si aggiungono quando escono: la pagina non lo specifica.",
+    "La carta girata dal tallone che non si gioca resta in un pozzo, di cui è sempre giocabile la carta in cima, come in Napoleone a Sant'Elena; la pagina parla solo della singola carta girata dal tallone.",
+    "Una colonna vuota si riempie subito e obbligatoriamente con la prima carta del tallone, non con la cima del pozzo.",
+    "Finito il tallone, le colonne vuote restano vuote: la pagina non dice se si possano riempire con altre carte.",
+    "Le carte sulle basi non si possono riportare sulle colonne.",
+    "Sulle colonne l'Asso non va sul Re e il Re non va sull'Asso.",
+    "Sconfitta quando non ci sono più mosse (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Una colonna vuota si riempie subito e obbligatoriamente con la prima carta del tallone, non con la cima del pozzo.",
+      "modifiche": [
+        [
+          "m",
+          "riempi_colonna",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota si riempie subito e obbligatoriamente con la prima carta del tallone, non con la cima del pozzo.",
+          "Risposta «No»: riempire una colonna vuota è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Finito il tallone, le colonne vuote restano vuote: la pagina non dice se si possano riempire con altre carte.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Finito il tallone, le colonne vuote restano vuote: la pagina non dice se si possano riempire con altre carte.",
+          "Risposta «No»: finito il tallone le colonne vuote si riempiono con qualsiasi carta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non si possono riportare sulle colonne.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "colonna_colonna_riporta1",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi"
+          }
+        ],
+        [
+          "cp",
+          "colonna_colonna",
+          "colonna_colonna_riporta2",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_bis"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non si possono riportare sulle colonne.",
+          "Risposta «No»: le carte delle basi possono tornare sulle colonne."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Sulle colonne l'Asso non va sul Re e il Re non va sull'Asso.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione": "costruzione",
+            "param": "scende,stesso_seme,giro"
+          }
+        ],
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione": "costruzione",
+            "param": "scende,stesso_seme,giro"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sulle colonne l'Asso non va sul Re e il Re non va sull'Asso.",
+          "Risposta «No»: fra Re e Asso si può girare."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Distribuzione iniziale di 3 carte scoperte per ognuna delle 12 colonne (68 nel tallone): la pagina non la indica nel testo e rimanda a Limited, quasi identico, che si distribuisce così.",
+    "La carta girata dal tallone che non si gioca resta in un pozzo, di cui è sempre giocabile la carta in cima, come in Napoleone a Sant'Elena; la pagina parla solo della singola carta girata dal tallone.",
+    "Le 8 basi partono vuote e gli Assi si aggiungono quando escono: la pagina non lo specifica.",
+    "Sconfitta quando non ci sono più mosse (la pagina non la definisce)."
+  ]
+}

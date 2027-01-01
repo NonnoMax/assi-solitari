@@ -1,0 +1,201 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Imaginary_Thirteen_wiz",
+    "titolo": "Imaginary Thirteen",
+    "fonte": "https://en.wikipedia.org/wiki/Imaginary_Thirteen",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante 11, Donna 12, Re 13; oltre il 13 si ricomincia da 1.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 carte guida in fila, dall'Asso all'8, che restano ferme.\n- Carte coperte: nessuna.\n- Tallone: 88 carte coperte.\n- Altre zone: 8 basi, ognuna con la carta che vale il doppio della sua guida: 2, 4, 6, 8, 10, Donna, Asso e 3; 4 pile di scarto, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata e la cima di ogni pila di scarto.\n- Eliminazioni: non applicabile.\n- Basi: 8, di qualsiasi seme, in salita di tanti punti quanti ne vale la carta guida, fino al Re; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a una pila di scarto qualsiasi; le pile di scarto danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila di scarto vuota va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tallone e pile di scarto sono vuoti.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nel tallone e nelle pile di scarto (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "marcatori",
+      "tipo": "griglia",
+      "etichetta": "Marcatori (passo)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.85,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.23,
+        "larghezza": 0.85,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "scarti_pile",
+      "tipo": "colonne",
+      "etichetta": "Scarti",
+      "pile": 4,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.5,
+        "larghezza": 0.5,
+        "altezza": 0.5
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "marcatori",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "1:*,2:*,3:*,4:*,5:*,6:*,7:*,8:*"
+    },
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "2:*,4:*,6:*,8:*,10:*,Q:*,1:*,3:*"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 88,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarti_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "scarti_pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,passo:zona=marcatori,fino:K"
+    },
+    {
+      "nome": "tallone_base",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,passo:zona=marcatori,fino:K"
+    },
+    {
+      "nome": "tallone_scarti",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "scarti_pile",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(tallone,scarti_pile)",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La carta del tallone che può andare su una base si può comunque scegliere dove metterla tra le basi che la accettano. La pagina dice che, se si può giocare, va sulla base: la mossa verso le basi ha quindi la precedenza su quella verso gli scarti.",
+    "La pila degli scarti su cui mettere una carta è a scelta del giocatore (la pagina dice solo che le pile sono quattro).",
+    "Le carte non si spostano tra le pile degli scarti, né dalle basi: la pagina non prevede queste mosse.",
+    "Una base arrivata al Re è completa e non accetta altre carte: ognuna contiene 12 carte, quindi 96 nelle basi più 8 marcatori fanno 104.",
+    "I marcatori restano fermi e non si giocano.",
+    "Il tallone si usa una volta sola, senza ribaltare gli scarti."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Una base arrivata al Re è completa e non accetta altre carte: ognuna contiene 12 carte, quindi 96 nelle basi più 8 marcatori fanno 104."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Le carte non si spostano tra le pile degli scarti, né dalle basi: la pagina non prevede queste mosse.",
+      "modifiche": [
+        [
+          "cp",
+          "tallone_scarti",
+          "tallone_scarti_riporta_basi",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non si spostano tra le pile degli scarti, né dalle basi: la pagina non prevede queste mosse.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Cribbage_Squares_wiz",
+    "titolo": "Cribbage Squares",
+    "fonte": "https://en.wikipedia.org/wiki/Cribbage_Squares",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: quello del cribbage: l'Asso vale 1, le figure 10.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 16 posti in quadrato 4×4, vuoti.\n- Carte coperte: tutto il mazzo.\n- Tallone: tutto il mazzo.\n- Altre zone: posto per la carta comune, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: la carta girata va in un posto vuoto vicino a una carta già posata, anche in diagonale; poi non si muove più.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: la prima carta va in un posto qualsiasi.\n- Uso del tallone: si gira una carta alla volta, 16 per il quadrato e una carta comune.\n- Giri del tallone: non applicabile.\n- Regole particolari: ogni riga e ogni colonna, con la carta comune, è una mano: 2 punti per ogni somma di 15 e per ogni coppia, uno per carta nelle scale, 4 o 5 per il colore, 1 per il Fante del seme della carta comune; 2 punti in tutto se la carta comune è un Fante.\n\n4. Condizione di vittoria\n- Vittoria: i punti sono almeno 61.\n- Sconfitta: a quadrato pieno i punti sono meno di 61.\n- Risultato: punti che mancano a 61 (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Griglia",
+      "pile": 16,
+      "posizione": {
+        "x": 0.22,
+        "y": 0.02,
+        "larghezza": 0.56,
+        "altezza": 0.96
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "starter",
+      "tipo": "pila",
+      "etichetta": "Starter",
+      "posizione": {
+        "x": 0.84,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "posa",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "zona_vuota",
+      "parametro": "| vicina:4",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira_starter",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "starter",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "punti_cribbage(griglia:61,starter:1)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La prima carta può andare in qualsiasi posto della griglia: la pagina chiede solo che le carte tocchino quelle già posate.",
+    "Le carte si girano e si posano una alla volta, senza vedere le successive (versione base; la variante «open» mostra tutte le 17 carte in anticipo).",
+    "Soglia di vittoria di 61 punti: la pagina la attribuisce a «The Complete Book of Solitaire and Patience Games», mentre altrove indica come scopo il punteggio più alto possibile.",
+    "His nobs vale per un Jack tra le quattro carte della riga o colonna, dello stesso seme dello starter; his heels si conta una sola volta sul totale.",
+    "Il colore richiede le quattro carte della griglia dello stesso seme; lo starter dello stesso seme aggiunge un punto.",
+    "Le varianti con una o due riserve da 5 carte non sono considerate.",
+    "Il risultato è il numero di punti che mancano alla soglia (0 = vittoria). Il look-ahead non sceglie i posti in base ai punti."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La prima carta può andare in qualsiasi posto della griglia: la pagina chiede solo che le carte tocchino quelle già posate.",
+      "modifiche": [
+        [
+          "-v",
+          "posa",
+          "vicina"
+        ]
+      ],
+      "frasi": [
+        [
+          "La prima carta può andare in qualsiasi posto della griglia: la pagina chiede solo che le carte tocchino quelle già posate.",
+          "Risposta «No»: la prima carta va dove serve, ma le altre possono andare in qualsiasi posto."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il risultato è il numero di punti che mancano alla soglia (0 = vittoria). Il look-ahead non sceglie i posti in base ai punti.",
+    "Le carte si girano e si posano una alla volta, senza vedere le successive (versione base; la variante «open» mostra tutte le 17 carte in anticipo).",
+    "Le varianti con una o due riserve da 5 carte non sono considerate."
+  ]
+}

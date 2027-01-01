@@ -1,0 +1,311 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Grandmothers_Patience_wiz",
+    "titolo": "Grandmother's Patience",
+    "fonte": "https://www.solitaireforever.com/sf2/games/grandmammas.html",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 22 pile da una carta (22 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 81 carte coperte.\n- Altre zone: 8 basi, una con un Re; posto per la carta girata e 4 posti di riserva, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila, le carte di riserva e la carta girata.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: la carta girata va su una pila qualsiasi, fino a 2 carte per pila; pile e riserva danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: una pila vuota si riempie subito dal tallone; in un posto di riserva vuoto va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il valore da cui partono le basi è fisso: Re per quelle in discesa, Asso per quelle in salita.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.05,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "carta",
+      "tipo": "pila",
+      "etichetta": "Carta girata"
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi in salita",
+      "sistemate": true
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi in discesa",
+      "sistemate": true
+    },
+    {
+      "nome": "tableau",
+      "tipo": "colonne",
+      "etichetta": "Tableau",
+      "pile": 22,
+      "posizione": {
+        "x": 0.05,
+        "y": 0.3,
+        "larghezza": 0.9,
+        "altezza": 0.42
+      },
+      "forma": {
+        "colonne": 11,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Carte da parte",
+      "pile": 4,
+      "posizione": {
+        "x": 0.3,
+        "y": 0.76,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_giu",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:*"
+    },
+    {
+      "zona": "tableau",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 81
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tableau_basi_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme"
+    },
+    {
+      "nome": "tableau_apre_basi_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "tableau_basi_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "tableau_apre_basi_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "K",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "riserva_basi_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme"
+    },
+    {
+      "nome": "riserva_apre_basi_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "riserva_basi_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "riserva_apre_basi_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "K",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "carta_basi_su",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme"
+    },
+    {
+      "nome": "carta_apre_basi_su",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "carta_basi_giu",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "carta_apre_basi_giu",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "K",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "riempi_tableau",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "zona_vuota",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "carta_tableau",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "| max:2"
+    },
+    {
+      "nome": "carta_riserva",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "carta",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il valore di partenza è sempre il Re per le basi in discesa e l'Asso per quelle in salita: costruzioni a giro e tableau senza vincoli rendono i valori equivalenti, quindi le probabilità non cambiano.",
+    "La carta girata si mette subito su una base, su una colonna del tableau o tra le carte messe da parte."
+  ],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": [],
+  "note": [
+    "Il valore di partenza è sempre il Re per le basi in discesa e l'Asso per quelle in salita: costruzioni a giro e tableau senza vincoli rendono i valori equivalenti, quindi le probabilità non cambiano."
+  ]
+}

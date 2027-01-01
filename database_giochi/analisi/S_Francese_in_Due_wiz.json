@@ -1,0 +1,148 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Francese_in_Due_wiz",
+    "titolo": "Francese in Due",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\nDue mazzi da 32 carte (7, 8, 9, 10, J, Q, K, Asso nei quattro semi), 64 carte in tutto, uno per giocatore.\n\n2. Preparazione del tavolo\n- Ogni giocatore dispone il proprio schieramento come nella Francese originaria, ma i due giocatori stanno uno di fronte all'altro.\n- Gli Assi, man mano che escono, vanno in una riga comune tra i due giocatori: 8 basi, che salgono per seme.\n- Le smazzate sono tre, come nella Francese originaria.\n\n3. Mosse ammesse\n- Ciascun giocatore gioca il solitario della Francese originaria, ma può usare tutti gli Assi della riga comune e costruire sulle basi con carte proprie e dell'avversario.\n- Variante «Francese a Turno» o «Guarda e Gioca»: i giocatori muovono a turno, ciascuno con le proprie carte, il proprio tallone e le carte in banco dell'avversario; quando chi è di mano ha esaurito il tallone, tocca all'altro. Smazzate illimitate.\n\n4. Condizione di vittoria\n- Vince chi fa riuscire il proprio solitario. Se non riesce a nessuno dei due, si può convenire che vinca chi resta con meno carte nell'ultimo pozzo.\n- Nell'approssimazione a un solo giocatore: risultato = carte non arrivate sulle basi (0 = vittoria).",
+    "giocatori": 2
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false,
+    "senza": "2,3,4,5,6"
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Giri",
+      "tipo": "intero",
+      "default": 3,
+      "min": 1,
+      "max": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.6,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.6,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi comuni (Assi)",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.1,
+        "y": 0.3,
+        "larghezza": 0.8,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 64,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina non descrive lo schieramento né le regole di costruzione della Francese originaria (rimanda al capitolo III, non fornito): qui sono modellati solo tallone, pozzo e le 8 basi comuni, senza il tavolo di gioco di ciascun giocatore.",
+    "Mazzo da 32 carte ottenuto da due mazzi da 52 togliendo i valori 2-6 con «mazzo.senza»: il formato prevede solo i mazzi da 40 e 52 carte, quindi l'uso di «senza» per questo scopo è una scelta non verificata.",
+    "Le 8 basi comuni sono modellate come una griglia di 8 pile che salgono per seme dall'Asso al Re, con il mazzo da 32 ordinate secondo il ranghi del mazzo (Asso, 7, 8, 9, 10, J, Q, K) solo in via approssimata.",
+    "Tre smazzate (n_round = 3), come nella Francese originaria, rese con il ribaltamento del pozzo; la pesca è di una carta per volta.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [
+    "Due giocatori affrontati, con un tavolo e un tallone ciascuno, e uso delle carte dell'avversario sulle basi comuni.",
+    "Condizione di vittoria competitiva: vince chi fa riuscire il proprio solitario, altrimenti chi resta con meno carte nell'ultimo pozzo.",
+    "Variante «Francese a Turno» / «Guarda e Gioca»: gioco a turno con smazzate illimitate.",
+    "Schieramento e regole di costruzione della Francese originaria, non riportati dalla pagina.",
+    "Mazzo da 32 carte (7-Asso) non previsto tra i valori ammessi dal formato."
+  ]
+}

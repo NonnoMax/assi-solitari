@@ -1,0 +1,220 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Sir_Tommy_wiz",
+    "titolo": "Sir Tommy",
+    "fonte": "https://en.wikipedia.org/wiki/Sir_Tommy",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile di scarto, vuote.\n- Carte coperte: tutto il mazzo.\n- Tallone: tutto il mazzo.\n- Altre zone: posto per la carta girata e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata e la cima di ogni pila di scarto.\n- Eliminazioni: non applicabile.\n- Basi: 4 dall'Asso al Re, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a una pila di scarto qualsiasi; le pile di scarto danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila di scarto vuota va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: i semi non contano, quindi il programma usa solo carte di cuori.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 4,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "carta",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 4,
+      "posizione": {
+        "x": 0.4,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "pozzi",
+      "tipo": "colonne",
+      "etichetta": "Pozzi",
+      "pile": 4,
+      "posizione": {
+        "x": 0.4,
+        "y": 0.28,
+        "larghezza": 0.6,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "carta_base",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "carta_pozzo",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pozzi",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "carta",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,carta,pozzi)"
+  },
+  "assunzioni": [
+    "Pozzi: 4, come nella versione classica. La pagina ne indica 8, ma poco dopo presenta la variante Strategy, con 8 pile, come molto più facile di Sir Tommy, e anche Last Chance, con 7 pile e una riserva, come più facile. La nota sugli 8 pozzi rimanda alle stesse pagine del libro citate per Strategy.",
+    "Portare una carta sulle basi non è obbligatorio: il giocatore può metterla in un pozzo (la pagina non lo specifica).",
+    "Il tallone si usa una volta sola: la pagina non prevede di ridistribuire.",
+    "Sconfitta quando non ci sono più mosse: la pagina non la definisce.",
+    "Poiché il seme non conta, il mazzo è simulato come 4 serie di cuori: le carte sul tavolo appaiono tutte di cuori.",
+    "La condizione di vittoria riguarda tallone, carta girata e pozzi, non le basi. Il risultato conta le carte in queste tre zone, quindi 0 indica la vittoria.",
+    "La disposizione sul tavolo di tallone, basi e pozzi non è indicata dalla pagina."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Portare una carta sulle basi non è obbligatorio: il giocatore può metterla in un pozzo (la pagina non lo specifica).",
+      "modifiche": [
+        [
+          "q",
+          "carta_base",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "pozzo_base",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Portare una carta sulle basi non è obbligatorio: il giocatore può metterla in un pozzo (la pagina non lo specifica).",
+          "Risposta «No»: portare le carte sulle basi è obbligatorio."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Pozzi: 4, come nella versione classica. La pagina ne indica 8, ma poco dopo presenta la variante Strategy, con 8 pile, come molto più facile di Sir Tommy, e anche Last Chance, con 7 pile e una riserva, come più facile. La nota sugli 8 pozzi rimanda alle stesse pagine del libro citate per Strategy.",
+      "modifiche": [
+        [
+          "z",
+          "pozzi",
+          {
+            "n": 8
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Pozzi: 4, come nella versione classica. La pagina ne indica 8, ma poco dopo presenta la variante Strategy, con 8 pile, come molto più facile di Sir Tommy, e anche Last Chance, con 7 pile e una riserva, come più facile. La nota sugli 8 pozzi rimanda alle stesse pagine del libro citate per Strategy.",
+          "Risposta «No»: 8 pozzi."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La condizione di vittoria riguarda tallone, carta girata e pozzi, non le basi. Il risultato conta le carte in queste tre zone, quindi 0 indica la vittoria.",
+    "La disposizione sul tavolo di tallone, basi e pozzi non è indicata dalla pagina.",
+    "Poiché il seme non conta, il mazzo è simulato come 4 serie di cuori: le carte sul tavolo appaiono tutte di cuori.",
+    "Sconfitta quando non ci sono più mosse: la pagina non la definisce."
+  ]
+}

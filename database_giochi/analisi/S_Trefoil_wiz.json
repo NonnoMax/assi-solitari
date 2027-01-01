@@ -1,0 +1,194 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Trefoil_wiz",
+    "titolo": "Trefoil (variante di La Belle Lucie)",
+    "fonte": "https://en.wikipedia.org/wiki/La_Belle_Lucie",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 16 ventagli da 3 carte (48 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni ventaglio.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui ventagli in discesa per seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono più mosse, le carte dei ventagli si mescolano e si ridistribuiscono in ventagli da 3, fino a «Ridistribuzioni» volte.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.28,
+        "y": 0.0,
+        "larghezza": 0.44,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Ventagli",
+      "pile": 16,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.84,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "per:3",
+      "effetto": "ridistribuisci"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Trefoil cambia solo la preparazione (Assi subito sulle basi, 48 carte in 16 ventagli da 3): per tutto il resto valgono le regole base di La Belle Lucie, compresi i due rimescolamenti.",
+    "Le altre varianti della pagina (Re sui ventagli vuoti, nessun rimescolamento, pesca «merci», jolly) non fanno parte di Trefoil e non sono applicate.",
+    "La pagina dice «the entire tableau is reshuffled»: si rimescolano solo le carte rimaste nei ventagli, mentre quelle sulle basi vi restano.",
+    "Il rimescolamento avviene solo quando non ci sono altre mosse: la pagina non prevede che si possa anticipare.",
+    "Approssimazione della ridistribuzione: le carte rimaste vengono date una per volta a giro su tutte le 16 pile, comprese quelle vuote, invece che in ventagli da 3. Di solito si ottengono più ventagli e più corti, quindi il gioco simulato può risultare più facile di quello vero."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il rimescolamento avviene solo quando non ci sono altre mosse: la pagina non prevede che si possa anticipare.",
+      "modifiche": [
+        [
+          "m",
+          "ridistribuisci",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il rimescolamento avviene solo quando non ci sono altre mosse: la pagina non prevede che si possa anticipare.",
+          "Risposta «No»: si può rimescolare in qualsiasi momento."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Trefoil cambia solo la preparazione (Assi subito sulle basi, 48 carte in 16 ventagli da 3): per tutto il resto valgono le regole base di La Belle Lucie, compresi i due rimescolamenti.",
+      "modifiche": [
+        [
+          "-m",
+          "ridistribuisci"
+        ]
+      ],
+      "frasi": [
+        [
+          "Trefoil cambia solo la preparazione (Assi subito sulle basi, 48 carte in 16 ventagli da 3): per tutto il resto valgono le regole base di La Belle Lucie, compresi i due rimescolamenti.",
+          "Risposta «No»: nessun rimescolamento."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina dice «the entire tableau is reshuffled»: si rimescolano solo le carte rimaste nei ventagli, mentre quelle sulle basi vi restano.",
+    "Le altre varianti della pagina (Re sui ventagli vuoti, nessun rimescolamento, pesca «merci», jolly) non fanno parte di Trefoil e non sono applicate."
+  ]
+}

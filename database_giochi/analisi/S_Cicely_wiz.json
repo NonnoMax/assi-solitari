@@ -1,0 +1,346 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Cicely_wiz",
+    "titolo": "Cicely",
+    "fonte": "https://en.wikipedia.org/wiki/Tournament_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 mazzetti da 4 carte (32 in tutto) e 8 posti di riserva, una carta ciascuno.\n- Carte coperte: tutte tranne l'ultima di ogni mazzetto.\n- Tallone: 64 carte coperte.\n- Altre zone: 8 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto, le carte della riserva e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; la cima può passare sull'altra base dello stesso seme.\n- Spostamenti: sui mazzetti su una carta dello stesso seme che vale uno in più o in meno.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: un mazzetto vuoto riceve subito 4 carte dal tallone; in un posto vuoto della riserva può andare l'ultima di un mazzetto.\n- Uso del tallone: si danno 4 carte a ogni mazzetto.\n- Giri del tallone: uno solo.\n- Regole particolari: la carta coperta che resta in cima a un mazzetto si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; si può distribuire in qualsiasi momento.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti (dall'Asso)",
+      "posizione": {
+        "x": 0.13,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti (dal Re)",
+      "posizione": {
+        "x": 0.58,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 0.2,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "mazzetti",
+      "tipo": "colonne",
+      "etichetta": "Mazzetti",
+      "pile": 8,
+      "posizione": {
+        "x": 0.24,
+        "y": 0.25,
+        "larghezza": 0.76,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "mazzetti",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 64,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_mazzetto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "zona_vuota",
+      "parametro": "| porta:4",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riserva_base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mazzetto_base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "mazzetto_base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "mazzetto_mazzetto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "stesso_seme",
+      "operatore": "e",
+      "condizione2": "adiacente_rango",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "riserva_mazzetto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "stesso_seme",
+      "operatore": "e",
+      "condizione2": "adiacente_rango",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mazzetto_riserva",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "base_su_base_giu",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_su",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_giu_base_su",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_giu",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "sempre",
+      "parametro": "per_pila:4",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive Cicely solo per differenza: variante di Nivernaise con 8 mazzetti invece di 6, senza ridistribuzioni e con la possibilità di costruire. Tutte le altre regole sono prese da Nivernaise, cioè da Tournament con i mazzetti di cui si vede solo la carta in cima.",
+    "La pagina dice solo che «è permesso costruire»: si è deciso che si costruisce sui mazzetti per seme, di un valore in su o in giù, senza passare tra Re e Asso, con carte singole prese dai mazzetti o dalla riserva.",
+    "Ogni mazzetto iniziale ha 4 carte, come in Tournament.",
+    "La distribuzione dal tallone dà quattro carte a ogni mazzetto (le 64 carte bastano per due distribuzioni complete). Si può fare in qualsiasi momento, perché il giocatore decide quando ha finito le sue mosse.",
+    "L'obbligo di Tournament di rimescolare se tra le 8 carte della riserva non c'è né un Re né un Asso non è applicato: la pagina non dice se vale per Cicely.",
+    "Un mazzetto svuotato si riempie subito, come in Tournament; qui, per i limiti del formato, con una sola carta. Finito il tallone resta vuoto e non vi si possono spostare carte.",
+    "La carta in cima a una base può passare sull'altra base dello stesso seme, esclusa la carta di partenza.",
+    "La sconfitta avviene quando non è più possibile alcuna mossa (la pagina non la definisce oltre)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La pagina dice solo che «è permesso costruire»: si è deciso che si costruisce sui mazzetti per seme, di un valore in su o in giù, senza passare tra Re e Asso, con carte singole prese dai mazzetti o dalla riserva.",
+      "modifiche": [
+        [
+          "-m",
+          "mazzetto_mazzetto"
+        ],
+        [
+          "-m",
+          "riserva_mazzetto"
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice solo che «è permesso costruire»: si è deciso che si costruisce sui mazzetti per seme, di un valore in su o in giù, senza passare tra Re e Asso, con carte singole prese dai mazzetti o dalla riserva.",
+          "Risposta «No»: sui mazzetti non si costruisce."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La distribuzione dal tallone dà quattro carte a ogni mazzetto (le 64 carte bastano per due distribuzioni complete). Si può fare in qualsiasi momento, perché il giocatore decide quando ha finito le sue mosse.",
+      "modifiche": [
+        [
+          "q",
+          "distribuisci",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "La distribuzione dal tallone dà quattro carte a ogni mazzetto (le 64 carte bastano per due distribuzioni complete). Si può fare in qualsiasi momento, perché il giocatore decide quando ha finito le sue mosse.",
+          "Risposta «No»: si distribuisce solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La carta in cima a una base può passare sull'altra base dello stesso seme, esclusa la carta di partenza.",
+      "modifiche": [
+        [
+          "-m",
+          "base_su_base_giu"
+        ],
+        [
+          "-m",
+          "base_giu_base_su"
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta in cima a una base può passare sull'altra base dello stesso seme, esclusa la carta di partenza.",
+          "Risposta «No»: tra le basi non si passano carte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina descrive Cicely solo per differenza: variante di Nivernaise con 8 mazzetti invece di 6, senza ridistribuzioni e con la possibilità di costruire. Tutte le altre regole sono prese da Nivernaise, cioè da Tournament con i mazzetti di cui si vede solo la carta in cima.",
+    "La sconfitta avviene quando non è più possibile alcuna mossa (la pagina non la definisce oltre).",
+    "Ogni mazzetto iniziale ha 4 carte, come in Tournament."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Orologio_wiz",
+    "titolo": "Orologino",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo che i valori siano uguali.\n- Opzioni: Carte per pescata, da 1 a 5 (2); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 12 posti in cerchio, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 40 carte coperte.\n- Altre zone: carte pescate e scarti del giro, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: le due carte pescate.\n- Eliminazioni: una carta dell'orologio dello stesso valore di una carta pescata.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si pescano due carte: se almeno una elimina una carta dell'orologio escono tutte e due dal gioco, altrimenti vanno negli scarti.\n- Giri del tallone: senza limite: finito il tallone gli scarti tornano tallone nello stesso ordine.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 12 carte dell'orologio sono tutte eliminate.\n- Sconfitta: un giro intero del tallone non elimina niente.\n- Risultato: carte rimaste nell'orologio (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: si elimina la prima carta uguale dell'orologio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "orologio",
+      "tipo": "circolare",
+      "etichetta": "Orologio",
+      "pile": 13,
+      "disposizione": "orologio",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.0,
+        "larghezza": 0.75,
+        "altezza": 1.0
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pozzo_orologio",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "orologio",
+      "condizione": "colore_diverso",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "| su_vuota:c",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_orologio",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "orologio",
+      "condizione": "colore_diverso",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "| su_vuota:c",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "«Smazzate: Due» è interpretato come due passate del tallone: il pozzo si ribalta una sola volta (ricicla_tallone).",
+    "È descritta la versione principale (le carte che non trovano posto vanno nel pozzo e si usano una per volta); la variante con gli scarti non è simulata.",
+    "Il seme di base è cuori (l'esempio del testo); le carte sovrapposte sono quindi cuori (rosso), poi nero, poi quadri (rosso), poi nero.",
+    "Il testo non dice se le carte del pozzo si giocano prima di girarne una nuova: si gioca prima la cima del pozzo, poi la carta del tallone (l'ordine delle regole è la priorità).",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce).",
+    "Il Re va nella tredicesima pila (il centro); le pile sono le ore 1-12 e l'ultima è al centro."
+  ]
+}

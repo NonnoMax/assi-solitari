@@ -1,0 +1,274 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Cresci_e_Cala_wiz",
+    "titolo": "Cresci e Cala",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Ribaltamenti del tallone, da 0 a 99 (1).\n\n2. Preparazione del tavolo\n- Tavolo: una carta-indice.\n- Carte coperte: nessuna.\n- Tallone: 103 carte coperte: prima quelle del primo mazzo, poi quelle del secondo.\n- Altre zone: 4 basi a sinistra e 4 a destra, vuote; 4 pozzi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la prima carta del tallone e la cima di ogni pozzo.\n- Eliminazioni: non applicabile.\n- Basi: quelle di sinistra partono dal valore prima dell'indice e scendono, quelle di destra partono dal valore dopo e salgono; stesso seme, 12 carte ciascuna, un seme per base.\n- Spostamenti: le carte con il valore dell'indice vanno sull'indice; tra i pozzi non ci si sposta.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: una carta alla volta, su indice, basi o pozzi.\n- Giri del tallone: due: finito il tallone i pozzi si raccolgono e si ribaltano una volta, senza mescolare.\n- Regole particolari: le carte scartate vanno nei pozzi a turno, dal primo al quarto; dopo il ribaltamento si riparte dal primo.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi e sull'indice.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non ancora sistemate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: ogni sequenza fa il giro fino al valore accanto all'indice, perché i due mazzi riempiano le 8 basi; una carta si può scartare anche se avrebbe un posto.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "indice",
+      "tipo": "pila",
+      "etichetta": "Carta-indice",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_sx",
+      "tipo": "griglia",
+      "etichetta": "Basi a scendere",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.3,
+        "larghezza": 0.3,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_dx",
+      "tipo": "griglia",
+      "etichetta": "Basi a salire",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.55,
+        "y": 0.3,
+        "larghezza": 0.3,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "pozzi",
+      "tipo": "colonne",
+      "etichetta": "Pozzi",
+      "pile": 4,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.6,
+        "larghezza": 0.7,
+        "altezza": 0.4
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "indice",
+      "schema": "n_carte",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "mazzi_in_fila",
+      "carte": 0
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 103,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pozzo_indice",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "cima(zona)",
+      "a_zona": "indice",
+      "condizione": "stesso_valore",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_sx",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro | apre_prima:indice,seme_unico,max:12",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "prima_pila_vuota"
+    },
+    {
+      "nome": "pozzo_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_dx",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro | apre_dopo:indice,seme_unico,max:12",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "prima_pila_vuota"
+    },
+    {
+      "nome": "tallone_indice",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "indice",
+      "condizione": "stesso_valore",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_giu",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_sx",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro | apre_prima:indice,seme_unico,max:12",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "prima_pila_vuota"
+    },
+    {
+      "nome": "tallone_su",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_dx",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro | apre_dopo:indice,seme_unico,max:12",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "prima_pila_vuota"
+    },
+    {
+      "nome": "scarta",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pozzi",
+      "condizione": "sempre",
+      "parametro": "| a_rotazione",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ribalta",
+      "da": "tutta(zona)",
+      "da_zona": "pozzi",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "tallone_vuoto",
+      "parametro": "giri:1 | azzera:scarta",
+      "effetto": "capovolgi",
+      "operatore": "e",
+      "condizione2": "nessuna_altra_mossa"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Ogni sequenza fa il giro fino al valore accanto all'indice, perché i due mazzi riempiano le 8 basi.",
+    "Una carta si può scartare anche se avrebbe un posto."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Una carta si può scartare anche se avrebbe un posto.",
+      "modifiche": [
+        [
+          "q",
+          "scarta",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Una carta si può scartare anche se avrebbe un posto.",
+          "Risposta «No»: una carta si scarta solo se non ha un posto."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Ogni sequenza fa il giro fino al valore accanto all'indice, perché i due mazzi riempiano le 8 basi."
+  ]
+}

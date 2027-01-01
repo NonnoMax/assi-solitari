@@ -1,0 +1,316 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Louis_wiz",
+    "titolo": "Louis (variante di St. Helena)",
+    "fonte": "https://en.wikipedia.org/wiki/St._Helena_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 12 mazzetti da una carta (12 in tutto), attorno alle basi.\n- Carte coperte: nessuna.\n- Tallone: 84 carte coperte.\n- Altre zone: 8 basi, 4 con i Re e 4 con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: a tallone finito, sui mazzetti su una carta dello stesso seme che vale uno in più o in meno.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito dal tallone, finché ce n'è; poi restano vuoti.\n- Uso del tallone: si dà una carta alla volta ai mazzetti, a giro; finché si distribuisce, le carte che possono andare sulle basi ci vanno subito.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono più mosse, i mazzetti si raccolgono in ordine e si ridistribuiscono senza mescolare, due volte.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; Asso e Re non sono vicini.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "mazzetti",
+      "tipo": "cornice",
+      "etichetta": "Mazzetti",
+      "pile": 12,
+      "lati": "alto:4,destra:2,basso:4,sinistra:2",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.76,
+        "altezza": 1.0
+      }
+    },
+    {
+      "nome": "basi_re",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dai Re (scendono)",
+      "posizione": {
+        "x": 0.28,
+        "y": 0.27,
+        "larghezza": 0.44,
+        "altezza": 0.21
+      }
+    },
+    {
+      "nome": "basi_assi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dagli Assi (salgono)",
+      "posizione": {
+        "x": 0.28,
+        "y": 0.52,
+        "larghezza": 0.44,
+        "altezza": 0.21
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_re",
+      "schema": "re",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_assi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "mazzetti",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 84,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "base_assi_distribuendo",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_assi",
+      "condizione": "stesso_seme_sale",
+      "effetto": "obbligatoria",
+      "parametro": "| restano:tallone,in_alternativa"
+    },
+    {
+      "nome": "base_re_distribuendo",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "effetto": "obbligatoria",
+      "parametro": "| restano:tallone"
+    },
+    {
+      "nome": "dai_carta",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "a_turno",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "base_assi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_assi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| vuote:tallone",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| vuote:tallone",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tra_mazzetti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "adiacente_rango",
+      "operatore": "e",
+      "condizione2": "stesso_seme",
+      "parametro": "| vuote:tallone",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "ordine,inverso,giri:2",
+      "effetto": "ridistribuisci"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Spazi vuoti dopo la distribuzione completa: la pagina riporta due regole (qualsiasi carta può riempirli, oppure restano vuoti); si è scelto che restino vuoti.",
+    "Ridistribuzioni: sono due, come in St. Helena, perché Louis si gioca allo stesso modo salvo le differenze elencate; la pagina le accenna con «This goes for after the second redeal».",
+    "Nella prima fase le carte vanno solo sulle basi, senza spostamenti tra i mazzetti: la pagina parla solo di giocate sulle basi.",
+    "Il resto del mazzo si distribuisce una carta alla volta in senso orario a partire dal mazzetto 1, come la distribuzione di St. Helena.",
+    "Nella ridistribuzione il mazzo raccolto si capovolge e si distribuisce dalla carta di sopra: la pagina dice solo di non mescolare.",
+    "Costruzione sui mazzetti senza passare tra Re e Asso, come in St. Helena; il verso (su o giù) può cambiare sullo stesso mazzetto.",
+    "Le carte sulle basi non si spostano più."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non si spostano più.",
+      "modifiche": [
+        [
+          "cp",
+          "tra_mazzetti",
+          "riporta_basi_assi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_assi",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi_assi",
+          "riporta_basi_re",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_re",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non si spostano più.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Spazi vuoti dopo la distribuzione completa: la pagina riporta due regole (qualsiasi carta può riempirli, oppure restano vuoti); si è scelto che restino vuoti.",
+      "modifiche": [
+        [
+          "cp",
+          "tra_mazzetti",
+          "tra_mazzetti_vuoto",
+          {
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Spazi vuoti dopo la distribuzione completa: la pagina riporta due regole (qualsiasi carta può riempirli, oppure restano vuoti); si è scelto che restino vuoti.",
+          "Risposta «No»: gli spazi vuoti si riempiono con qualsiasi carta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Ridistribuzioni: sono due, come in St. Helena, perché Louis si gioca allo stesso modo salvo le differenze elencate; la pagina le accenna con «This goes for after the second redeal».",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Ridistribuzioni: sono due, come in St. Helena, perché Louis si gioca allo stesso modo salvo le differenze elencate; la pagina le accenna con «This goes for after the second redeal».",
+          "Risposta «No»: una sola ridistribuzione."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Costruzione sui mazzetti senza passare tra Re e Asso, come in St. Helena; il verso (su o giù) può cambiare sullo stesso mazzetto.",
+      "modifiche": [
+        [
+          "m",
+          "tra_mazzetti",
+          {
+            "condizione": "adiacente_rango_circolare"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Costruzione sui mazzetti senza passare tra Re e Asso, come in St. Helena; il verso (su o giù) può cambiare sullo stesso mazzetto.",
+          "Risposta «No»: fra Re e Asso si può girare."
+        ]
+      ]
+    }
+  ]
+}

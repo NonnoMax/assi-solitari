@@ -1,0 +1,153 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Ferroviere_wiz",
+    "titolo": "Ferroviere (versione wizard)",
+    "fonte": "giochi/D_Ferroviere.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40 o 52, un mazzo.\n- Ordine dei valori: conta solo indovinare la carta esatta, valore e seme.\n- Opzioni: Tipo mazzo (52 carte).\n\n2. Preparazione del tavolo\n- Tavolo: il mazzo coperto al centro, un posto a sinistra e uno a destra, vuoti.\n- Carte coperte: tutte.\n- Tallone: tutto il mazzo, al centro.\n- Altre zone: la carta pensata.\n\n3. Mosse ammesse\n- Carte giocabili: la cima del centro.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: si pensa una carta non ancora indovinata e si gira la cima del centro: se è quella va a sinistra, altrimenti a destra.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si gira una carta alla volta, ogni volta pensando una carta.\n- Giri del tallone: senza limite: finito il centro, le carte di destra si mescolano e tornano al centro.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono indovinate al primo giro.\n- Sconfitta: serve più di un giro.\n- Risultato: giri in più oltre il primo (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la carta pensata è scelta a caso fra quelle non ancora indovinate.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52|40",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "centro",
+      "tipo": "pila_coperta",
+      "etichetta": "Centro",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "sinistro",
+      "tipo": "scarti",
+      "etichetta": "Sinistra (indovinate)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "destro",
+      "tipo": "pila",
+      "etichetta": "Destra",
+      "posizione": {
+        "x": 0.6,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "pensata",
+      "tipo": "carta_pensata",
+      "etichetta": "Carta pensata",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.45,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "giri",
+      "tipo": "contatore",
+      "etichetta": "Giri in più",
+      "conta": "mosse(nuovo_giro)",
+      "posizione": {
+        "x": 0.6,
+        "y": 0.45,
+        "larghezza": 0.12,
+        "altezza": 0.15
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "centro",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "indovinata",
+      "da": "cima(zona)",
+      "da_zona": "centro",
+      "a": "cima(zona)",
+      "a_zona": "sinistro",
+      "condizione": "uguale_pensata",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sbagliata",
+      "da": "cima(zona)",
+      "da_zona": "centro",
+      "a": "cima(zona)",
+      "a_zona": "destro",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "nuovo_giro",
+      "da": "tutta(zona)",
+      "da_zona": "destro",
+      "a": "cima(zona)",
+      "a_zona": "centro",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "mescola"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Giri in più",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "contatore(giri)"
+  },
+  "assunzioni": [
+    "La carta pensata è scelta a caso tra quelle non ancora indovinate (non a sinistra), con un generatore casuale che dipende dal mazzo: le partite non sono le stesse dell'originale carta per carta, ma lo sono in media.",
+    "L'originale rimescola il centro anche all'inizio del primo giro; qui il mazzo è già mescolato e non cambia nulla in media."
+  ],
+  "regole_non_esprimibili": []
+}

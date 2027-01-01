@@ -1,0 +1,321 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Leonis_Own_wiz",
+    "titolo": "Leoni's Own",
+    "fonte": "https://en.wikipedia.org/wiki/Leoni%27s_Own",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 13 mazzetti, uno per valore, su cui si danno a giro 96 carte.\n- Carte coperte: le esiliate e quelle dei primi 12 mazzetti, tranne l'ultima.\n- Tallone: non applicabile.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re; mazzetto delle carte esiliate; posto per la carta in mano, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima dei primi 12 mazzetti, tutte quelle del tredicesimo, la carta in mano e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; la cima può passare sull'altra base dello stesso seme, tranne la carta di partenza.\n- Spostamenti: la carta in mano va sotto il mazzetto del suo valore, e si prende in mano la carta che era in cima.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: alla distribuzione, una carta che cadrebbe sul mazzetto del suo valore è esiliata e un'altra prende il suo posto; si prende in mano un'esiliata alla volta; un Re in mano va nel tredicesimo mazzetto; finite le mosse i mazzetti si raccolgono e si ridistribuiscono senza mescolare, fino a «Ridistribuzioni» volte.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: lo scambio con la carta in mano è permesso solo se porta a una carta che va sulle basi.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti",
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "mazzetti",
+      "tipo": "griglia",
+      "etichetta": "Mazzetti dall'Asso alla Donna",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.23,
+        "larghezza": 0.75,
+        "altezza": 0.46
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "tredicesima",
+      "tipo": "pila",
+      "etichetta": "Tredicesimo mazzetto (Re)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.73,
+        "larghezza": 1.0,
+        "altezza": 0.27
+      }
+    },
+    {
+      "nome": "esiliate",
+      "tipo": "pila_coperta",
+      "etichetta": "Esiliate",
+      "posizione": {
+        "x": 0.79,
+        "y": 0.28,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "mano",
+      "tipo": "pila",
+      "etichetta": "Carta in mano",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.28,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "assi",
+      "carte": 4
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "re",
+      "carte": 4
+    },
+    {
+      "zona": "mazzetti",
+      "schema": "esilio",
+      "carte": 96,
+      "coperte": "tranne_ultima",
+      "scelte": "tredicesima>esiliate"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "mano_su",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mano_giu",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mazzetto_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "mazzetto_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "tredicesima_su",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tredicesima",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tredicesima_giu",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tredicesima",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_in_tredicesima",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "cima(zona)",
+      "a_zona": "tredicesima",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "intreccia",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "sempre",
+      "parametro": "| catena:basi_su+basi_giu",
+      "effetto": "scambia_cima"
+    },
+    {
+      "nome": "prendi_esiliata",
+      "da": "cima(zona)",
+      "da_zona": "esiliate",
+      "a": "cima(zona)",
+      "a_zona": "mano",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "mazzetti,tredicesima,esiliate,mano",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "nessuna_altra_mossa",
+      "effetto": "esilio"
+    },
+    {
+      "nome": "da_su_a_giu",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_su",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "da_giu_a_su",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_giu",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Nei primi 12 mazzetti è scoperta solo la carta in cima.",
+    "Nella ridistribuzione si capovolge senza mescolare: si danno prima le carte del tredicesimo mazzetto, poi quelle del dodicesimo e così via; si ridistribuisce quando non ci sono altre mosse.",
+    "L'intreccio che girerebbe in tondo senza mai scoprire una carta da giocare conta come gioco bloccato.",
+    "Una carta esiliata si prende quando la mano è vuota, anche se restano altre mosse."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Una carta esiliata si prende quando la mano è vuota, anche se restano altre mosse.",
+      "modifiche": [
+        [
+          "q",
+          "prendi_esiliata",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Una carta esiliata si prende quando la mano è vuota, anche se restano altre mosse.",
+          "Risposta «No»: una carta esiliata si prende solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Nei primi 12 mazzetti è scoperta solo la carta in cima.",
+      "modifiche": [
+        [
+          "d",
+          "mazzetti",
+          {
+            "coperte": "nessuna"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Nei primi 12 mazzetti è scoperta solo la carta in cima.",
+          "Risposta «No»: le carte dei primi 12 mazzetti sono scoperte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "L'intreccio che girerebbe in tondo senza mai scoprire una carta da giocare conta come gioco bloccato."
+  ]
+}

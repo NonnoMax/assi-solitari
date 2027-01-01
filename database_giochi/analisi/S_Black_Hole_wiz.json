@@ -1,0 +1,163 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Black_Hole_wiz",
+    "titolo": "Black Hole (Buco nero)",
+    "fonte": "https://en.wikipedia.org/wiki/Black_Hole_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 17 mazzetti da 3 carte (51 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: il buco nero al centro, con una carta.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: nel buco nero, su una carta che vale uno in più o in meno, di qualsiasi seme; Asso e Re sono vicini.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono nel buco nero.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nei mazzetti (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la carta del buco nero è quella che avanza dalla distribuzione, non per forza un Asso.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "buco",
+      "tipo": "pila",
+      "etichetta": "Buco Nero",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "mazzetti",
+      "tipo": "colonne",
+      "etichetta": "Mazzetti",
+      "pile": 17,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.26,
+        "larghezza": 1.0,
+        "altezza": 0.74
+      },
+      "forma": {
+        "colonne": 9,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte nei mazzetti",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.7,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "mazzetti",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "buco",
+      "schema": "n_carte",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "nel_buco",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "buco",
+      "condizione": "adiacente_rango_circolare",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "mazzetti"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 5,
+    "lookahead_min_max": [
+      1,
+      8
+    ],
+    "partite": 100
+  },
+  "output": {
+    "risultato": "carte_in(mazzetti)",
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste nei mazzetti",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La carta iniziale del Buco Nero è quella che avanza dopo la distribuzione, qualunque sia: la pagina dice che di solito è l'Asso di picche, ma che va bene qualsiasi carta.",
+    "La carta del Buco Nero si distribuisce per ultima (la pagina ammette per prima o per ultima).",
+    "I 17 mazzetti sono disposti su due righe (9 + 8) sotto il Buco Nero: la pagina non descrive in modo preciso la disposizione.",
+    "Tutte le carte dei mazzetti sono scoperte e visibili: la pagina classifica il gioco come «open builder» con ventagli come La Belle Lucie, senza dirlo esplicitamente."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Tutte le carte dei mazzetti sono scoperte e visibili: la pagina classifica il gioco come «open builder» con ventagli come La Belle Lucie, senza dirlo esplicitamente.",
+      "modifiche": [
+        [
+          "d",
+          "mazzetti",
+          {
+            "coperte": "tranne_ultima"
+          }
+        ],
+        [
+          "m",
+          "nel_buco",
+          {
+            "effetto": "scopri_sotto"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Tutte le carte dei mazzetti sono scoperte e visibili: la pagina classifica il gioco come «open builder» con ventagli come La Belle Lucie, senza dirlo esplicitamente.",
+          "Risposta «No»: nei mazzetti è scoperta solo la carta in cima."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "I 17 mazzetti sono disposti su due righe (9 + 8) sotto il Buco Nero: la pagina non descrive in modo preciso la disposizione.",
+    "La carta del Buco Nero si distribuisce per ultima (la pagina ammette per prima o per ultima).",
+    "La carta iniziale del Buco Nero è quella che avanza dopo la distribuzione, qualunque sia: la pagina dice che di solito è l'Asso di picche, ma che va bene qualsiasi carta."
+  ]
+}

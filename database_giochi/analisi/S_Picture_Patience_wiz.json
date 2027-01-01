@@ -1,0 +1,284 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Picture_Patience_wiz",
+    "titolo": "Picture Patience",
+    "fonte": "https://en.wikipedia.org/wiki/Patriarchs_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 9 posti di riserva in quadrato 3×3, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 95 carte coperte.\n- Altre zone: pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della riserva e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sulla riserva non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito con la cima del pozzo o, se il pozzo è vuoto, dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.35,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi_assi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi degli Assi (salgono)",
+      "posizione": {
+        "x": 0.18,
+        "y": 0.0,
+        "larghezza": 0.14,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 9,
+      "posizione": {
+        "x": 0.37,
+        "y": 0.1,
+        "larghezza": 0.4,
+        "altezza": 0.8
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 3
+      }
+    },
+    {
+      "nome": "basi_re",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei Re (scendono)",
+      "posizione": {
+        "x": 0.83,
+        "y": 0.0,
+        "larghezza": 0.14,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.7,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 95,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_da_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_da_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riserva_base_assi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_assi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_assi",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_assi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_re",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La variante è giocata come Patriarchs salvo le due differenze indicate: nessuna carta sulle basi all'inizio e nessun travaso tra le basi.",
+    "La riserva di 9 carte si distribuisce scoperta subito; le altre 95 carte formano il tallone (la pagina non indica i numeri per la variante).",
+    "Il riempimento dei posti vuoti della riserva è obbligatorio e immediato, prima dal pozzo e solo se il pozzo è vuoto dal tallone.",
+    "Portare una carta sulle basi non è obbligatorio: quando più mosse sono possibili sceglie il giocatore.",
+    "La pagina dice di pescare quando la riserva è ferma: la pesca ha la priorità più bassa, ma resta consentita anche se il giocatore rinuncia a una mossa sulle basi.",
+    "Sconfitta: nessuna mossa possibile dopo l'unico riutilizzo del pozzo (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il riempimento dei posti vuoti della riserva è obbligatorio e immediato, prima dal pozzo e solo se il pozzo è vuoto dal tallone.",
+      "modifiche": [
+        [
+          "m",
+          "riempi_da_pozzo",
+          {
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "m",
+          "riempi_da_tallone",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento dei posti vuoti della riserva è obbligatorio e immediato, prima dal pozzo e solo se il pozzo è vuoto dal tallone.",
+          "Risposta «No»: riempire i posti vuoti è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina dice di pescare quando la riserva è ferma: la pesca ha la priorità più bassa, ma resta consentita anche se il giocatore rinuncia a una mossa sulle basi.",
+      "modifiche": [
+        [
+          "q",
+          "pesca",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice di pescare quando la riserva è ferma: la pesca ha la priorità più bassa, ma resta consentita anche se il giocatore rinuncia a una mossa sulle basi.",
+          "Risposta «No»: si pesca solo quando non ci sono altre mosse."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La riserva di 9 carte si distribuisce scoperta subito; le altre 95 carte formano il tallone (la pagina non indica i numeri per la variante).",
+    "La variante è giocata come Patriarchs salvo le due differenze indicate: nessuna carta sulle basi all'inizio e nessun travaso tra le basi.",
+    "Sconfitta: nessuna mossa possibile dopo l'unico riutilizzo del pozzo (la pagina non la definisce)."
+  ]
+}

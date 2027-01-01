@@ -1,0 +1,513 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Virginia_Reel_wiz",
+    "titolo": "Virginia Reel",
+    "fonte": "https://en.wikipedia.org/wiki/Virginia_Reel_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: di 3 in 3: 2, 5, 8 e Fante; 3, 6, 9 e Donna; 4, 7, 10 e Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 3 file da 8 posti, una carta ciascuno (24 in tutto); la prima comincia con un 2, la seconda con un 3, la terza con un 4.\n- Carte coperte: nessuna.\n- Tallone: 72 carte coperte.\n- Altre zone: 8 pile di riserva da una carta; Assi scartati, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila di riserva e le carte delle file non ancora a posto.\n- Eliminazioni: gli Assi, uno alla volta; quelli della riserva subito.\n- Basi: i 24 posti delle file, per seme e di 3 in 3, solo su una carta di partenza nella sua fila: 2, 3 o 4; le carte non tornano indietro.\n- Spostamenti: due carte di partenza che stanno ciascuna nella fila dell'altra si possono scambiare.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: un posto vuoto di una fila si riempie, prima di ogni altra mossa, con la carta di partenza di quella fila, dalla riserva o dalle altre file; la riserva solo con la distribuzione.\n- Uso del tallone: quando non ci sono altre mosse, si dà una carta scoperta a ogni pila di riserva.\n- Giri del tallone: uno solo.\n- Regole particolari: una carta lascia una fila solo se c'è subito una carta adatta a sostituirla.\n\n4. Condizione di vittoria\n- Vittoria: i 24 posti hanno tutti la loro serie completa di 4 carte.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non sistemate, senza contare gli Assi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "assi",
+      "tipo": "scarti",
+      "etichetta": "Assi scartati",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "fila2",
+      "tipo": "griglia",
+      "etichetta": "Riga dei 2",
+      "pile": 8,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.86,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "fila3",
+      "tipo": "griglia",
+      "etichetta": "Riga dei 3",
+      "pile": 8,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.22,
+        "larghezza": 0.86,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "fila4",
+      "tipo": "griglia",
+      "etichetta": "Riga dei 4",
+      "pile": 8,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.44,
+        "larghezza": 0.86,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "colonne",
+      "etichetta": "Riserva",
+      "pile": 8,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.68,
+        "larghezza": 0.86,
+        "altezza": 0.32
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "fila2",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "2:"
+    },
+    {
+      "zona": "fila3",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "3:"
+    },
+    {
+      "zona": "fila4",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "4:"
+    },
+    {
+      "zona": "fila2",
+      "schema": "quante",
+      "carte": 7,
+      "scelte": "0,1,1,1,1,1,1,1",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "fila3",
+      "schema": "quante",
+      "carte": 7,
+      "scelte": "0,1,1,1,1,1,1,1",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "fila4",
+      "schema": "quante",
+      "carte": 7,
+      "scelte": "0,1,1,1,1,1,1,1",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "scelte": "",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 72,
+      "scelte": "",
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "asso_riserva",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "fuori_gioco",
+      "a_zona": "assi",
+      "condizione": "valori_elenco",
+      "effetto": "obbligatoria",
+      "parametro": "1 | buchi:fila2+fila3+fila4"
+    },
+    {
+      "nome": "riempi2_riserva",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila2",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "2",
+      "operatore": "e",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "riempi2_da3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila3",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila2",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "2 | non_a_posto:3,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4",
+      "operatore": "e",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "riempi2_da4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila4",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila2",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "2 | non_a_posto:4,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4",
+      "operatore": "e",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "riempi3_riserva",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila3",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "3",
+      "operatore": "e",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "riempi3_da2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila2",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila3",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "3 | non_a_posto:2,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4",
+      "operatore": "e",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "riempi3_da4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila4",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila3",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "3 | non_a_posto:4,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4",
+      "operatore": "e",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "riempi4_riserva",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila4",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "4",
+      "operatore": "e",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "riempi4_da2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila2",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila4",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "4 | non_a_posto:2,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4",
+      "operatore": "e",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "riempi4_da3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila3",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila4",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "4 | non_a_posto:3,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4",
+      "operatore": "e",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "riserva_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila2",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:2 | buchi:fila2+fila3+fila4"
+    },
+    {
+      "nome": "fila2_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila2",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila2",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:2 | buchi:fila2+fila3+fila4,non_a_posto:2,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "fila3_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila3",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila2",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:2 | buchi:fila2+fila3+fila4,non_a_posto:3,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "fila4_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila4",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila2",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:2 | buchi:fila2+fila3+fila4,non_a_posto:4,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "riserva_base3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila3",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:3 | buchi:fila2+fila3+fila4"
+    },
+    {
+      "nome": "fila2_base3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila2",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila3",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:3 | buchi:fila2+fila3+fila4,non_a_posto:2,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "fila3_base3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila3",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila3",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:3 | buchi:fila2+fila3+fila4,non_a_posto:3,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "fila4_base3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila4",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila3",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:3 | buchi:fila2+fila3+fila4,non_a_posto:4,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "riserva_base4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila4",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:4 | buchi:fila2+fila3+fila4"
+    },
+    {
+      "nome": "fila2_base4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila2",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila4",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:4 | buchi:fila2+fila3+fila4,non_a_posto:2,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "fila3_base4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila3",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila4",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:4 | buchi:fila2+fila3+fila4,non_a_posto:3,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "fila4_base4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila4",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila4",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:4 | buchi:fila2+fila3+fila4,non_a_posto:4,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "scambia_2_3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila3",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila2",
+      "condizione": "valori_elenco",
+      "effetto": "scambia_cima",
+      "parametro": "2 | buchi:fila2+fila3+fila4,non_a_posto:3,scambio:3"
+    },
+    {
+      "nome": "scambia_2_4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila4",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila2",
+      "condizione": "valori_elenco",
+      "effetto": "scambia_cima",
+      "parametro": "2 | buchi:fila2+fila3+fila4,non_a_posto:4,scambio:4"
+    },
+    {
+      "nome": "scambia_3_4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila4",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila3",
+      "condizione": "valori_elenco",
+      "effetto": "scambia_cima",
+      "parametro": "3 | buchi:fila2+fila3+fila4,non_a_posto:4,scambio:4"
+    },
+    {
+      "nome": "asso_fila2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila2",
+      "a": "fuori_gioco",
+      "a_zona": "assi",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "1 | buchi:fila2+fila3+fila4,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "asso_fila3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila3",
+      "a": "fuori_gioco",
+      "a_zona": "assi",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "1 | buchi:fila2+fila3+fila4,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "asso_fila4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila4",
+      "a": "fuori_gioco",
+      "a_zona": "assi",
+      "condizione": "valori_elenco",
+      "effetto": "nessuno",
+      "parametro": "1 | buchi:fila2+fila3+fila4,sostituibile:riserva=R+fila2=2+fila3=3+fila4=4"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "nessuna_altra_mossa",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "fuori_base(fila2:2,fila3:3,fila4:4) - 8"
+  },
+  "assunzioni": [
+    "Il 2, il 3 e il 4 iniziali possono essere di qualsiasi seme e si tolgono dal mazzo prima di distribuire: la pagina non lo precisa.",
+    "La riserva è formata da 8 pile: la distribuzione mette una carta su ogni pila, anche sopra le carte rimaste, ed è giocabile solo la cima.",
+    "Il tallone si distribuisce una volta sola, in 9 giri da 8 carte, senza ridistribuzioni: la pagina non ne prevede.",
+    "«Il vuoto va riempito» è inteso come riempimento immediato: una carta può lasciare una riga solo se c'è subito una sostituta. Lo conferma il confronto con Royal Parade e l'esempio dell'Asso.",
+    "Le carte già al loro posto in una riga, e quelle costruite sopra, non si spostano più.",
+    "La partita è persa quando il tallone è finito e non ci sono più mosse: la pagina non definisce la sconfitta."
+  ],
+  "regole_non_esprimibili": []
+}

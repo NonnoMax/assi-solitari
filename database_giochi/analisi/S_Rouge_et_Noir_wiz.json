@@ -1,0 +1,202 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Rouge_et_Noir_wiz",
+    "titolo": "Rouge et Noir",
+    "fonte": "https://en.wikipedia.org/wiki/Rouge_et_Noir_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne, nove da 8, 7, 6, 5, 4, 3, 2, 1 e 1 carte (37 in tutto) e una vuota.\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 67 carte coperte.\n- Altre zone: sequenze scartate e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: una sequenza completa dal Re all'Asso a colori alterni, quando il giocatore vuole.\n- Basi: 4, due rosse e due nere, in salita per colore dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va solo un Re, o una sequenza che comincia con un Re.\n- Uso del tallone: si dà una carta scoperta a ogni colonna, anche se è vuota.\n- Giri del tallone: uno solo.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi o nelle sequenze eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste in gioco (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si può distribuire in qualsiasi momento.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.16,
+        "y": 0,
+        "larghezza": 0.4,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "uscite",
+      "tipo": "scarti",
+      "etichetta": "Sequenze scartate",
+      "posizione": {
+        "x": 0.86,
+        "y": 0,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "quante",
+      "carte": 1,
+      "coperte": "tranne_ultima",
+      "scelte": "8,7,6,5,4,3,2,1,1"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 67,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_colore"
+    },
+    {
+      "nome": "apre_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "1 | per_colore:2",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "effetto": "nessuno",
+      "parametro": "tutte",
+      "operatore": "o",
+      "condizione2": "re_su_vuota"
+    },
+    {
+      "nome": "scarta_sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "uscite",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "tutte | carte:13, ordine:colore_alterno_scende"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Distribuzione delle colonne: la pagina elenca 8, 7, 6, … carte e dice che l'ottava e la nona colonna hanno una carta ciascuna (37 carte in tutto, 67 nel tallone); qui si usa lo schema «scala» (1, 2, …, 8 carte nelle prime otto pile, le ultime due vuote), che dà lo stesso insieme di conteggi ma in ordine specchio, e non può aggiungere la carta della nona colonna.",
+    "Le fondamenta non accettano carte di ritorno sul tableau: la pagina non lo dice, ma è l'uso comune.",
+    "Lo scarto della sequenza completa Re→Asso è facoltativo: qui l'effetto rimuovi_sequenza lo fa automaticamente alla formazione della sequenza.",
+    "Sconfitta: tallone esaurito e nessuna mossa (la pagina dice solo che il gioco termina con il tallone finito).",
+    "Si può distribuire anche quando restano spostamenti fra le colonne."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si può distribuire anche quando restano spostamenti fra le colonne.",
+      "modifiche": [
+        [
+          "q",
+          "distribuisci",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Si può distribuire anche quando restano spostamenti fra le colonne.",
+          "Risposta «No»: si distribuisce solo quando non ci sono altre mosse."
+        ]
+      ]
+    }
+  ]
+}

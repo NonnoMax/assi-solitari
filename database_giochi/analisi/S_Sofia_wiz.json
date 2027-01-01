@@ -1,0 +1,220 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Sofia_wiz",
+    "titolo": "Sofia",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dal 2 all'Asso, che è la carta più alta.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: griglia di 4 righe da 8 carte: ogni colonna ha il suo valore, da 7 ad Asso.\n- Carte coperte: nessuna.\n- Tallone: 72 carte coperte.\n- Altre zone: pozzo e scarti, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della griglia e la cima del pozzo.\n- Eliminazioni: due carte uguali per valore e seme dal 2 al 6, nella griglia, tra griglia e pozzo o tra tallone e pozzo; dal 7 all'Asso si scarta la carta uguale a una già a posto.\n- Basi: non applicabile.\n- Spostamenti: in un posto vuoto va solo la carta giusta: il valore della colonna e il seme della riga; può venire dalla griglia o dal pozzo.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: all'inizio, finite le altre mosse, i vuoti si riempiono dal tallone in ordine, da sinistra a destra; quando la griglia è piena si comincia il pozzo e dal tallone non si riempie più.\n- Uso del tallone: una carta alla volta sul pozzo, quando non ci sono altre mosse.\n- Giri del tallone: uno solo.\n- Regole particolari: il seme di una riga lo sceglie la prima carta che ci si mette, e ogni riga ha un seme diverso; una carta è a posto quando sta nella colonna del suo valore e nella riga del suo seme, e da lì non si muove più.\n\n4. Condizione di vittoria\n- Vittoria: le 4 righe vanno dal 7 all'Asso, ognuna del suo seme.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: posti della griglia senza la loro carta (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: prima di prendere dal tallone si scartano sempre le carte uguali e si mettono a posto le carte che possono andarci; il seme di una riga lo sceglie anche la carta già al suo posto quando si scarta la sua uguale.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "schieramento",
+      "tipo": "griglia",
+      "etichetta": "Schieramento",
+      "pile": 32,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "schieramento",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 72,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "elimina_doppie",
+      "da": "coppia(zona)",
+      "da_zona": "schieramento,pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "stesso_valore",
+      "parametro": "| solo:2+3+4+5+6",
+      "effetto": "elimina_coppia",
+      "operatore": "e",
+      "condizione2": "stesso_seme"
+    },
+    {
+      "nome": "togli_doppia",
+      "da": "ogni_pila(zona)",
+      "da_zona": "schieramento",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "sempre",
+      "parametro": "| doppia_a_posto:schieramento",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_doppia",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "sempre",
+      "parametro": "| doppia_a_posto:schieramento",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "metti_a_posto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "schieramento",
+      "a": "ogni_pila(zona)",
+      "a_zona": "schieramento",
+      "condizione": "zona_vuota",
+      "parametro": "| riga_del_seme:7.8.9.10.J.Q.K.A",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi_dal_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "schieramento",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "| mai:comincia_il_pozzo",
+      "effetto": "nessuno",
+      "operatore": "e",
+      "condizione2": "prima_pila_vuota"
+    },
+    {
+      "nome": "pozzo_a_posto",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "schieramento",
+      "condizione": "zona_vuota",
+      "parametro": "| riga_del_seme:7.8.9.10.J.Q.K.A",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "doppia_nel_pozzo",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "pozzo",
+      "condizione": "stesso_valore",
+      "parametro": "| valori:2+3+4+5+6",
+      "effetto": "elimina_coppia",
+      "operatore": "e",
+      "condizione2": "stesso_seme"
+    },
+    {
+      "nome": "comincia_il_pozzo",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "pozzo",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "| volte:1,buchi:schieramento",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "pozzo",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "| dopo:comincia_il_pozzo=1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "risultato": "fuori_riga(schieramento)",
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Caselle fuori posto",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Prima di prendere dal tallone si scartano sempre le carte uguali e si mettono a posto le carte che possono andarci.",
+    "Il seme di una riga lo sceglie anche la carta già al suo posto quando si scarta la sua uguale."
+  ],
+  "regole_non_esprimibili": []
+}

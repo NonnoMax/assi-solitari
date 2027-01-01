@@ -1,0 +1,244 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Orologione_wiz",
+    "titolo": "Orologione",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: 12 ventagli da 3 carte (36 in tutto), attorno al quadrante.\n- Carte coperte: nessuna.\n- Tallone: 56 carte coperte.\n- Altre zone: quadrante di 12 basi, una per ora, ognuna con la sua carta di partenza, dal 2 al Re; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni ventaglio e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: 12, in salita per seme, con l'Asso dopo il Re, finché la cima ha il valore della sua ora; le carte non tornano indietro.\n- Spostamenti: sui ventagli in discesa per seme; la cima del pozzo va solo sulle basi.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da un ventaglio all'altro.\n- Posti vuoti: ricevono carte solo dal tallone.\n- Uso del tallone: quando non ci sono altre mosse, o quelle rimaste girano solo in tondo, si riportano a 3 carte i ventagli che ne hanno meno, oppure si girano sul pozzo tante carte quante ne indica «Carte per pescata».\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sul quadrante.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sul quadrante (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: Asso e Re non sono vicini sui ventagli.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.82,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "quadrante",
+      "tipo": "circolare",
+      "etichetta": "Quadrante",
+      "pile": 12,
+      "sistemate": true,
+      "disposizione": "ore",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.7,
+        "altezza": 0.5
+      }
+    },
+    {
+      "nome": "ventagli",
+      "tipo": "colonne",
+      "etichetta": "Ventaglietti",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.52,
+        "larghezza": 0.87,
+        "altezza": 0.48
+      },
+      "forma": {
+        "colonne": 12,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "quadrante",
+      "schema": "scelte",
+      "carte": 12,
+      "coperte": "nessuna",
+      "scelte": "6:c,7:q,8:f,9:p,10:c,J:q,Q:f,K:p,2:c,3:q,4:f,5:p"
+    },
+    {
+      "zona": "ventagli",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 56,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "ventaglio_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "ventagli",
+      "a": "ogni_pila(zona)",
+      "a_zona": "quadrante",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,fino_posto",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "quadrante",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,fino_posto",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ventaglio_ventaglio",
+      "da": "sequenza(zona)",
+      "da_zona": "ventagli",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ventagli",
+      "condizione": "scende_stesso_seme",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ricarica",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ventagli",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "porta:3 |in_tondo,in_alternativa",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "1 |in_tondo",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "quadrante"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le 12 carte del quadrante sono messe in ordine orario partendo dall'ora 1 (6♥ all'ora 1, 5♠ all'ora 12): la pagina dà l'elenco e dice che ogni sequenza si ferma al valore dell'ora. Con questo ordine le lunghezze tornano: 8 sequenze da 9 carte e 4 da 8, in tutto 104.",
+    "Sui ventaglietti si scende per seme senza passare dall'Asso al Re; la pagina non parla di giro. Un ventaglietto vuoto non accetta carte dai ventaglietti, ma solo dalla ricarica.",
+    "Dai ventaglietti verso il quadrante si muove una carta sola per volta: la pagina parla anche di «sequenze», ma le basi salgono di una carta alla volta.",
+    "La ricarica e la pesca dal tallone vengono dopo tutte le altre mosse (condizione nessuna_altra_mossa), come dice la pagina («esauriti gli spostamenti»). Si assume che la ricarica a «porta:3» non faccia nulla sui ventaglietti che hanno già tre o più carte.",
+    "La carta pescata che può andare sul quadrante è resa come pescata nel pozzo e poi giocata dal pozzo; il risultato è lo stesso.",
+    "I ribaltamenti del pozzo sono 2 (le «tre smazzate» della pagina), senza mescolare; il parametro n_round permette di cambiarli.",
+    "Il pozzo è in basso a destra, il tallone in alto a sinistra e il quadrante al centro; la pagina indica solo il pozzo.",
+    "La sconfitta è «nessuna mossa»: la pagina non la definisce."
+  ],
+  "alternative": [
+    {
+      "assunzione": "La ricarica e la pesca dal tallone vengono dopo tutte le altre mosse (condizione nessuna_altra_mossa), come dice la pagina («esauriti gli spostamenti»). Si assume che la ricarica a «porta:3» non faccia nulla sui ventaglietti che hanno già tre o più carte.",
+      "modifiche": [
+        [
+          "q",
+          "ricarica",
+          "scelta"
+        ],
+        [
+          "q",
+          "pesca",
+          "scelta"
+        ]
+      ],
+      "frasi": [
+        [
+          "La ricarica e la pesca dal tallone vengono dopo tutte le altre mosse (condizione nessuna_altra_mossa), come dice la pagina («esauriti gli spostamenti»). Si assume che la ricarica a «porta:3» non faccia nulla sui ventaglietti che hanno già tre o più carte.",
+          "Risposta «No»: la ricarica e la pesca si possono fare in qualsiasi momento."
+        ]
+      ]
+    },
+    {
+      "assunzione": "I ribaltamenti del pozzo sono 2 (le «tre smazzate» della pagina), senza mescolare; il parametro n_round permette di cambiarli.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "I ribaltamenti del pozzo sono 2 (le «tre smazzate» della pagina), senza mescolare; il parametro n_round permette di cambiarli.",
+          "Risposta «No»: un solo ribaltamento (due passaggi in tutto)."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il pozzo è in basso a destra, il tallone in alto a sinistra e il quadrante al centro; la pagina indica solo il pozzo.",
+    "La carta pescata che può andare sul quadrante è resa come pescata nel pozzo e poi giocata dal pozzo; il risultato è lo stesso.",
+    "La sconfitta è «nessuna mossa»: la pagina non la definisce.",
+    "Le 12 carte del quadrante sono messe in ordine orario partendo dall'ora 1 (6♥ all'ora 1, 5♠ all'ora 12): la pagina dà l'elenco e dice che ogni sequenza si ferma al valore dell'ora. Con questo ordine le lunghezze tornano: 8 sequenze da 9 carte e 4 da 8, in tutto 104."
+  ]
+}

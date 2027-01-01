@@ -1,0 +1,154 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Escalator_wiz",
+    "titolo": "Escalator (Pyramid Golf)",
+    "fonte": "https://politaire.com/help/escalator",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: una piramide di 7 file, da 1 a 7 carte (28 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 24 carte coperte.\n- Altre zone: una base, vuota.\n\n3. Mosse ammesse\n- Carte giocabili: quelle della piramide non coperte da carte della fila sotto.\n- Eliminazioni: non applicabile.\n- Basi: una sola: su una carta che vale uno in più o in meno, di qualsiasi seme, con Asso e Re vicini; se è vuota, qualsiasi carta.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si gira una carta alla volta sulla base, coprendo quella che c'è.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: la piramide è vuota.\n- Sconfitta: il tallone è finito e non ci sono più mosse.\n- Risultato: carte rimaste nella piramide (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.72,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "base",
+      "tipo": "scarti",
+      "etichetta": "Base",
+      "posizione": {
+        "x": 0.22,
+        "y": 0.72,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "piramide",
+      "tipo": "piramide",
+      "etichetta": "Piramide",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.05,
+        "larghezza": 0.6,
+        "altezza": 0.62
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "piramide",
+      "schema": "piramide",
+      "carte": 7,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "piramide_base",
+      "da": "esposta(zona)",
+      "da_zona": "piramide",
+      "a": "cima(zona)",
+      "a_zona": "base",
+      "condizione": "adiacente_rango_circolare",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "base",
+      "condizione": "sempre",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "piramide"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "tallone_esaurito",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste nella piramide",
+    "asse_y": "Frequenza",
+    "risultato": "carte_in(piramide)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La base parte vuota come indicato nella fonte (1 card dealt per row nella piramide = 28 carte, remaining 24 cards in stock) e accetta quindi qualsiasi carta libera dalla piramide o la prima carta pescata dal tallone (a differenza della variante di altri siti che mette subito 1 carta sulla base lasciando 23 carte nel tallone)."
+  ],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": [],
+  "alternative": [
+    {
+      "assunzione": "La base parte vuota come indicato nella fonte (1 card dealt per row nella piramide = 28 carte, remaining 24 cards in stock) e accetta quindi qualsiasi carta libera dalla piramide o la prima carta pescata dal tallone (a differenza della variante di altri siti che mette subito 1 carta sulla base lasciando 23 carte nel tallone).",
+      "modifiche": [
+        [
+          "m",
+          "piramide_base",
+          {
+            "condizione": "adiacente_rango_circolare",
+            "condizione2": "",
+            "op": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La base parte vuota come indicato nella fonte (1 card dealt per row nella piramide = 28 carte, remaining 24 cards in stock) e accetta quindi qualsiasi carta libera dalla piramide o la prima carta pescata dal tallone (a differenza della variante di altri siti che mette subito 1 carta sulla base lasciando 23 carte nel tallone).",
+          "Risposta «No»: sulla base vuota non va la piramide: comincia il tallone."
+        ]
+      ]
+    }
+  ]
+}

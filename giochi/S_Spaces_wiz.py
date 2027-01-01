@@ -1,0 +1,516 @@
+from core.output_config import OutputConfigBuilder
+from core.game_engine import GameEngine, GameResult
+from giochi.costanti import SEMI, VALORI52
+
+import copy
+import itertools
+import random
+
+GIOCO_INFO = {
+    "nome": "S_Spaces_wiz",
+    "descrizione": (
+        "1. Tipo mazzo\n"
+        "- Carte: 52, un mazzo.\n"
+        "- Ordine dei valori: dall'Asso (basso) al Re.\n"
+        "- Opzioni: Ridistribuzioni, da 0 a 99 (2).\n"
+        "\n"
+        "2. Preparazione del tavolo\n"
+        "- Tavolo: griglia di 4 righe da 13 carte; tolti i 4 Assi restano 4 spazi.\n"
+        "- Carte coperte: nessuna.\n"
+        "- Tallone: non applicabile.\n"
+        "- Altre zone: scarti per gli Assi.\n"
+        "\n"
+        "3. Mosse ammesse\n"
+        "- Carte giocabili: tutte le carte della griglia.\n"
+        "- Eliminazioni: solo i 4 Assi, all'inizio.\n"
+        "- Basi: non applicabile.\n"
+        "- Spostamenti: in uno spazio va la carta dello stesso seme che segue quella alla sua sinistra; al primo posto di una riga va un 2.\n"
+        "- Gruppi di carte: non applicabile.\n"
+        "- Posti vuoti: dopo un Re o dopo un altro spazio non va nessuna carta.\n"
+        "- Uso del tallone: non applicabile.\n"
+        "- Giri del tallone: non applicabile.\n"
+        "- Regole particolari: quando non ci sono altre mosse si raccolgono le carte fuori posto, si mescolano e si ridanno nei posti liberi, lasciando gli spazi a caso; le sequenze già a posto dal 2 in poi restano.\n"
+        "\n"
+        "4. Condizione di vittoria\n"
+        "- Vittoria: ogni riga va dal 2 al Re dello stesso seme.\n"
+        "- Sconfitta: nessuna mossa porta più a una situazione nuova.\n"
+        "- Risultato: carte fuori posto nelle righe (0 = vittoria).\n"
+        "\n"
+        "5. Assunzioni\n"
+        "- Scelte fatte: gli spazi dopo ogni ridistribuzione possono cadere anche subito dopo una sequenza già a posto.\n"
+        "- Regole non applicate: non applicabile."
+    ),
+    "input": [
+        {"chiave": "lookahead_max", "etichetta": "Look-ahead Max", "tipo": "intero", "min": 1, "max": 8, "default": 2},
+        {"chiave": "n_partite", "etichetta": "Partite", "tipo": "intero", "min": 1, "max": 999999, "default": 100},
+        {"chiave": "n_round", "etichetta": "Ridistribuzioni", "tipo": "intero", "min": 0, "max": 99, "default": 2},
+    ],
+    "output": (
+        OutputConfigBuilder()
+        .target_valore(0, "Vittoria")
+        .istogramma("Carte rimaste", "Frequenza")
+        .metriche("vinte", "pct_vinte", "media", "std", "vmin", "vmax")
+        .tableau("Rendering grafico - vedi tableau_spec")
+        .build()
+    ),
+    "tableau_spec":     {
+        "layout": "colonne",
+        "zone": [
+            {
+                "nome": "griglia",
+                "tipo": "griglia",
+                "etichetta": "Righe",
+                "n": 52
+            }
+        ]
+    },
+}
+
+SCHEDA_GIOCO = {
+    "id": "analizzatore/S_Spaces_wiz",
+    "autore": "NonnoMax",
+    "versione": 1,
+    "deriva_da": None,
+}
+
+
+class SpacesWiz:
+    """Logica di una singola partita a S_Spaces_wiz."""
+
+    def __init__(self, semi, valori, lookahead=2, n_round=2, mazzo_fisso=None):
+        if mazzo_fisso:
+            m = [tuple(c) for c in mazzo_fisso]
+        else:
+            m = list(itertools.product(valori, semi))
+            random.shuffle(m)
+        self.SEMI        = semi
+        self.VALORI      = valori
+        self._mazzo_orig = list(m)
+        self.LOOKAHEAD = max(1, int(lookahead))
+        self.STALLO = 300  # mosse senza migliorare il punteggio prima di arrendersi
+        self.PESCA_DOPO = 3  # mosse senza migliorare prima di preferire il tallone
+        self.GIRO_A_VUOTO = 30  # mosse senza record: si pesca anche se una mossa migliora la posizione
+        self.N_ROUND = int(n_round)  # ribaltamenti o ridistribuzioni consentiti
+
+        # ── Stato del gioco (da tableau_spec) ────────────────────────
+        self.griglia: list = [[] for _ in range(52)]  # 52 pile
+        self._giri_ridistribuisci = 0  # ribaltamenti del pozzo o ridistribuzioni
+        # Caso ripetibile: lo stesso mazzo dà sempre la stessa partita (replay)
+        self._rng = random.Random(repr(self._mazzo_orig))
+        self._uscite: list = []  # carte uscite dal gioco (eliminate)
+        # ── Distribuzione iniziale ──
+        # Il mazzo è in mano coperto: _carte[0] è la carta di sopra, la prima data.
+        # Le carte date una alla volta su una pila finiscono una sopra l'altra.
+        _carte = list(m)
+        _pos = 0
+        # griglia: a_giro (52)
+        for _i in range(52):  # una carta per pila, a giro
+            self.griglia[_i % len(self.griglia)].append(_carte[_pos + _i])
+        _pos += 52
+        # Le carte non distribuite restano fuori dal gioco.
+
+    def _build_snapshot(self, label: str = "") -> dict:
+        """Snapshot nel formato zones/tableau/type per il replay.
+        Ogni valore e una copia indipendente (deep copy) per il replay corretto.
+        """
+        return {
+            "zones": {
+                "tableau": {
+                    "type": "s_spaces_wiz",
+                    "data": {
+                        "griglia": [list(c) for c in getattr(self, "griglia", [])],
+                    },
+                },
+            },
+            "mossa": label,
+        }
+
+    # DSL mosse (commento riepilogativo)
+    # ── DSL MOSSE (generato dal wizard) ────────────────────────────
+    # MOSSA togli_assi           ogni_pila(zona)(griglia) -> fuori_gioco()  SE valori_elenco  PAR 1  EFF obbligatoria
+    # MOSSA riempi_spazio        ogni_pila(zona)(griglia) -> ogni_pila(zona)(griglia)  SE zona_vuota  EFF nessuno
+    # MOSSA ridistribuisci       tutta(zona)(griglia) -> ogni_pila(zona)(griglia)  SE nessuna_altra_mossa  PAR righe:13,vuoti_a_caso,giri:2  EFF ridistribuisci
+    # ── Fine partita ───────────────────────────────────────────
+    # VITTORIA     se risultato_zero()
+    # SCONFITTA    se nessuna_mossa()
+
+    def _rango(self, carta) -> int:
+        # Rango numerico: posizione del valore nel mazzo (Asso = 1, Re = len(VALORI)).
+        if carta is None: return 0
+        ranghi = self.__dict__.get('_ranghi')
+        if ranghi is None:  # tabella calcolata una volta sola: è chiamata molto spesso
+            ranghi = self._ranghi = {v: i + 1 for i, v in enumerate(self.VALORI)}
+        return ranghi.get(carta[0], 0)
+
+    def _colore_alterno_e_scende(self, da, a) -> bool:
+        # Colori alterni (cuori e quadri rossi) e rango che scende di 1.
+        if da is None or a is None: return False
+        rossi = {'c', 'q'}
+        return (da[1] in rossi) != (a[1] in rossi) and self._rango(da) == self._rango(a) - 1
+
+    def _mosse_togli_assi(self, stato) -> list:
+        """Mosse legali: togli_assi - ogni_pila(zona)(griglia) -> fuori_gioco(zona_a) se valori_elenco"""
+        mosse = []
+        _sorgenti = [(_i, _p, 1) for _i, _p in enumerate(self.griglia) if _p]
+        for _i_da, _pila_da, _k in _sorgenti:
+            _da_carta = _pila_da[-_k]
+            _destinazioni = [(None, self._uscite)]
+            for _i_a, _pila_a in _destinazioni:
+                _a_carta = None  # la carta esce dal gioco o va sotto: non va su un'altra
+                if _da_carta[0] in ('1',):
+                    mosse.append(('togli_assi', _i_da, _k, _i_a))
+        return mosse
+
+    def _applica_togli_assi(self, stato, mossa):
+        _, _i_da, _k, _i_a = mossa
+        _pila_da = self.griglia[_i_da]
+        _carte = _pila_da[-_k:]
+        del _pila_da[-_k:]
+        self._uscite.extend(_carte)
+        return stato
+
+    def _mosse_riempi_spazio(self, stato) -> list:
+        """Mosse legali: riempi_spazio - ogni_pila(zona)(griglia) -> ogni_pila(zona)(griglia) se zona_vuota"""
+        mosse = []
+        _sorgenti = [(_i, _p, 1) for _i, _p in enumerate(self.griglia) if _p]
+        for _i_da, _pila_da, _k in _sorgenti:
+            _da_carta = _pila_da[-_k]
+            _destinazioni = list(enumerate(self.griglia))
+            for _i_a, _pila_a in _destinazioni:
+                if _i_a == _i_da:
+                    continue
+                _a_carta = _pila_a[-1] if _pila_a else None
+                if _a_carta is None:
+                    mosse.append(('riempi_spazio', _i_da, _k, _i_a))
+        return mosse
+
+    def _applica_riempi_spazio(self, stato, mossa):
+        _, _i_da, _k, _i_a = mossa
+        _pila_da = self.griglia[_i_da]
+        _carte = _pila_da[-_k:]
+        del _pila_da[-_k:]
+        self.griglia[_i_a].extend(_carte)
+        return stato
+
+    def _ammesse_riempi_spazio(self, mosse) -> list:
+        """Vincoli della regola: quando e dove si può usare."""
+        def _entra(_c, _i):  # successiva alla carta di sinistra; un 2 in prima colonna
+            if _i % 13 == 0:
+                return self._rango(_c) == 2
+            _s = self.griglia[_i - 1]
+            return bool(_s) and _s[-1][1] == _c[1] and self._rango(_c) == self._rango(_s[-1]) + 1
+
+        return [_m for _m in mosse
+                if _entra(self.griglia[_m[1]][-_m[2]], _m[3])]
+
+    def _mosse_ridistribuisci(self, stato) -> list:
+        """Mosse legali: ridistribuisci - ridistribuisce le carte fuori fila di griglia"""
+        if self._giri_ridistribuisci >= self.N_ROUND:
+            return []
+        return [('ridistribuisci', None, 0, 0)]
+
+    def _applica_ridistribuisci(self, stato, mossa):
+        # Restano le sequenze che partono dal 2 a inizio riga; le altre carte si
+        # mescolano e si ridistribuiscono nei posti liberi, con i vuoti a caso.
+        _g, _ferme, _carte = self.griglia, [], []
+        for _r in range(0, len(_g), 13):
+            _k = 0
+            while (_k < 13 and _g[_r + _k] and self._rango(_g[_r + _k][-1]) == _k + 2
+                   and _g[_r + _k][-1][1] == _g[_r][-1][1]):
+                _k += 1
+            _ferme.append(_k)
+            for _i in range(_r + _k, _r + 13):
+                _carte += _g[_i]
+                _g[_i].clear()
+        self._rng.shuffle(_carte)
+        _posti = [_riga * 13 + _j for _riga, _k in enumerate(_ferme) for _j in range(_k, 13)]
+        for _i in self._rng.sample(_posti, len(_carte)):  # i vuoti restano a caso
+            _g[_i].append(_carte.pop())
+        self._giri_ridistribuisci += 1
+        return stato
+
+    def _casuale(self, mossa) -> bool:
+        """La mossa ha un esito a caso (il look-ahead e i motori non la esplorano):
+        le regole che mescolano e, con «Con rimescolamento», il ribaltamento del pozzo."""
+        if not (isinstance(mossa, tuple) and mossa):
+            return False
+        return mossa[0] in ('ridistribuisci',)
+
+    def _mosse_da_stato(self, stato) -> list:
+        # Tutte le mosse legali, nell'ordine delle regole: è l'ordine di priorità.
+        mosse = []
+        _obbligate = self._mosse_togli_assi(stato)
+        if _obbligate:  # mossa obbligatoria: se si può, è l'unica
+            return _obbligate
+        mosse += self._ammesse_riempi_spazio(self._mosse_riempi_spazio(stato))
+        if not mosse:  # solo se le regole precedenti non hanno mosse
+            mosse += self._mosse_ridistribuisci(stato)
+        return mosse
+
+    def _applica_mossa(self, stato, mossa):
+        # Esegue la mossa con il metodo della sua regola.
+        tipo = mossa[0]
+        if tipo == 'togli_assi':
+            stato = self._applica_togli_assi(stato, mossa)
+        elif tipo == 'riempi_spazio':
+            stato = self._applica_riempi_spazio(stato, mossa)
+        elif tipo == 'ridistribuisci':
+            stato = self._applica_ridistribuisci(stato, mossa)
+        return stato
+
+    def _salva(self) -> dict:
+        """Copia della posizione, per provare una mossa e tornare indietro."""
+        return {
+            'griglia': [list(_p) for _p in self.griglia],
+            '_uscite': list(self._uscite),
+            '_giri_ridistribuisci': self._giri_ridistribuisci,
+            '_rng': self._rng.getstate(),
+        }
+
+    def _ripristina(self, salvato: dict):
+        self.griglia = [list(_p) for _p in salvato['griglia']]
+        self._uscite = list(salvato['_uscite'])
+        self._giri_ridistribuisci = salvato['_giri_ridistribuisci']
+        self._rng.setstate(salvato['_rng'])
+
+    def _chiave_posizione(self) -> tuple:
+        """Identifica la posizione (senza i contatori dei giri del tallone)."""
+        return (tuple(map(tuple, self.griglia)), tuple(self._uscite),)
+
+    def _fuori_fila(self, griglia, n) -> int:
+        """Carte non in fila (stesso seme, dal 2 in poi) all'inizio della loro riga."""
+        a_posto = 0
+        for r in range(0, len(griglia), n):
+            k = 0
+            while (k < n and griglia[r + k] and self._rango(griglia[r + k][-1]) == k + 2
+                   and griglia[r + k][-1][1] == griglia[r][-1][1]):
+                k += 1
+            a_posto += k
+        return len(self._mazzo_orig) - len(self.SEMI) - a_posto
+
+    def _carte_rimaste(self) -> int:
+        """Carte non ancora sistemate (0 = tutte sistemate)."""
+        return len(self._mazzo_orig) - (len(self._uscite))
+
+    def _risultato(self) -> int:
+        """Risultato della partita, 0 = vittoria: fuori_fila(griglia:13)."""
+        return self._fuori_fila(self.griglia, 13)
+
+    def _esito(self, mosse_totali) -> str | None:
+        """None se la partita continua; finita (una condizione di fine, o nessuna
+        mossa) è «vittoria» con risultato 0, come in gioca(), se no «sconfitta».
+        mosse_totali = le mosse legali, per «nessuna mossa»."""
+        if not (self._risultato() == 0) and not (not mosse_totali) and mosse_totali:
+            return None
+        return 'vittoria' if self._risultato() == 0 else 'sconfitta'
+
+    def _punteggio(self) -> int:
+        """Valutazione della posizione per il look-ahead: più alta è meglio.
+        Conta soprattutto le carte sistemate.
+        Si può raffinare (es. colonne vuote, carte libere nel tallone)."""
+        return -100 * self._risultato()
+
+    def _carte_tallone(self) -> int:
+        """Carte ancora nei talloni coperti: se cambiano, la partita è andata avanti."""
+        return 0
+
+    def _valuta(self, profondita: int, viste: set, memo: dict) -> int:
+        """Miglior punteggio raggiungibile da qui in al più `profondita` mosse."""
+        chiave = (self._chiave_posizione(), profondita)
+        if chiave in memo:
+            return memo[chiave]
+        migliore = self._punteggio()
+        if profondita > 0 and self._risultato() > 0:
+            salvato = self._salva()
+            for mossa in self._mosse_da_stato(None):
+                if self._casuale(mossa):
+                    continue  # mossa a caso: il look-ahead non la esplora
+                self._applica_mossa(None, mossa)
+                k = self._chiave_posizione()
+                if k not in viste:
+                    viste.add(k)
+                    migliore = max(migliore, self._valuta(profondita - 1, viste, memo))
+                    viste.discard(k)
+                self._ripristina(salvato)
+        memo[chiave] = migliore
+        return migliore
+
+    def _piu_vicina(self, mosse: list, valore: int, viste: set, memo: dict):
+        """Tra mosse che valgono `valore`, quella che lo raggiunge in meno mosse
+        (a parità la prima). Senza, un miglioramento che resta a portata qualunque
+        cosa si faccia viene rimandato per sempre: vince sempre la prima mossa."""
+        salvato = self._salva()
+        scelta, distanza = mosse[0], None
+        for mossa in mosse:
+            if self._casuale(mossa):
+                continue  # mossa a caso: il suo esito non si conosce prima
+            self._applica_mossa(None, mossa)
+            chiave = self._chiave_posizione()
+            viste.add(chiave)
+            d = next((d for d in range(self.LOOKAHEAD)
+                      if self._valuta(d, viste, memo) >= valore), self.LOOKAHEAD)
+            viste.discard(chiave)
+            self._ripristina(salvato)
+            if distanza is None or d < distanza:
+                scelta, distanza = mossa, d
+        return scelta
+
+    def gioca(self, stop_check=None, callback_snapshot=None):
+        """Esegue una partita ed emette uno snapshot per ogni mossa."""
+        def emit(label=''):
+            if callback_snapshot:
+                callback_snapshot(self._build_snapshot(label))
+
+        stato = None  # i metodi generati dal DSL lavorano direttamente su self.*
+        emit('Inizio')
+        viste = {self._chiave_posizione()}
+        interrotta = False  # fermata con STOP
+        memo = {}  # valutazioni del look-ahead, valide per tutta la partita
+        record, stallo = self._punteggio(), 0  # miglior punteggio e mosse senza migliorarlo
+
+        for _ in range(10_000):  # limite di sicurezza
+            if stop_check and stop_check():
+                interrotta = True
+                break
+
+            mosse_totali = self._mosse_da_stato(stato)
+            if self._risultato() == 0:  # vittoria
+                break
+            if not mosse_totali:  # sconfitta
+                break
+
+            # Scelta con look-ahead: per ogni mossa che porta a una posizione
+            # mai vista, il miglior punteggio raggiungibile in LOOKAHEAD mosse.
+            # A parità vince la prima nell'ordine delle regole. Se nessuna
+            # mossa porta a una posizione nuova la partita è bloccata.
+            # Da PESCA_DOPO mosse senza un nuovo record: se una mossa supera il
+            # record ci si va per la strada più corta; se si è fermi si pesca dal
+            # tallone (se si può) invece di spostare carte a vuoto.
+            # Dopo STALLO mosse senza record la partita è bloccata.
+            scelta, valore, pesca = None, None, None
+            pari = []  # le mosse che valgono quanto la migliore
+            attuale, tallone = self._punteggio(), self._carte_tallone()
+            salvato = self._salva()
+            for mossa in mosse_totali:
+                stato = self._applica_mossa(stato, mossa)
+                chiave = self._chiave_posizione()
+                if chiave not in viste:
+                    if pesca is None and self._carte_tallone() != tallone:
+                        pesca = mossa
+                    viste.add(chiave)
+                    # l'esito di una mossa a caso non si conosce prima: vale
+                    # la posizione di partenza (il look-ahead non la esplora)
+                    if self._casuale(mossa):
+                        v = attuale
+                    else:
+                        v = self._valuta(self.LOOKAHEAD - 1, viste, memo)
+                    viste.discard(chiave)
+                    if valore is None or v > valore:
+                        scelta, valore, pari = mossa, v, []
+                    if v == valore:
+                        pari.append(mossa)
+                self._ripristina(salvato)
+            if scelta is None:
+                break  # nessuna mossa utile: partita bloccata
+            # fermo: nessuna mossa migliora la posizione o, dopo GIRO_A_VUOTO mosse,
+            # nessuna supera il record (si gira tra posizioni che non portano avanti)
+            fermo = stallo >= self.PESCA_DOPO and (valore <= attuale or
+                                                   (stallo >= self.GIRO_A_VUOTO and valore <= record))
+            if stallo >= self.PESCA_DOPO and valore > record and len(pari) > 1:
+                scelta = self._piu_vicina(pari, valore, viste, memo)
+            if fermo and pesca is not None:
+                scelta = pesca
+            stato = self._applica_mossa(stato, scelta)
+            viste.add(self._chiave_posizione())
+            if self._punteggio() > record:
+                record, stallo = self._punteggio(), 0
+            else:
+                stallo += 1
+                if stallo >= self.STALLO:
+                    break  # si gira a vuoto: partita bloccata
+            emit(str(scelta))
+
+        # Esito: anche con STOP la partita vale per il suo risultato,
+        # ma non risulta mai vinta se non è finita.
+        rimaste = self._risultato()
+        if interrotta and rimaste == 0:
+            rimaste = 1  # fermata prima della fine: non è una vittoria
+        emit('VITTORIA!' if rimaste == 0 else f'Perso: risultato {rimaste}')
+        return GameResult(rimaste == 0, rimaste)
+
+
+# ---------------------------------------------------------------------------
+# Interfaccia GUI - firma STANDARD
+# ---------------------------------------------------------------------------
+
+def gioca_n_partite_gui(
+    params,
+    callback_partita=None, callback_stat=None,
+    callback_progresso=None, callback_distribuzione=None,
+    callback_mazzo_vinto=None, callback_fine=None,
+    stop_flag=None,
+):
+    valori = VALORI52
+    engine = GameEngine(game_class=SpacesWiz, semi=SEMI, valori=valori)
+    engine.run(
+        params=params,
+        callback_partita=callback_partita,
+        callback_stat=callback_stat,
+        callback_progresso=callback_progresso,
+        callback_distribuzione=callback_distribuzione,
+        callback_mazzo_vinto=callback_mazzo_vinto,
+        callback_fine=callback_fine,
+        stop_flag=stop_flag,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Disegno del tavolo: dallo snapshot ai nodi della scheda Partita
+# ---------------------------------------------------------------------------
+
+def disegna_tavolo(zona, width, height):
+    """Builder layout per S_Spaces_wiz (le zone sono nelle posizioni del Designer tavolo)."""
+    data = zona.get("data", {})
+    nodi = []
+    CARD_W, CARD_H = 48, 64
+    GAP_X   = 14
+    margin_x = max(int(width * 0.04), 16)
+    margin_y = 30
+    col_w    = CARD_W + GAP_X
+    # Area del Designer tavolo (in pixel del Designer), scalata sul tavolo
+    BB_X, BB_Y, BB_W, BB_H = 12, 65, 296, 302
+    _sc = max(0.2, min((width - 2 * margin_x) / BB_W,
+                       (height - 2 * margin_y - 0) / BB_H))
+    # mai così stretto che due zone si sovrappongano (si scorre il tavolo)
+    _sx, _sy = max(_sc, 0.0), max(_sc, 0.0)
+    _y_auto = margin_y + int(BB_H * _sy) + 24   # zone non disegnate
+
+    # ── griglia (griglia) ──
+    _griglia_x0 = margin_x + int((12 - BB_X) * _sx)
+    _griglia_y0 = margin_y + int((65 - BB_Y) * _sy)
+    _griglia_w, _griglia_h = int(296 * _sc), int(302 * _sc)
+    _griglia_nc = 13   # pile per riga
+    _griglia_dx, _griglia_dy = max(_griglia_w // _griglia_nc, CARD_W + 4), 0
+    _griglia_dr = max(_griglia_h // 4, CARD_H + 4)   # passo tra le righe
+    griglia_raw = data.get("griglia", [])
+    _griglia_lst = griglia_raw if isinstance(griglia_raw, list) else []
+    for _ci in range(52):
+        _col = _griglia_lst[_ci] if _ci < len(_griglia_lst) else []
+        _top = _col[-1] if _col else None
+        nodi.append({
+            "carta":      _top,
+            "x":          _griglia_x0 + (_ci % _griglia_nc) * _griglia_dx,
+            "y":          _griglia_y0 + (_ci // _griglia_nc) * _griglia_dr + _ci * _griglia_dy,
+            "visibile":   True,
+            "cliccabile": _top is not None,
+            "vuoto":      _top is None,
+            "depth":      len(_col),
+            "carte":      len(_col),
+        })
+
+    return nodi
+
+
+# Configurazione del wizard: «Esporta in Wizard» (menu contestuale della lista
+# dei giochi) la rilegge per intero. Non serve al gioco.
+# WIZARD-CONFIG: {"analisi": {"assunzioni": ["Gli spazi dopo ogni ridistribuzione possono cadere anche subito dopo una sequenza già a posto."], "avvisi": [], "desc_generata": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni, da 0 a 99 (2).\n\n2. Preparazione del tavolo\n- Tavolo: griglia di 4 righe da 13 carte; tolti i 4 Assi restano 4 spazi.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: scarti per gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: tutte le carte della griglia.\n- Eliminazioni: solo i 4 Assi, all'inizio.\n- Basi: non applicabile.\n- Spostamenti: in uno spazio va la carta dello stesso seme che segue quella alla sua sinistra; al primo posto di una riga va un 2.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: dopo un Re o dopo un altro spazio non va nessuna carta.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono altre mosse si raccolgono le carte fuori posto, si mescolano e si ridanno nei posti liberi, lasciando gli spazi a caso; le sequenze già a posto dal 2 in poi restano.\n\n4. Condizione di vittoria\n- Vittoria: ogni riga va dal 2 al Re dello stesso seme.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori posto nelle righe (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: gli spazi dopo ogni ridistribuzione possono cadere anche subito dopo una sequenza già a posto.\n- Regole non applicate: non applicabile.", "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni, da 0 a 99 (2).\n\n2. Preparazione del tavolo\n- Tavolo: griglia di 4 righe da 13 carte; tolti i 4 Assi restano 4 spazi.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: scarti per gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: tutte le carte della griglia.\n- Eliminazioni: solo i 4 Assi, all'inizio.\n- Basi: non applicabile.\n- Spostamenti: in uno spazio va la carta dello stesso seme che segue quella alla sua sinistra; al primo posto di una riga va un 2.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: dopo un Re o dopo un altro spazio non va nessuna carta.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono altre mosse si raccolgono le carte fuori posto, si mescolano e si ridanno nei posti liberi, lasciando gli spazi a caso; le sequenze già a posto dal 2 in poi restano.\n\n4. Condizione di vittoria\n- Vittoria: ogni riga va dal 2 al Re dello stesso seme.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori posto nelle righe (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: gli spazi dopo ogni ridistribuzione possono cadere anche subito dopo una sequenza già a posto.\n- Regole non applicate: non applicabile.", "fonte": "https://pysolfc.sourceforge.io/doc/rules/spaces.html", "regole_non_esprimibili": [], "titolo": "Spaces", "verifiche": [{"accettata": true, "nota": ""}]}, "builder_originale": null, "designer": [{"h": 302, "label": "Righe", "nome": "griglia", "props": {"n": 52, "n_cols": 13, "n_rows": 4, "tipo_zona": "griglia"}, "tipo": "griglia", "w": 296, "x": 12, "y": 65}, {"h": 32, "label": "Ridistribuisci", "nome": "pulsante_ridistribuisci", "props": {"azione": "ridistribuisci"}, "tipo": "pulsante", "w": 96, "x": 12, "y": 379}], "distrib": [{"carte": 52, "coperte": "nessuna", "schema": "a_giro", "zona": "griglia"}], "fine": [{"esito": "vittoria", "tipo": "risultato_zero", "zona": ""}, {"esito": "sconfitta", "tipo": "nessuna_mossa", "zona": ""}], "meta": {"asse_x": "Carte rimaste", "asse_y": "Frequenza", "bt": 1, "desc": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni, da 0 a 99 (2).\n\n2. Preparazione del tavolo\n- Tavolo: griglia di 4 righe da 13 carte; tolti i 4 Assi restano 4 spazi.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: scarti per gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: tutte le carte della griglia.\n- Eliminazioni: solo i 4 Assi, all'inizio.\n- Basi: non applicabile.\n- Spostamenti: in uno spazio va la carta dello stesso seme che segue quella alla sua sinistra; al primo posto di una riga va un 2.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: dopo un Re o dopo un altro spazio non va nessuna carta.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono altre mosse si raccolgono le carte fuori posto, si mescolano e si ridanno nei posti liberi, lasciando gli spazi a caso; le sequenze già a posto dal 2 in poi restano.\n\n4. Condizione di vittoria\n- Vittoria: ogni riga va dal 2 al Re dello stesso seme.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori posto nelle righe (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: gli spazi dopo ogni ridistribuzione possono cadere anche subito dopo una sequenza già a posto.\n- Regole non applicate: non applicabile.", "doppio": false, "gioc": 1, "layout": 0, "m40": false, "m52": true, "mazzo_def": "52 carte", "metriche": {"media": true, "pct_vinte": true, "std": true, "vinte": true, "vmax": true, "vmin": true}, "motore": "gioco", "n_mazzi": 1, "nome": "S_Spaces_wiz", "risultato": "fuori_fila(griglia:13)", "semi": "cqfp", "usa_builder_orig": false, "vit_lbl": "Vittoria", "vit_val": "0"}, "mosse": [{"a": "fuori_gioco", "a_zona": "", "condizione": "valori_elenco", "condizione2": "sempre", "da": "ogni_pila(zona)", "da_zona": "griglia", "effetto": "obbligatoria", "nome": "togli_assi", "op": "", "param": "1"}, {"a": "ogni_pila(zona)", "a_zona": "griglia", "condizione": "zona_vuota", "condizione2": "sempre", "da": "ogni_pila(zona)", "da_zona": "griglia", "effetto": "nessuno", "nome": "riempi_spazio", "op": "", "param": "| accanto:13"}, {"a": "ogni_pila(zona)", "a_zona": "griglia", "condizione": "nessuna_altra_mossa", "condizione2": "sempre", "da": "tutta(zona)", "da_zona": "griglia", "effetto": "ridistribuisci", "nome": "ridistribuisci", "op": "", "param": "righe:13,vuoti_a_caso,giri:2"}], "params": [{"chiave": "n_partite", "default": 100, "etichetta": "Partite", "max": 999999, "min": 1, "tipo": "intero"}, {"chiave": "lookahead_max", "default": 2, "etichetta": "Look-ahead Max", "max": 8, "min": 1, "tipo": "intero"}, {"chiave": "n_round", "default": 2, "etichetta": "Ridistribuzioni", "max": 99, "min": 0, "tipo": "intero"}], "zone": [{"etichetta": "Righe", "n": 52, "nome": "griglia", "tipo": "griglia"}]}

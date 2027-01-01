@@ -1,0 +1,195 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Calculation_wiz",
+    "titolo": "Calculation",
+    "fonte": "https://en.wikipedia.org/wiki/Calculation_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile di scarto, vuote.\n- Carte coperte: nessuna.\n- Tallone: 48 carte coperte.\n- Altre zone: 4 basi, con un Asso, un 2, un 3 e un 4; posto per la carta girata, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata e l'ultima di ogni pila di scarto.\n- Eliminazioni: non applicabile.\n- Basi: 4, di qualsiasi seme, in salita di 1 in 1 dall'Asso, di 2 in 2 dal 2, di 3 in 3 dal 3 e di 4 in 4 dal 4; dopo il Re si continua a contare dall'Asso; ognuna finisce con il Re.\n- Spostamenti: la carta girata va in cima a una pila di scarto qualsiasi; le pile di scarto danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila vuota va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "carta",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi (+1, +2, +3, +4)",
+      "pile": 4,
+      "posizione": {
+        "x": 0.38,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Pile di scarto",
+      "pile": 4,
+      "posizione": {
+        "x": 0.38,
+        "y": 0.28,
+        "larghezza": 0.6,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "1:*,2:*,3:*,4:*"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 48,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarto_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,passo:posto,fino:K"
+    },
+    {
+      "nome": "carta_base",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,passo:posto,fino:K"
+    },
+    {
+      "nome": "carta_scarto",
+      "da": "cima(zona)",
+      "da_zona": "carta",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "carta",
+      "condizione": "zona_vuota",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,carta,colonne)"
+  },
+  "assunzioni": [
+    "Si usa la regola principale: la carta girata va giocata subito su una base o su una pila di scarto. La variante con un pozzo che trattiene una carta non è considerata.",
+    "La zona «Carta girata» rappresenta la carta in mano: si gira la successiva solo quando è vuota.",
+    "La pagina chiama «tableau» le 4 pile sotto le basi: qui sono le pile di scarto, e le loro carte vanno solo sulle basi, perché la pagina non prevede altri spostamenti.",
+    "Il tallone si scorre una volta sola: la pagina non prevede di ridistribuirlo.",
+    "Ogni base si ferma al Re, dopo 13 carte."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si usa la regola principale: la carta girata va giocata subito su una base o su una pila di scarto. La variante con un pozzo che trattiene una carta non è considerata.",
+      "modifiche": [
+        [
+          "m",
+          "gira",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si usa la regola principale: la carta girata va giocata subito su una base o su una pila di scarto. La variante con un pozzo che trattiene una carta non è considerata.",
+          "Risposta «No»: si tiene un pozzo per la carta girata: si può girare anche senza averla giocata."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La zona «Carta girata» rappresenta la carta in mano: si gira la successiva solo quando è vuota.",
+    "Ogni base si ferma al Re, dopo 13 carte."
+  ]
+}

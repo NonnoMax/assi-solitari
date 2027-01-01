@@ -1,0 +1,37 @@
+name: A rule of a game is wrong
+description: The program plays a solitaire differently from its rules.
+title: '[Rule] '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: 'This report is public: leave out personal data. To write in private: **Help → Write to the author…**
+      in the program.'
+- type: input
+  id: game
+  attributes:
+    label: Game
+    description: The name in the list.
+    placeholder: S_Klondike_wiz
+  validations:
+    required: true
+- type: textarea
+  id: now
+  attributes:
+    label: What the program does
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: What it should do
+  validations:
+    required: true
+- type: input
+  id: source
+  attributes:
+    label: Where the rule is written
+    description: 'A link, or the title and page of a book: many solitaires have several versions.'
+  validations:
+    required: true

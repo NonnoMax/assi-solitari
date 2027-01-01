@@ -1,0 +1,227 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Russian_wiz",
+    "titolo": "Russian Solitaire",
+    "fonte": "https://en.wikipedia.org/wiki/Yukon_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne: una da una carta e sei da 6 a 11 (52 in tutto).\n- Carte coperte: tutte tranne le ultime 5 di ogni colonna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle scoperte; sulle basi va solo l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa per seme.\n- Gruppi di carte: una carta scoperta con tutte quelle che ha sopra, anche non in ordine, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va solo un Re, con le carte che ha sopra.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.43,
+        "y": 0.0,
+        "larghezza": 0.57,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "prima",
+      "tipo": "colonne",
+      "etichetta": "Colonna 1",
+      "pile": 1,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 0.14,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne 2-7",
+      "pile": 6,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.25,
+        "larghezza": 0.86,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "prima",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 5,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "prima_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "prima",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "colonne_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "sposta_colonna",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "sposta_colonna_prima_colonne",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "prima",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "sposta_colonna_colonne_prima",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "prima",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "scopri_sotto"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "lookahead_min_max": [
+      1,
+      8
+    ],
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_rimaste"
+  },
+  "assunzioni": [
+    "La pagina descrive Russian Solitaire sinteticamente come simile a Yukon ma con costruzione per seme; si assume che la costruzione sulle basi sia ascendente per seme dall'Asso al Re e sulle colonne discendente dello stesso seme.",
+    "Poiché la pagina non specifica cosa possa andare su una colonna vuota in Russian Solitaire (e nota che altre varianti di Yukon rimuovono la restrizione ai soli Re), si assume per coerenza con il gioco classico la regola del Re su colonna vuota.",
+    "La sconfitta non è esplicitata nella pagina e viene impostata su nessuna_mossa."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Poiché la pagina non specifica cosa possa andare su una colonna vuota in Russian Solitaire (e nota che altre varianti di Yukon rimuovono la restrizione ai soli Re), si assume per coerenza con il gioco classico la regola del Re su colonna vuota.",
+      "modifiche": [
+        [
+          "m",
+          "sposta_colonna",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "sposta_colonna_prima_colonne",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "sposta_colonna_colonne_prima",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Poiché la pagina non specifica cosa possa andare su una colonna vuota in Russian Solitaire (e nota che altre varianti di Yukon rimuovono la restrizione ai soli Re), si assume per coerenza con il gioco classico la regola del Re su colonna vuota.",
+          "Risposta «No»: una colonna vuota accetta qualsiasi carta o gruppo."
+        ]
+      ]
+    }
+  ]
+}

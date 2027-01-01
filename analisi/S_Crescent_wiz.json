@@ -1,0 +1,230 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Crescent_wiz",
+    "titolo": "Solitario Crescent",
+    "fonte": "https://www.solitalian.it/solitario-crescent",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Mescolate (Mescola) (9).\n\n2. Preparazione del tavolo\n- Tavolo: 16 pile da 6 carte (96 in tutto), attorno alle basi su tre lati.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte possono tornare sulle pile o passare sull'altra base dello stesso seme.\n- Spostamenti: sulle pile per seme, in salita o in discesa, con Asso e Re vicini.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la mescolata porta in cima la carta in fondo a ogni pila, fino a «Mescolate (Mescola)» volte.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; la carta di partenza di una base non si sposta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Mescolate (Mescola)",
+      "tipo": "intero",
+      "default": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti (Asso → Re)",
+      "posizione": {
+        "x": 0.27,
+        "y": 0.2,
+        "larghezza": 0.46,
+        "altezza": 0.17
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti (Re → Asso)",
+      "posizione": {
+        "x": 0.27,
+        "y": 0.4,
+        "larghezza": 0.46,
+        "altezza": 0.17
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "cornice",
+      "etichetta": "Tableau",
+      "pile": 16,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.62
+      },
+      "lati": "sinistra:3,alto:10,destra:3"
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.43,
+        "y": 0.66,
+        "larghezza": 0.14,
+        "altezza": 0.08
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "re",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 96,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tableau_base_crescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tableau_base_decrescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tableau_tableau",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "stesso_seme_adiacente_circolare",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_crescente_tableau",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_su",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "stesso_seme_adiacente_circolare",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_decrescente_tableau",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_giu",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "stesso_seme_adiacente_circolare",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_crescente_a_decrescente",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_su",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_decrescente_a_crescente",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_giu",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mescola",
+      "da": "tutta(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "ruota"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina non dice esplicitamente come sono divise le otto basi per seme. Si assume una base crescente e una decrescente per ciascuno dei 4 semi, come suggerisce la sezione sulle strategie («ogni seme ha due pile di base»). I due mazzi danno così 26 carte per seme, 13 per base.",
+    "Distribuzione: un Asso per seme sulle basi crescenti e un Re per seme sulle basi decrescenti, poi le altre 96 carte a giro sulle 16 pile (6 ciascuna), come dice la pagina; l'ordine con cui si danno le carte non è indicato.",
+    "Tutte le carte del tableau sono scoperte: la pagina dice che si può guardare sotto la carta in cima (e le istruzioni dicono che solo la carta in cima si può spostare). Quindi «coperte: nessuna»; in gioco si muove solo la cima di ogni pila, e il tavolo (zona «cornice») mostra solo la cima e il numero di carte di ogni pila.",
+    "Si sposta una carta alla volta: la pagina parla solo della «carta in cima», mai di sequenze mosse in blocco.",
+    "Sul tableau si costruisce sullo stesso seme con rango ±1 e avvolgimento (Re su Asso, Asso su Re). Non è ammesso alcun movimento su una pila vuota, come dice la pagina.",
+    "Mosse tra le basi: la pagina dice solo «tra le pile di base». Si interpreta come la carta in cima a una base che va sulla base dello stesso seme dell'altra direzione, con le regole delle basi (senza avvolgimento). Le mosse dalle basi al tableau usano la regola del tableau. La carta di partenza di una base non si sposta mai.",
+    "«Mescola»: in ogni pila del tableau la carta in fondo va in cima, al massimo 9 volte. La pagina dice di usarlo quando si è bloccati; nel gioco generato è l'ultima regola in ordine di priorità e il look-ahead lo usa quando conviene.",
+    "Ordine di priorità: prima le mosse verso le basi, poi gli spostamenti sul tableau, poi le mosse dalle basi (che di solito peggiorano la posizione), per ultimo «Mescola». La pagina non dà alcun ordine.",
+    "Vittoria: tutte le carte sulle basi, resa con n_carte_rimaste = 0 perché ci sono due zone di basi e «basi_complete» ne controlla una sola. Sconfitta: nessuna mossa possibile (la pagina non la definisce).",
+    "Posizione delle zone sul tavolo (le basi dentro la cornice, il contatore sotto, nel lato aperto), strategia (look-ahead 2) e numero di partite (100) sono scelte dell'analisi: la pagina non le indica."
+  ],
+  "regole_non_esprimibili": []
+}

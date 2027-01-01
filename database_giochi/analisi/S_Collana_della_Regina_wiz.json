@@ -1,0 +1,346 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Collana_della_Regina_wiz",
+    "titolo": "Collana della Regina",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al 10; Fante, Donna e Re sono solo decorativi.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 3 caselle provvisorie, vuote.\n- Carte coperte: nessuna.\n- Tallone: 52 carte coperte.\n- Altre zone: 4 basi, pozzo e caselle per Fanti, Donne e Re, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata, la cima del pozzo e quelle delle caselle provvisorie.\n- Eliminazioni: Fanti, Donne e Re, che vanno nelle loro caselle e non servono più.\n- Basi: una per seme, dal 10 all'Asso; le carte non tornano indietro.\n- Spostamenti: sulle caselle provvisorie in salita per seme.\n- Gruppi di carte: una carta sola, oppure tutta la sequenza ordinata, da una casella all'altra.\n- Posti vuoti: in una casella vuota va qualsiasi carta o sequenza.\n- Uso del tallone: si gira una carta alla volta, che va nel pozzo solo se non ha un altro posto.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi o nelle caselle decorative.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste fuori dalle basi e dalle caselle decorative (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: prendere più carte insieme dal pozzo: si gioca solo la cima.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "decorazioni",
+      "tipo": "scarti",
+      "etichetta": "J, Q, K (decorativi)",
+      "posizione": {
+        "x": 0.8,
+        "y": 0.0,
+        "larghezza": 0.2,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei 10 (croce)",
+      "posizione": {
+        "x": 0.25,
+        "y": 0.0,
+        "larghezza": 0.5,
+        "altezza": 0.45
+      }
+    },
+    {
+      "nome": "provvisorie",
+      "tipo": "colonne",
+      "etichetta": "Basi provvisorie (ciondolo)",
+      "pile": 3,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.55,
+        "larghezza": 0.5,
+        "altezza": 0.45
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.8,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "figure_decorative",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "fuori_gioco",
+      "a_zona": "decorazioni",
+      "condizione": "valori_elenco",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "J,Q,K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "dieci_da_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "valori_elenco",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "10",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_da_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "scende_stesso_seme",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_da_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "scende_stesso_seme",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_da_provvisorie",
+      "da": "ogni_pila(zona)",
+      "da_zona": "provvisorie",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "scende_stesso_seme",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "dieci_da_provvisorie",
+      "da": "ogni_pila(zona)",
+      "da_zona": "provvisorie",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "valori_elenco",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "10",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "provvisoria_da_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "provvisorie",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "provvisoria_da_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "provvisorie",
+      "condizione": "stesso_seme_sale",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "carta_tra_provvisorie",
+      "da": "ogni_pila(zona)",
+      "da_zona": "provvisorie",
+      "a": "ogni_pila(zona)",
+      "a_zona": "provvisorie",
+      "condizione": "stesso_seme_sale",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza_tra_provvisorie",
+      "da": "sequenza(zona)",
+      "da_zona": "provvisorie",
+      "a": "ogni_pila(zona)",
+      "a_zona": "provvisorie",
+      "condizione": "stesso_seme_sale",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "nessuna_altra_mossa",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "J, Q e K hanno solo funzione decorativa: escono dal gioco appena girati dal tallone e vanno nella zona «decorazioni» (conta come carte sistemate), come se fossero tolti dal mazzo; la pagina stessa osserva che è di fatto un solitario da 40 carte.",
+    "Le 4 basi sono una per seme e partono dal 10 di quel seme (i 4 bracci della croce); il 10 si posa appena esce, poi si scende per seme fino all'Asso. La pagina non dice nulla sulle basi dopo l'Asso: la base si considera finita lì.",
+    "La pagina dice «tre caselle inferiori» senza specificare cosa vi si può posare: si assume che ogni carta del tallone vada in una casella vuota oppure su una pila con la stessa carta di seme uguale e un valore in meno (sequenza ascendente per seme).",
+    "La pagina permette di riprendere dal pozzo anche più di una carta, quando serve: si assume che sia giocabile solo la carta in cima al pozzo, e solo sulle basi o su una pila provvisoria che la riceve in sequenza ascendente per seme, non in una casella vuota (altrimenti, con la priorità delle regole, le caselle si riempirebbero sempre dal pozzo prima di pescare).",
+    "Si assume che sulle basi non servano altre regole di riconoscimento: un 10 può andare solo sulla base del suo seme (ce n'è uno solo per seme).",
+    "Una sequenza si sposta tra le caselle provvisorie nella sua parte più lunga (intera) o come singola carta in cima; non è consentito spostare solo una parte intermedia, e le sequenze non vanno in una casella vuota (evita giri a vuoto).",
+    "La carta del tallone va nel pozzo solo quando nessun'altra mossa è possibile (il pozzo riceve solo ciò che non ha altra destinazione).",
+    "«Smazzate due»: il pozzo, finito il tallone, si ribalta senza mescolare una volta sola (ricicla_tallone).",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce).",
+    "Posizioni delle zone sul tavolo scelte a piacere: la pagina rimanda a un disegno (fig. 16) non leggibile nel testo."
+  ],
+  "regole_non_esprimibili": [
+    "Le caselle decorative per J, Q, K (collare, anello, centro della croce) sono rese come un'unica zona di scarti senza disposizione particolare.",
+    "Lo spostamento di più carte insieme dal pozzo è reso solo con la carta in cima."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Una sequenza si sposta tra le caselle provvisorie nella sua parte più lunga (intera) o come singola carta in cima; non è consentito spostare solo una parte intermedia, e le sequenze non vanno in una casella vuota (evita giri a vuoto).",
+      "modifiche": [
+        [
+          "m",
+          "sequenza_tra_provvisorie",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una sequenza si sposta tra le caselle provvisorie nella sua parte più lunga (intera) o come singola carta in cima; non è consentito spostare solo una parte intermedia, e le sequenze non vanno in una casella vuota (evita giri a vuoto).",
+          "Risposta «No»: le sequenze possono andare in una casella vuota."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La carta del tallone va nel pozzo solo quando nessun'altra mossa è possibile (il pozzo riceve solo ciò che non ha altra destinazione).",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta del tallone va nel pozzo solo quando nessun'altra mossa è possibile (il pozzo riceve solo ciò che non ha altra destinazione).",
+          "Risposta «No»: la carta del tallone si può mandare al pozzo quando si vuole."
+        ]
+      ]
+    },
+    {
+      "assunzione": "«Smazzate due»: il pozzo, finito il tallone, si ribalta senza mescolare una volta sola (ricicla_tallone).",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«Smazzate due»: il pozzo, finito il tallone, si ribalta senza mescolare una volta sola (ricicla_tallone).",
+          "Risposta «No»: il pozzo non si ribalta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "J, Q e K hanno solo funzione decorativa: escono dal gioco appena girati dal tallone e vanno nella zona «decorazioni» (conta come carte sistemate), come se fossero tolti dal mazzo; la pagina stessa osserva che è di fatto un solitario da 40 carte.",
+    "Posizioni delle zone sul tavolo scelte a piacere: la pagina rimanda a un disegno (fig. 16) non leggibile nel testo.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce).",
+    "Si assume che sulle basi non servano altre regole di riconoscimento: un 10 può andare solo sulla base del suo seme (ce n'è uno solo per seme)."
+  ]
+}

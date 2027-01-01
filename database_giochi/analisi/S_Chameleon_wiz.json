@@ -1,0 +1,322 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Chameleon_wiz",
+    "titolo": "Chameleon (variante del Canfield)",
+    "fonte": "https://en.wikipedia.org/wiki/Canfield_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 3 colonne da una carta (3 in tutto).\n- Carte coperte: quelle della riserva, tranne la cima.\n- Tallone: 36 carte coperte.\n- Altre zone: riserva di 12 carte; 4 basi, la prima con una carta che dà il valore di partenza a tutte; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima della riserva, l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa, di qualsiasi seme, con il Re sull'Asso.\n- Gruppi di carte: solo la sequenza ordinata intera, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va subito la cima della riserva; finita la riserva, la cima del pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.4,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 3,
+      "posizione": {
+        "x": 0.4,
+        "y": 0.3,
+        "larghezza": 0.45,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 12,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi",
+      "schema": "prima_carta",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 36,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_riempie",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "parametro": "scende,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "parametro": "scende,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "scende,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Tutto ciò che la descrizione di Chameleon non cambia resta come nel Canfield della stessa pagina: carta base che fissa il valore di partenza, basi per seme circolari, uso della riserva.",
+    "Sulle colonne la discesa è circolare (il Re va sull'Asso): la variante dice solo «down, regardless of suit» e si mantiene il «turning the corner» del gioco principale.",
+    "La riserva ha la sola carta in cima scoperta, come nel gioco principale.",
+    "La pagina dice che la cima della riserva va usata appena possibile per riempire i vuoti o salire sulle basi: entrambe le mosse sono obbligatorie, con precedenza al riempimento delle colonne vuote.",
+    "Finita la riserva, le colonne vuote si riempiono solo dal pozzo, non con carte di altre colonne («it may be filled from cards from the waste pile»).",
+    "«All or any cards may be moved» significa che si può spostare qualsiasi parte finale di una sequenza decrescente, non solo la colonna intera.",
+    "Le carte sulle basi non tornano sulle colonne (la pagina non lo prevede)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina dice che la cima della riserva va usata appena possibile per riempire i vuoti o salire sulle basi: entrambe le mosse sono obbligatorie, con precedenza al riempimento delle colonne vuote.",
+      "modifiche": [
+        [
+          "m",
+          "riserva_riempie",
+          {
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "m",
+          "riserva_base",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice che la cima della riserva va usata appena possibile per riempire i vuoti o salire sulle basi: entrambe le mosse sono obbligatorie, con precedenza al riempimento delle colonne vuote.",
+          "Risposta «No»: usare la cima della riserva è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Finita la riserva, le colonne vuote si riempiono solo dal pozzo, non con carte di altre colonne («it may be filled from cards from the waste pile»).",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "sequenza_vuota",
+          {
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Finita la riserva, le colonne vuote si riempiono solo dal pozzo, non con carte di altre colonne («it may be filled from cards from the waste pile»).",
+          "Risposta «No»: a riserva finita una colonna vuota accetta anche carte di altre colonne."
+        ]
+      ]
+    },
+    {
+      "assunzione": "«All or any cards may be moved» significa che si può spostare qualsiasi parte finale di una sequenza decrescente, non solo la colonna intera.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«All or any cards may be moved» significa che si può spostare qualsiasi parte finale di una sequenza decrescente, non solo la colonna intera.",
+          "Risposta «No»: di una colonna si sposta solo la carta in cima."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Tutto ciò che la descrizione di Chameleon non cambia resta come nel Canfield della stessa pagina: carta base che fissa il valore di partenza, basi per seme circolari, uso della riserva."
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Labyrinth_wiz",
+    "titolo": "Labyrinth",
+    "fonte": "https://en.wikipedia.org/wiki/Labyrinth_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: una fila di 8 carte (8 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 40 carte coperte.\n- Altre zone: 4 basi con gli Assi; 8 colonne sotto la fila, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della fila e l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: un posto vuoto della fila si riempie dal tallone quando si vuole; quelli delle colonne non si riempiono.\n- Uso del tallone: quando non ci sono altre mosse si aggiunge una carta scoperta a ogni colonna.\n- Giri del tallone: uno solo.\n- Regole particolari: finito il tallone, se il posto in fila è vuoto si gioca anche la prima carta della colonna sotto; quando si è bloccati si può giocare qualsiasi carta delle colonne.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.28,
+        "y": 0.0,
+        "larghezza": 0.5,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "prima_fila",
+      "tipo": "griglia",
+      "etichetta": "Prima fila",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 1.0,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "File successive",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.42,
+        "larghezza": 1.0,
+        "altezza": 0.58
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "prima_fila",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 40,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_prima_fila",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "prima_fila",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "prima_fila_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "prima_fila",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "nuova_fila",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "prima_della_colonna",
+      "da": "ogni_carta(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "effetto": "nessuno",
+      "parametro": "| vuote:tallone, prima_se_vuota:prima_fila"
+    },
+    {
+      "nome": "ultima_risorsa",
+      "da": "ogni_carta(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "e",
+      "condizione2": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "I posti vuoti della prima fila si riempiono subito: la pagina dice «immediately filled», ma più avanti accenna al giocatore che «decide di riempire il vuoto più tardi». Si è scelto di lasciare al giocatore quando riempirli.",
+    "La nuova fila si distribuisce solo quando non ci sono altre mosse, una carta per colonna da sinistra a destra, anche sotto le colonne vuote; l'ultima distribuzione può essere parziale.",
+    "I buchi nelle file intermedie non contano: la carta sopra un buco diventa libera quando si tolgono tutte quelle sotto nella stessa colonna.",
+    "L'ultima risorsa è usabile ogni volta che si è bloccati a tallone finito, e la carta estratta va direttamente sulla sua base. La pagina dice solo «può estrarre una carta qualsiasi dalle altre file», senza precisare quante volte.",
+    "Sulle basi le carte non tornano indietro e tra le colonne non si spostano carte (la pagina non prevede queste mosse)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "I posti vuoti della prima fila si riempiono subito: la pagina dice «immediately filled», ma più avanti accenna al giocatore che «decide di riempire il vuoto più tardi». Si è scelto di lasciare al giocatore quando riempirli.",
+      "modifiche": [
+        [
+          "q",
+          "riempi_prima_fila",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "I posti vuoti della prima fila si riempiono subito: la pagina dice «immediately filled», ma più avanti accenna al giocatore che «decide di riempire il vuoto più tardi». Si è scelto di lasciare al giocatore quando riempirli.",
+          "Risposta «No»: i posti vuoti della prima fila si riempiono subito."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La nuova fila si distribuisce solo quando non ci sono altre mosse, una carta per colonna da sinistra a destra, anche sotto le colonne vuote; l'ultima distribuzione può essere parziale.",
+      "modifiche": [
+        [
+          "q",
+          "nuova_fila",
+          "scelta"
+        ]
+      ],
+      "frasi": [
+        [
+          "La nuova fila si distribuisce solo quando non ci sono altre mosse, una carta per colonna da sinistra a destra, anche sotto le colonne vuote; l'ultima distribuzione può essere parziale.",
+          "Risposta «No»: si può distribuire una nuova fila in qualsiasi momento."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Sulle basi le carte non tornano indietro e tra le colonne non si spostano carte (la pagina non prevede queste mosse).",
+      "modifiche": [
+        [
+          "cp",
+          "nuova_fila",
+          "nuova_fila_riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sulle basi le carte non tornano indietro e tra le colonne non si spostano carte (la pagina non prevede queste mosse).",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Weavers_wiz",
+    "titolo": "Weavers",
+    "fonte": "https://www.solsuite.com/games/weavers.htm",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni, da 0 a 99 (2).\n\n2. Preparazione del tavolo\n- Tavolo: 12 mazzetti, uno per valore dall'Asso alla Donna, più il tredicesimo dei Re.\n- Carte coperte: tutte tranne l'ultima di ogni mazzetto; il tredicesimo è scoperto.\n- Tallone: non applicabile.\n- Altre zone: 8 basi con un Asso e un Re per seme; pila coperta delle carte esiliate; la mano, per la carta esiliata in gioco.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto, tutte quelle del tredicesimo e la carta in mano.\n- Eliminazioni: non applicabile.\n- Basi: dall'Asso al Re e dal Re all'Asso, dello stesso colore.\n- Spostamenti: l'ultima carta passa tra la base che sale e quella che scende dello stesso posto, mai la carta di partenza.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: le carte si distribuiscono a giro sui 13 mazzetti e quella che cade nel mazzetto del suo valore va tra le esiliate; una carta esiliata va su una base oppure in fondo al mazzetto del suo valore, e al suo posto si prende la carta in cima; un Re va nel tredicesimo; quando non ci sono altre mosse si raccoglie e si ridistribuisce tutto.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: lo scambio con il mazzetto è permesso solo se porta, anche dopo altri scambi, a una carta da mettere su una base.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi_su",
+      "tipo": "griglia",
+      "etichetta": "Basi crescenti",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      },
+      "pile": 4,
+      "sistemate": true,
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "griglia",
+      "etichetta": "Basi decrescenti",
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      },
+      "pile": 4,
+      "sistemate": true,
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "mazzetti",
+      "tipo": "griglia",
+      "etichetta": "Mazzetti dall'Asso alla Donna",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.23,
+        "larghezza": 0.75,
+        "altezza": 0.46
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "tredicesima",
+      "tipo": "pila",
+      "etichetta": "Tredicesimo mazzetto (Re)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.73,
+        "larghezza": 1.0,
+        "altezza": 0.27
+      }
+    },
+    {
+      "nome": "esiliate",
+      "tipo": "pila_coperta",
+      "etichetta": "Esiliate",
+      "posizione": {
+        "x": 0.79,
+        "y": 0.28,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "mano",
+      "tipo": "pila",
+      "etichetta": "Carta in mano",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.28,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "A:c,A:q,A:f,A:p"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "K:c,K:q,K:f,K:p"
+    },
+    {
+      "zona": "mazzetti",
+      "schema": "esilio",
+      "carte": 96,
+      "coperte": "tranne_ultima",
+      "scelte": "tredicesima>esiliate"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "mano_su",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mano_giu",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_colore",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mazzetto_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "mazzetto_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_colore",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "tredicesima_su",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tredicesima",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tredicesima_giu",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tredicesima",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_colore",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_in_tredicesima",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "cima(zona)",
+      "a_zona": "tredicesima",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "intreccia",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "sempre",
+      "parametro": "| catena:basi_su+basi_giu+colore",
+      "effetto": "scambia_cima"
+    },
+    {
+      "nome": "prendi_esiliata",
+      "da": "cima(zona)",
+      "da_zona": "esiliate",
+      "a": "cima(zona)",
+      "a_zona": "mano",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "mazzetti,tredicesima,esiliate,mano",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "nessuna_altra_mossa",
+      "effetto": "esilio"
+    },
+    {
+      "nome": "da_su_a_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "basi_su",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "scende,stesso_colore,stessa_posizione",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "da_giu_a_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "basi_giu",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "sale,stesso_colore,stessa_posizione",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Lo scambio con il mazzetto è permesso solo se porta, anche dopo altri scambi, a una carta da mettere su una base."
+  ],
+  "regole_non_esprimibili": []
+}

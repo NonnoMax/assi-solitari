@@ -1,0 +1,130 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Poker_Squares_wiz",
+    "titolo": "Poker Squares (Poker Solitaire)",
+    "fonte": "https://en.wikipedia.org/wiki/Poker_squares",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo; se ne posano 25.\n- Ordine dei valori: dall'Asso al Re; nelle scale l'Asso vale sia prima del 2 sia dopo il Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: una griglia vuota di 5 righe e 5 colonne.\n- Carte coperte: non applicabile.\n- Tallone: 52 carte coperte.\n- Altre zone: il posto della carta da posare, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: solo la carta appena girata.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: nessuno: una carta posata resta dov'è.\n- Gruppi di carte: no, una carta alla volta.\n- Posti vuoti: la carta girata va in un posto vuoto qualsiasi della griglia.\n- Uso del tallone: si gira una carta quando la precedente è stata posata; con «Carte per pescata» maggiore di 1 se ne girano di più e si posano a partire dall'ultima.\n- Giri del tallone: uno solo.\n- Regole particolari: righe e colonne sono 10 mani di poker: scala reale 100 punti, scala colore 75, poker 50, full 25, colore 20, scala 15, tris 10, doppia coppia 5, coppia 2.\n\n4. Condizione di vittoria\n- Vittoria: almeno 200 punti in tutto a griglia piena.\n- Sconfitta: meno di 200 punti a griglia piena.\n- Risultato: punti che mancano a 200 (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si usa il punteggio americano; nella scelta dei posti il programma non tiene conto dei punti.\n- Regole non applicate: il punteggio inglese, la versione con le carte spostabili fino alla fine e quella per due giocatori.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.02,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Carta da posare",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.26,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Griglia 5×5",
+      "pile": 25,
+      "posizione": {
+        "x": 0.22,
+        "y": 0.02,
+        "larghezza": 0.62,
+        "altezza": 0.96
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 5
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "posa",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "zona_vuota",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "punti_poker(griglia:200)"
+  },
+  "assunzioni": [
+    "La pagina dice che le carte si posano una alla volta: si intende che ogni carta viene girata e vista prima di scegliere la casella, senza conoscere le successive.",
+    "La carta può andare in qualsiasi casella vuota, anche non adiacente a quelle già occupate: la pagina non pone vincoli.",
+    "La pagina presenta i due sistemi di punteggio senza indicarne uno predefinito: nella descrizione sono riportati entrambi, con le soglie di 200 (americano) e 70 (inglese) suggerite da Morehead e Mott-Smith.",
+    "Nel gioco generato, a griglia piena viene ancora girata una carta, la ventiseiesima, che non si può posare e non conta.",
+    "La variante Poker Shuffle (carte spostabili fino alla fine) e la variante a due giocatori non sono considerate.",
+    "Il risultato è il numero di punti che mancano alla soglia (0 = vittoria). Il look-ahead non sceglie i posti in base ai punti.",
+    "Si usa il punteggio americano."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Il risultato è il numero di punti che mancano alla soglia (0 = vittoria). Il look-ahead non sceglie i posti in base ai punti.",
+    "Nel gioco generato, a griglia piena viene ancora girata una carta, la ventiseiesima, che non si può posare e non conta."
+  ]
+}

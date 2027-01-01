@@ -1,0 +1,233 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Super_Flower_Garden_wiz",
+    "titolo": "Super Flower Garden",
+    "fonte": "https://en.wikipedia.org/wiki/La_Belle_Lucie",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 18 ventagli, 17 da 3 carte e uno da una (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni ventaglio.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui ventagli in discesa, di qualsiasi seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: in qualsiasi momento le carte dei ventagli si possono mescolare e ridistribuire in ventagli da 3, fino a «Ridistribuzioni» volte.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "ventagli",
+      "tipo": "colonne",
+      "etichetta": "Ventagli",
+      "pile": 18,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 1.0,
+        "altezza": 0.78
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 3
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.84,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "ventagli",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "ventaglio_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "ventagli",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ventaglio_ventaglio",
+      "da": "ogni_pila(zona)",
+      "da_zona": "ventagli",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ventagli",
+      "condizione": "scende",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "ventagli",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ventagli",
+      "effetto": "ridistribuisci",
+      "condizione": "sempre",
+      "parametro": "per:3"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive Super Flower Garden solo come La Belle Lucie con mosse tra ventagli indipendenti dal seme. Tutto il resto viene dalle regole principali di La Belle Lucie, comprese le 2 ridistribuzioni.",
+    "«Indipendentemente dal seme» riguarda solo il seme: tra i ventagli si continua a scendere di un punto, come mostra l'esempio del 3♠ su un 4. Le basi restano per seme.",
+    "Gli Assi non si tolgono prima della distribuzione (quella è la variante Trefoil): vanno sulle basi quando sono in cima a un ventaglio.",
+    "Un ventaglio vuoto non si riempie: le varianti con il Re sui ventagli vuoti e con l'estrazione «merci» non sono applicate.",
+    "La pagina ammette la ridistribuzione quando le mosse sono esaurite. Qui è sempre disponibile, come ultima mossa in ordine di priorità, perché una carta può passare avanti e indietro tra due ventagli e la condizione «nessuna altra mossa» potrebbe non verificarsi mai. Decide il giocatore quando non ha più mosse utili.",
+    "Distribuzione iniziale di 3 carte per pila su 18 pile: si assume che l'ultima pila riceva la sola carta rimasta.",
+    "Le carte sulle basi non tornano nei ventagli.",
+    "Si può ridistribuire anche con mosse ancora possibili: spostare carte avanti e indietro non deve impedirlo."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano nei ventagli.",
+      "modifiche": [
+        [
+          "cp",
+          "ventaglio_ventaglio",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano nei ventagli.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Un ventaglio vuoto non si riempie: le varianti con il Re sui ventagli vuoti e con l'estrazione «merci» non sono applicate.",
+      "modifiche": [
+        [
+          "cp",
+          "ventaglio_ventaglio",
+          "ventaglio_ventaglio_vuoto",
+          {
+            "condizione": "zona_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un ventaglio vuoto non si riempie: le varianti con il Re sui ventagli vuoti e con l'estrazione «merci» non sono applicate.",
+          "Risposta «No»: un ventaglio vuoto accetta qualsiasi carta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si può ridistribuire anche con mosse ancora possibili: spostare carte avanti e indietro non deve impedirlo.",
+      "modifiche": [
+        [
+          "m",
+          "ridistribuisci",
+          {
+            "condizione": "nessuna_altra_mossa"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si può ridistribuire anche con mosse ancora possibili: spostare carte avanti e indietro non deve impedirlo.",
+          "Risposta «No»: si ridistribuisce solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina descrive Super Flower Garden solo come La Belle Lucie con mosse tra ventagli indipendenti dal seme. Tutto il resto viene dalle regole principali di La Belle Lucie, comprese le 2 ridistribuzioni.",
+      "modifiche": [
+        [
+          "-m",
+          "ridistribuisci"
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina descrive Super Flower Garden solo come La Belle Lucie con mosse tra ventagli indipendenti dal seme. Tutto il resto viene dalle regole principali di La Belle Lucie, comprese le 2 ridistribuzioni.",
+          "Risposta «No»: nessuna ridistribuzione."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Distribuzione iniziale di 3 carte per pila su 18 pile: si assume che l'ultima pila riceva la sola carta rimasta.",
+    "Gli Assi non si tolgono prima della distribuzione (quella è la variante Trefoil): vanno sulle basi quando sono in cima a un ventaglio."
+  ]
+}

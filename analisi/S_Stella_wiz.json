@@ -1,0 +1,180 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Stella_wiz",
+    "titolo": "Stella (versione wizard)",
+    "fonte": "giochi/S_Stella.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52: 8 Assi già sulle basi e 96 carte da distribuire.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 mazzetti da 12 carte (96 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni mazzetto.\n- Tallone: non applicabile.\n- Altre zone: 8 basi con gli Assi; 8 posti della cornice e centro, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto, la cima di ogni posto della cornice e la cima del centro.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: l'ultima di un mazzetto va sulla cornice, su una carta più alta di qualsiasi seme, oppure, se è un Fante, una Donna o un Re, al centro, su una figura uguale o più alta.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un posto vuoto della cornice va qualsiasi carta di un mazzetto; al centro vuoto una figura; i mazzetti non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la carta coperta che resta in cima a un mazzetto si gira.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: cornice e centro danno carte solo alle basi.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": true
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.926,
+        "altezza": 1.0
+      },
+      "disposizione": "stella:3"
+    },
+    {
+      "nome": "mazzetti",
+      "tipo": "colonne",
+      "etichetta": "Mazzetti",
+      "pile": 8,
+      "posizione": {
+        "x": 0.277,
+        "y": 0.298,
+        "larghezza": 0.372,
+        "altezza": 0.402
+      },
+      "disposizione": "stella:1"
+    },
+    {
+      "nome": "cornice",
+      "tipo": "colonne",
+      "etichetta": "Cornice",
+      "pile": 8,
+      "posizione": {
+        "x": 0.139,
+        "y": 0.149,
+        "larghezza": 0.649,
+        "altezza": 0.699
+      },
+      "disposizione": "stella:2"
+    },
+    {
+      "nome": "centro",
+      "tipo": "pila",
+      "etichetta": "Centro",
+      "posizione": {
+        "x": 0.413,
+        "y": 0.44,
+        "larghezza": 0.1,
+        "altezza": 0.12
+      },
+      "disposizione": "stella:0"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 8,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "mazzetti",
+      "schema": "per_pila",
+      "carte": 12,
+      "coperte": "tranne_ultima"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "mazzetto_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "cornice_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "cornice",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "centro_base",
+      "da": "cima(zona)",
+      "da_zona": "centro",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mazzetto_cornice",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "cornice",
+      "condizione": "minore",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mazzetto_centro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "centro",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "non_maggiore",
+      "parametro": "J,Q,K",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100,
+    "lookahead_min_max": [
+      1,
+      8
+    ]
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(mazzetti,cornice,centro)"
+  },
+  "assunzioni": [
+    "Le 8 basi sono una zona a 8 pile, ognuna con un Asso (due per seme): una base per seme non basterebbe con due mazzi.",
+    "L'originale non mette sulla cornice una carta che può andare su una base; qui la mossa è permessa e il look-ahead preferisce comunque le basi.",
+    "La scelta delle mosse la fa il look-ahead generico del wizard: le percentuali di vittoria possono differire dall'originale."
+  ],
+  "regole_non_esprimibili": []
+}

@@ -1,0 +1,375 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Double_Klondike_wiz",
+    "titolo": "Double Klondike (Double Solitaire)",
+    "fonte": "https://en.wikipedia.org/wiki/Double_Klondike",
+    "descrizione": "1. Tipo mazzo\nDue mazzi da 52 carte senza jolly (104 carte), distinguibili tra loro: ogni giocatore usa il proprio.\n\n2. Preparazione del tavolo\n- I due giocatori siedono uno di fronte all'altro e ognuno prepara con il proprio mazzo un Klondike: 7 colonne a scala da 1 a 7 carte (28 carte), solo l'ultima di ogni colonna scoperta.\n- Le altre 24 carte di ciascuno formano il suo tallone coperto, con il suo pozzo vuoto.\n- Tra i due tavoli c'è l'area comune delle basi, fino a 8, due per seme, inizialmente vuote.\n\n3. Mosse ammesse\n- Ogni giocatore gioca per conto proprio, in contemporanea con l'altro, sul proprio tavolo secondo le regole del Klondike.\n- Sulle colonne si scende a colori alterni; su una colonna vuota va solo un Re o una sequenza che inizia con un Re.\n- Una sequenza si sposta solo intera: non se ne può spostare una parte.\n- Scoperta l'ultima carta di una colonna, si gira.\n- Si pescano 3 carte alla volta dal proprio tallone al proprio pozzo, la cui carta in cima è giocabile; i passaggi del tallone sono limitati dal parametro «Max ribaltamenti» (predefinito 3).\n- Le basi salgono per seme dall'Asso al Re. Ogni giocatore può giocare su qualsiasi base del seme giusto, chiunque l'abbia iniziata.\n- Le carte vanno sulle basi una alla volta, con una sola mano (l'altra tiene il mazzo); se due giocatori giocano insieme sulla stessa base, resta la prima carta posata.\n\n4. Condizione di vittoria\n- La partita finisce quando nessuno dei due ha più mosse possibili.\n- Vince chi ha più carte del proprio mazzo sulle basi.\n- Nella simulazione a un giocatore si gestiscono entrambi i tavoli e il risultato sono le carte non arrivate sulle basi (0 = tutte le 104 carte sulle basi).",
+    "giocatori": 2
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "carte_pescate",
+      "etichetta": "Carte per pescata",
+      "tipo": "intero",
+      "default": 3,
+      "min": 1,
+      "max": 3
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone_b",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone B",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.13
+      }
+    },
+    {
+      "nome": "pozzo_b",
+      "tipo": "pila",
+      "etichetta": "Pozzo B",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.13
+      }
+    },
+    {
+      "nome": "colonne_b",
+      "tipo": "colonne",
+      "etichetta": "Colonne B",
+      "pile": 7,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.0,
+        "larghezza": 0.75,
+        "altezza": 0.39
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_a",
+      "tipo": "basi_seme",
+      "etichetta": "Basi comuni (prima serie)",
+      "posizione": {
+        "x": 0.04,
+        "y": 0.43,
+        "larghezza": 0.44,
+        "altezza": 0.14
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_b",
+      "tipo": "basi_seme",
+      "etichetta": "Basi comuni (seconda serie)",
+      "posizione": {
+        "x": 0.52,
+        "y": 0.43,
+        "larghezza": 0.44,
+        "altezza": 0.14
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone_a",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone A",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.61,
+        "larghezza": 0.1,
+        "altezza": 0.13
+      }
+    },
+    {
+      "nome": "pozzo_a",
+      "tipo": "pila",
+      "etichetta": "Pozzo A",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.61,
+        "larghezza": 0.1,
+        "altezza": 0.13
+      }
+    },
+    {
+      "nome": "colonne_a",
+      "tipo": "colonne",
+      "etichetta": "Colonne A",
+      "pile": 7,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.61,
+        "larghezza": 0.75,
+        "altezza": 0.39
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne_a",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "colonne_b",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone_a",
+      "schema": "n_carte",
+      "carte": 24,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone_b",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_a_base_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne_a",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_a_base_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne_a",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_b_base_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne_b",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_b_base_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne_b",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_a_base_a",
+      "da": "pozzo",
+      "da_zona": "pozzo_a",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_a_base_b",
+      "da": "pozzo",
+      "da_zona": "pozzo_a",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_b_base_a",
+      "da": "pozzo",
+      "da_zona": "pozzo_b",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_b_base_b",
+      "da": "pozzo",
+      "da_zona": "pozzo_b",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza_a",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne_a",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne_a",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "sequenza_b",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne_b",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne_b",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_colonna_a",
+      "da": "pozzo",
+      "da_zona": "pozzo_a",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne_a",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna_b",
+      "da": "pozzo",
+      "da_zona": "pozzo_b",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne_b",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca_a",
+      "da": "tallone",
+      "da_zona": "tallone_a",
+      "a": "pozzo",
+      "a_zona": "pozzo_a",
+      "condizione": "sempre",
+      "parametro": "3",
+      "effetto": "ricicla_illimitato"
+    },
+    {
+      "nome": "pesca_b",
+      "da": "tallone",
+      "da_zona": "tallone_b",
+      "a": "pozzo",
+      "a_zona": "pozzo_b",
+      "condizione": "sempre",
+      "parametro": "3",
+      "effetto": "ricicla_illimitato"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_rimaste"
+  },
+  "assunzioni": [
+    "Si pescano 3 carte: la pagina cita le opzioni «pesca a tre» e «passaggi illimitati» come valide per entrambi i giocatori, ma i passaggi sono limitati dal parametro «Max ribaltamenti» (predefinito 3).",
+    "Le sequenze si spostano solo intere: la pagina lo indica tra le regole informali spesso concordate per il gioco competitivo, mentre il Klondike classico permette di spostarne una parte.",
+    "Una colonna vuota accetta solo un Re o una sequenza che inizia con un Re (regola classica del Klondike, non ripetuta nella pagina).",
+    "Le carte sulle basi non tornano sulle colonne: la pagina non lo dice e le basi sono condivise ai fini del punteggio.",
+    "Ogni giocatore usa solo il proprio tallone, pozzo e colonne; di comune ci sono soltanto le basi.",
+    "Nella simulazione un solo giocatore controlla entrambi i tavoli e l'obiettivo è portare tutte le 104 carte sulle basi."
+  ],
+  "regole_non_esprimibili": [
+    "Due giocatori che giocano in contemporanea, con la gara di velocità per posare le carte sulle basi comuni.",
+    "Mazzi separati e distinguibili: il formato mescola insieme le due copie, quindi ogni tavolo può ricevere carte doppie e non è fatto con un mazzo completo da 52.",
+    "Vittoria a chi ha più carte del proprio mazzo sulle basi.",
+    "Regole di etichetta: mazzo tenuto in una mano, una carta alla volta sulle basi, precedenza alla prima carta posata in caso di contemporaneità."
+  ]
+}

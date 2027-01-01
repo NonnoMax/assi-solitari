@@ -1,0 +1,172 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Decade_wiz",
+    "titolo": "Decade (Ten-Twenty-Thirty)",
+    "fonte": "https://en.wikipedia.org/wiki/Decade_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante, Donna e Re valgono 10.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 3 carte in fila (3 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 49 carte coperte.\n- Altre zone: scarti, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della fila.\n- Eliminazioni: due o più carte vicine nella fila che insieme fanno 10, 20 o 30.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: la fila si stringe.\n- Uso del tallone: quando non si elimina più niente si aggiunge una carta in fondo alla fila.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si pesca solo quando non ci sono eliminazioni; la prima e l'ultima carta della fila non sono vicine.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "fila",
+      "tipo": "file_aperte",
+      "etichetta": "Fila",
+      "pile": 1,
+      "disposizione": "serpente",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "scartate",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "fila",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 49,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarta_blocco",
+      "da": "ogni_carta(zona)",
+      "da_zona": "fila",
+      "a": "fuori_gioco",
+      "a_zona": "scartate",
+      "effetto": "nessuno",
+      "condizione": "blocco_somma",
+      "parametro": "10,20,30"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina pesca le prime 3 carte dal fondo del mazzo: con un mazzo mescolato equivale a distribuirle dalla cima.",
+    "La pagina dice di ripetere gli scarti finché non ce ne sono più: lo scarto è considerato obbligatorio prima di pescare. Quando sono possibili più scarti, si assume che scelga il giocatore.",
+    "Si segue la regola base, con almeno due carte consecutive e senza limite massimo; il limite di tre carte è indicato dalla pagina come variante.",
+    "La fila non è circolare e non si usano le somme 5, 15, 25, 35 né le sette pile separate: sono varianti.",
+    "La mossa di scarto nel JSON è solo un'approssimazione e non riproduce il gioco: prende due carte libere (ai capi della fila) con somma dei ranghi 10."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La pagina dice di ripetere gli scarti finché non ce ne sono più: lo scarto è considerato obbligatorio prima di pescare. Quando sono possibili più scarti, si assume che scelga il giocatore.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice di ripetere gli scarti finché non ce ne sono più: lo scarto è considerato obbligatorio prima di pescare. Quando sono possibili più scarti, si assume che scelga il giocatore.",
+          "Risposta «No»: gli scarti sono facoltativi: si può pescare quando si vuole."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La fila non è circolare e non si usano le somme 5, 15, 25, 35 né le sette pile separate: sono varianti.",
+    "La pagina pesca le prime 3 carte dal fondo del mazzo: con un mazzo mescolato equivale a distribuirle dalla cima."
+  ]
+}

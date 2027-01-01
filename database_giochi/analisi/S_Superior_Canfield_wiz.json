@@ -1,0 +1,317 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Superior_Canfield_wiz",
+    "titolo": "Superior Canfield",
+    "fonte": "https://en.wikipedia.org/wiki/Canfield_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (3); Con rimescolamento (no); Max ribaltamenti (3).\n\n2. Preparazione del tavolo\n- Tavolo: 4 colonne da una carta (4 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 34 carte coperte.\n- Altre zone: riserva di 13 carte; 4 basi, la prima con una carta che dà il valore di partenza a tutte; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima della riserva, l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni, con il Re sull'Asso.\n- Gruppi di carte: una carta sola, oppure tutta la sequenza ordinata, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza, anche dalla riserva o dal pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Max ribaltamenti» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: riempire una colonna vuota non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.38,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "colonne",
+      "etichetta": "Riserva",
+      "pile": 1,
+      "posizione": {
+        "x": 0.08,
+        "y": 0.28,
+        "larghezza": 0.12,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 4,
+      "posizione": {
+        "x": 0.38,
+        "y": 0.28,
+        "larghezza": 0.6,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 13,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi",
+      "schema": "prima_carta",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 34,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende_circolare",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sposta_sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende_circolare",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sposta_carta",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende_circolare",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende_circolare",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "3",
+      "effetto": "ricicla_illimitato"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive la variante in una sola frase (riserva tutta visibile, vuoti riempibili con qualsiasi carta): tutte le altre regole sono quelle del Canfield principale.",
+    "«Qualsiasi carta» è intesa come qualsiasi carta disponibile (cima della riserva, del pozzo o di una colonna), non carte coperte del tallone o sotto altre carte.",
+    "Il riempimento di un vuoto è facoltativo: la colonna può restare vuota in attesa di una carta migliore.",
+    "La pagina dice che la cima della riserva va usata appena possibile per riempire i vuoti o per costruire sulle basi: nella variante cade l'obbligo sui vuoti e resta quello sulle basi. In molte versioni del Canfield il gioco sulle basi è invece facoltativo.",
+    "Tra le colonne si sposta la carta in cima o l'intera colonna, non una parte intermedia. Lo spostamento di un'intera colonna di più carte in un'altra vuota è omesso, perché cambia solo il posto del vuoto.",
+    "Le carte sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+    "Pesca di 3 carte (meno se ne restano meno) e ridistribuzioni limitate dal parametro «Max ribaltamenti» (predefinito 3) (il gioco principale non ha limiti); il limite imposto da Richard Canfield ai giocatori d'azzardo non si applica.",
+    "La partita è persa quando nessuna mossa porta a una posizione nuova."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il riempimento di un vuoto è facoltativo: la colonna può restare vuota in attesa di una carta migliore.",
+      "modifiche": [
+        [
+          "q",
+          "riserva_colonna",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento di un vuoto è facoltativo: la colonna può restare vuota in attesa di una carta migliore.",
+          "Risposta «No»: riempire un vuoto è obbligatorio."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Tra le colonne si sposta la carta in cima o l'intera colonna, non una parte intermedia. Lo spostamento di un'intera colonna di più carte in un'altra vuota è omesso, perché cambia solo il posto del vuoto.",
+      "modifiche": [
+        [
+          "m",
+          "sposta_sequenza",
+          {
+            "param": "tutte"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Tra le colonne si sposta la carta in cima o l'intera colonna, non una parte intermedia. Lo spostamento di un'intera colonna di più carte in un'altra vuota è omesso, perché cambia solo il posto del vuoto.",
+          "Risposta «No»: si sposta anche una parte intermedia della colonna."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "sposta_carta",
+          "sposta_carta_riporta",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+          "Risposta «No»: le carte delle basi possono tornare sulle colonne."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Pesca di 3 carte (meno se ne restano meno) e ridistribuzioni limitate dal parametro «Max ribaltamenti» (predefinito 3) (il gioco principale non ha limiti); il limite imposto da Richard Canfield ai giocatori d'azzardo non si applica.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 0
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Pesca di 3 carte (meno se ne restano meno) e ridistribuzioni limitate dal parametro «Max ribaltamenti» (predefinito 3) (il gioco principale non ha limiti); il limite imposto da Richard Canfield ai giocatori d'azzardo non si applica.",
+          "Risposta «No»: il pozzo non si ribalta: un solo passaggio."
+        ]
+      ]
+    }
+  ]
+}

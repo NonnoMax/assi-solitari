@@ -1,0 +1,183 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Fanti_Prigionieri_wiz",
+    "titolo": "Fanti Prigionieri",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n52 carte.\n\n2. Preparazione del tavolo\n- I quattro J, scoperti, stanno ai punti cardinali (nord, sud, est, ovest).\n- Intorno a ogni J ci sono quattro carte scoperte che lo imprigionano: due ai lati, una sopra e una sotto (16 carte in tutto).\n- Ai quattro angoli estremi c'è lo spazio per le basi, che saranno i 10.\n- Le altre 32 carte formano il tallone coperto. Una sola smazzata.\n\n3. Mosse ammesse\n- Prima fase: i 10 presenti nello schieramento vanno subito nelle loro caselle di base. Sulle basi si costruiscono sequenze ascendenti per seme a cerchio chiuso: 10, J, Q, K, A, 2 ... 9.\n- Le carte dello schieramento, tranne i J e i 9, si spostano liberamente per costruire sequenze discendenti per seme, anch'esse a cerchio chiuso.\n- Nelle caselle ai lati dei J, quando si liberano, si mettono i 9; solo allora si costruiscono sequenze discendenti per seme anche sui 9.\n- Una sequenza costruita su una carta si può spostare per intero su un'altra carta.\n- Esaurite le mosse, si distribuiscono 16 carte dal tallone, ricaricando nell'ordine tutte le caselle intorno ai J (libere e non libere).\n- Seconda fase: uguale alla prima, con una nuova distribuzione di 16 carte.\n- Terza fase: uguale alla prima, ma senza ricaricamento.\n\n4. Condizione di vittoria\n- Il solitario riesce quando sui 9 sono costruite sequenze discendenti fino a un certo punto, e altre sequenze discendenti da quel punto in poi su altre carte, purché i 9 e queste carte stiano ai lati dei J (non sopra o sotto: in quel caso i J restano prigionieri e non possono passare sui 10 di base).\n- Spostare i J sui rispettivi 10 e completare le sequenze ascendenti è puramente rituale.\n- Risultato: carte rimaste fuori dalle basi (0 = vittoria), solo come approssimazione.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi dei 10 (angoli)",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "fanti",
+      "tipo": "griglia",
+      "etichetta": "Fanti (punti cardinali)",
+      "pile": 4,
+      "posizione": {
+        "x": 0.35,
+        "y": 0.35,
+        "larghezza": 0.3,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "intorno",
+      "tipo": "griglia",
+      "etichetta": "Carte intorno ai Fanti",
+      "pile": 16,
+      "posizione": {
+        "x": 0.1,
+        "y": 0.2,
+        "larghezza": 0.8,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "fanti",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "J:*",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "intorno",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 32,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "alla_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "intorno",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "sale,stesso_seme,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "intorno",
+      "a": "ogni_pila(zona)",
+      "a_zona": "intorno",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "scende,stesso_seme,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ricarica",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "intorno",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "volte:2",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La figura 25 non è leggibile nel testo incollato: la disposizione esatta (4 carte intorno a ogni J, basi negli angoli) è ricavata dalla descrizione. Il tallone ha 32 carte (52 - 4 J - 16 intorno), cioè esattamente due ricaricamenti da 16, coerenti con le fasi 1-2 con ricarica e la fase 3 senza.",
+    "Il testo dice «tutte le caselle» attorno ai J come posti da ricaricare, anche se occupati: si assume che le carte si posino sopra quelle presenti.",
+    "Le sequenze circolari sono rese con «giro» (dopo il K l'A; per le basi dopo il 9 si tornerebbe al 10, che il formato non rende).",
+    "Il risultato «carte rimaste» e la vittoria con basi complete sono approssimazioni: la pagina definisce il successo con una condizione diversa (vedi regole non esprimibili). Non è dichiarato quando si perde: si assume nessuna mossa possibile."
+  ],
+  "regole_non_esprimibili": [
+    "I 9 si possono mettere solo nelle caselle ai lati dei J quando queste sono libere, e solo allora si costruisce sui 9.",
+    "I J e i 9 non si spostano; tutte le altre carte si spostano liberamente.",
+    "Le basi partono dai 10 e le sequenze ascendenti salgono a cerchio chiuso (10, J, Q, K, A, 2 ... 9), con il valore di partenza fisso e non scelto dalla prima carta.",
+    "Condizione di vittoria: sui 9 sequenze discendenti fino a un certo punto e altre da lì in poi su altre carte, purché stiano ai lati dei J e non sopra o sotto; il passaggio dei J sui 10 è puramente rituale.",
+    "La ricarica di 16 carte copre tutte le caselle intorno ai J, nell'ordine, ed è prevista solo nelle prime due fasi."
+  ]
+}

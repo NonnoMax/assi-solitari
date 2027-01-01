@@ -1,0 +1,198 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Giza_wiz",
+    "titolo": "Giza",
+    "fonte": "https://en.wikipedia.org/wiki/Pyramid_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante 11, Donna 12, Re 13.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: una piramide di 7 file, da 1 a 7 carte (28 in tutto), e 8 colonne da 3 carte (24 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: carte eliminate, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: quelle della piramide non coperte da carte della fila sotto e l'ultima di ogni colonna.\n- Eliminazioni: i Re da soli; due carte giocabili che insieme fanno 13.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "piramide",
+      "tipo": "piramide",
+      "etichetta": "Piramide",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.7,
+        "altezza": 0.55
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.05,
+        "y": 0.58,
+        "larghezza": 0.9,
+        "altezza": 0.4
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Eliminate",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.05,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.05,
+        "larghezza": 0.1,
+        "altezza": 0.1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "piramide",
+      "schema": "piramide",
+      "carte": 7,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "elimina_re_piramide",
+      "da": "esposta(zona)",
+      "da_zona": "piramide",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "valori_elenco",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "elimina_re_colonne",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "valori_elenco",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "elimina_coppia",
+      "da": "coppia(zona)",
+      "da_zona": "piramide,colonne",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "somma_target",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "13",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Tutte le carte sono distribuite scoperte fin dall'inizio, sia nella piramide che nelle colonne (come ideato da Michael Keller per rendere il gioco a perfetta informazione).",
+    "La vittoria si ottiene eliminando tutte le 52 carte dal tavolo.",
+    "Entrambe le carte che formano una coppia a somma 13 devono essere già completamente esposte per poter essere rimosse."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Tutte le carte sono distribuite scoperte fin dall'inizio, sia nella piramide che nelle colonne (come ideato da Michael Keller per rendere il gioco a perfetta informazione).",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "coperte": "tranne_ultima"
+          }
+        ],
+        [
+          "m",
+          "elimina_re_colonne",
+          {
+            "effetto": "scopri_sotto"
+          }
+        ],
+        [
+          "m",
+          "elimina_coppia",
+          {
+            "effetto": "scopri_sotto"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Tutte le carte sono distribuite scoperte fin dall'inizio, sia nella piramide che nelle colonne (come ideato da Michael Keller per rendere il gioco a perfetta informazione).",
+          "Risposta «No»: nelle colonne è scoperta solo la carta in cima."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La vittoria si ottiene eliminando tutte le 52 carte dal tavolo."
+  ]
+}

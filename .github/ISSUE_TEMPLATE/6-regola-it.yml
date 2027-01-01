@@ -1,0 +1,37 @@
+name: Una regola di un gioco è sbagliata (italiano)
+description: Il programma gioca un solitario in modo diverso dalle sue regole.
+title: '[Regola] '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: 'La segnalazione è pubblica: non scrivere dati personali. Per scrivere in privato: **Aiuto → Scrivi all''autore…**
+      nel programma.'
+- type: input
+  id: gioco
+  attributes:
+    label: Gioco
+    description: Il nome nell'elenco.
+    placeholder: S_Klondike_wiz
+  validations:
+    required: true
+- type: textarea
+  id: ora
+  attributes:
+    label: Che cosa fa il programma
+  validations:
+    required: true
+- type: textarea
+  id: atteso
+  attributes:
+    label: Che cosa dovrebbe fare
+  validations:
+    required: true
+- type: input
+  id: fonte
+  attributes:
+    label: Dove è scritta la regola
+    description: 'Un collegamento, o titolo e pagina di un libro: molti solitari hanno più versioni.'
+  validations:
+    required: true

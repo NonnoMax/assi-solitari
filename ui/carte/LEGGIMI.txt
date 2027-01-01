@@ -1,0 +1,30 @@
+Libreria dei mazzi di carte della finestra «Gioca una partita…» (ui/gioca_partita.py,
+modulo ui/mazzi_carte.py). Il mazzo si sceglie con la combo «Mazzo» della finestra;
+la scelta sta in mazzo_carte.json nella radice del progetto (non versionato).
+
+Ogni sottocartella è un mazzo:
+    <valore><seme>.png   52 carte, valore 1–10, J, Q, K; seme c (cuori), q (quadri),
+                         f (fiori), p (picche)
+    dorso.png            facoltativo: se manca il dorso lo disegna il programma
+    mazzo.json           nome, autore, fonte, licenza, proporzione (altezza/larghezza),
+                         dorso, note
+
+I PNG (larghezza 250 px) si ottengono dalle SVG originali con:
+    .venv/bin/python -m tools.converti_carte <cartella SVG> --mazzo <id> --nome ... \
+        --autore ... --fonte ... --licenza ... [--dorso <dorso.svg>]
+
+Mazzi presenti
+--------------
+
+knoll — «Classico»
+    Fonte: https://github.com/notpeter/vector-playing-cards (cartella cards-svg),
+    derivato dalle carte di Byron Knoll (https://code.google.com/archive/p/vector-playing-cards/).
+    Licenza: «These images, scripts and their output (for example, custom-sized PNGs)
+    are released into the public domain, or optionally licensed under the WTFPL in
+    jurisdictions where the public domain is not a recognized legal concept.»
+    Senza dorso.
+
+ornato — «Ornato»
+    Fonte: https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards
+    (le stesse carte sono su Wikimedia Commons come «Public domain playing cards»).
+    Licenza: CC0 1.0 Universal (pubblico dominio). Dorso: «card back blue.svg».

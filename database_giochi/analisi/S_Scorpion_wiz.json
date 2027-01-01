@@ -1,0 +1,187 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Scorpion_wiz",
+    "titolo": "Scorpion",
+    "fonte": "https://en.wikipedia.org/wiki/Scorpion_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne da 7 carte (49 in tutto).\n- Carte coperte: le prime 3 delle prime 4 colonne.\n- Tallone: 3 carte coperte.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle scoperte.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne in discesa per seme.\n- Gruppi di carte: una carta scoperta con tutte quelle che ha sopra, anche non in ordine, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va solo un Re, con le carte che ha sopra.\n- Uso del tallone: quando non ci sono altre mosse, o quelle rimaste girano solo in tondo, le 3 carte si danno scoperte alle prime 3 colonne.\n- Giri del tallone: uno solo.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le colonne contengono 4 sequenze complete per seme, dal Re all'Asso.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori dalle 4 sequenze complete (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne_sinistra",
+      "tipo": "colonne",
+      "etichetta": "Colonne 1-4",
+      "pile": 4,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 0.571,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne_destra",
+      "tipo": "colonne",
+      "etichetta": "Colonne 5-7",
+      "pile": 3,
+      "posizione": {
+        "x": 0.571,
+        "y": 0.25,
+        "larghezza": 0.429,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne_sinistra",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "colonne_sinistra",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne_destra",
+      "schema": "per_pila",
+      "carte": 7,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 3,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sinistra_sinistra",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne_sinistra",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne_sinistra",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "destra_sinistra",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne_destra",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne_sinistra",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sinistra_destra",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne_sinistra",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne_destra",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "destra_destra",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne_destra",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne_destra",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne_sinistra",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "|in_tondo",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "fuori_serie(colonne_sinistra,colonne_destra)"
+  },
+  "assunzioni": [
+    "Le 7 colonne sono divise in due zone (1-4 e 5-7) per poter coprire 3 carte solo nelle prime quattro. Si presume che due passi di distribuzione sulla stessa zona sovrappongano le carte nell'ordine dei passi.",
+    "Le 3 carte del tallone si distribuiscono scoperte, una ciascuna sulle prime 3 colonne, anche se qualcuna è vuota. Si presume che la distribuzione si fermi quando il tallone finisce.",
+    "Per «sequences with Kings as their top cards» si intende un gruppo la cui prima carta, quella di base, è un Re.",
+    "Sconfitta: nessuna mossa possibile e tallone vuoto."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Sconfitta: nessuna mossa possibile e tallone vuoto."
+  ]
+}

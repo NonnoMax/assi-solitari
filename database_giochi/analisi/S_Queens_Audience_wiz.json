@@ -1,0 +1,236 @@
+{
+  "gioco": {
+    "nome": "S_Queens_Audience_wiz",
+    "titolo": "Queen's Audience",
+    "fonte": "https://en.wikipedia.org/wiki/Queen%27s_Audience",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dal Fante al 2 sulle basi; Asso e Fante, Re e Donna fanno coppia.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 16 posti in quadrato, l'anticamera, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 36 carte coperte.\n- Altre zone: scarti, camera delle udienze e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle dell'anticamera e la cima degli scarti.\n- Eliminazioni: il Re e la Donna dello stesso seme, che vanno nella camera delle udienze.\n- Basi: una per seme, aperta dal Fante con l'Asso dello stesso seme, in discesa fino al 2; le carte non tornano indietro.\n- Spostamenti: nell'anticamera non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito con la cima degli scarti o, se sono vuoti, dal tallone.\n- Uso del tallone: si gira una carta alla volta sugli scarti, solo quando non ci sono altre mosse.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sistemate: 4 coppie nella camera e 4 basi complete.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non sistemate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Anticamera",
+      "pile": 16,
+      "posizione": {
+        "x": 0.16,
+        "y": 0,
+        "larghezza": 0.68,
+        "altezza": 1
+      },
+      "disposizione": "celle:1,0;2,0;3,0;4,0;5,1;5,2;5,3;5,4;4,5;3,5;2,5;1,5;0,4;0,3;0,2;0,1"
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "pila",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.82,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "udienze",
+      "tipo": "scarti",
+      "etichetta": "Camera delle udienze",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.52,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      },
+      "disposizione": "celle:2.5,3"
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi per seme",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.34,
+        "larghezza": 0.4,
+        "altezza": 0.18
+      },
+      "disposizione": "celle:1,2;2,2;3,2;4,2"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "a_giro",
+      "carte": 16,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 36,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_scarti",
+      "da": "cima(zona)",
+      "da_zona": "scarti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "coppia_reale",
+      "da": "coppia(zona)",
+      "da_zona": "riserva,scarti",
+      "a": "fuori_gioco",
+      "a_zona": "udienze",
+      "condizione": "stesso_seme",
+      "effetto": "nessuno",
+      "parametro": "| solo:Q+K"
+    },
+    {
+      "nome": "coppia_base",
+      "da": "coppia(zona)",
+      "da_zona": "riserva,scarti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme",
+      "effetto": "nessuno",
+      "parametro": "| solo:J+1"
+    },
+    {
+      "nome": "costruisci_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "costruisci_base_scarti",
+      "da": "pozzo",
+      "da_zona": "scarti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "scarti",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La riserva è rappresentata graficamente come una griglia 4×4, coerentemente con la disposizione quadrata descritta nella fonte.",
+    "Le 36 carte non distribuite inizialmente nella riserva costituiscono il tallone.",
+    "La camera delle udienze è rappresentata come zona separata di tipo scarti, destinata a contenere le coppie reali e le basi.",
+    "La pagina indica dodici carte destinate alla camera delle udienze, ma le regole specificano quattro coppie Re-Donna e quattro coppie Fante-Asso, per un totale di sedici carte iniziali. Si considera prevalente la descrizione dettagliata delle combinazioni.",
+    "Le coppie si formano con le carte dell'anticamera e la cima degli scarti; il giocatore sceglie quando formarle.",
+    "I posti vuoti si riempiono subito, prima con la cima degli scarti e altrimenti con il tallone.",
+    "La partita è persa quando il tallone è finito e non restano mosse."
+  ],
+  "regole_non_esprimibili": [],
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "alternative": [
+    {
+      "assunzione": "I posti vuoti si riempiono subito, prima con la cima degli scarti e altrimenti con il tallone.",
+      "modifiche": [
+        [
+          "m",
+          "riempi_scarti",
+          {
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "m",
+          "riempi_tallone",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "I posti vuoti si riempiono subito, prima con la cima degli scarti e altrimenti con il tallone.",
+          "Risposta «No»: riempire i posti vuoti è facoltativo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La camera delle udienze è rappresentata come zona separata di tipo scarti, destinata a contenere le coppie reali e le basi.",
+    "La riserva è rappresentata graficamente come una griglia 4×4, coerentemente con la disposizione quadrata descritta nella fonte.",
+    "Le 36 carte non distribuite inizialmente nella riserva costituiscono il tallone."
+  ]
+}

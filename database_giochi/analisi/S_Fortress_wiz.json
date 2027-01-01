@@ -1,0 +1,194 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Fortress_wiz",
+    "titolo": "Fortress",
+    "fonte": "https://en.wikipedia.org/wiki/Fortress_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 righe, 5 a sinistra e 5 a destra: due da 6 carte e otto da 5 (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni riga.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle righe su una carta dello stesso seme che vale uno in più o in meno.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una riga vuota va qualsiasi carta.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; Asso e Re non sono vicini.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.1,
+        "larghezza": 0.1,
+        "altezza": 0.8
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "righe",
+      "tipo": "righe",
+      "etichetta": "Righe",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      },
+      "disposizione": "specchio"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "righe",
+      "schema": "a_giro",
+      "carte": 52,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riga_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "righe",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riga_riga",
+      "da": "ogni_pila(zona)",
+      "da_zona": "righe",
+      "a": "ogni_pila(zona)",
+      "a_zona": "righe",
+      "condizione": "adiacente_rango",
+      "operatore": "e",
+      "condizione2": "stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riga_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "righe",
+      "a": "ogni_pila(zona)",
+      "a_zona": "righe",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le basi salgono dall'Asso al Re: l'introduzione della pagina dice «built up by suit up to kings», mentre il testo ripreso da Lady Cadogan dice «descend in sequence to kings»; si è scelta la prima versione, coerente con le basi che partono dagli Assi.",
+    "Le carte si distribuiscono una per riga a giro, così le prime due righe (una a sinistra e una a destra) ne hanno 6 e le altre 5; la pagina non dice quali righe di ciascun lato abbiano la carta in più.",
+    "Le carte sulle basi non tornano nelle righe (la pagina non lo prevede).",
+    "Si muove sempre una sola carta alla volta, anche per riempire una riga vuota: la sequenza che Lady Cadogan dispone nella riga vuota si ottiene spostando le carte una dopo l'altra.",
+    "Portare carte sulle basi non è obbligatorio; il testo di Lady Cadogan invita a giocare subito quelle disponibili, e qui è la mossa con la priorità più alta.",
+    "Le 10 righe sono un'unica zona disegnata «a specchio»: 5 a sinistra aperte verso sinistra e 5 a destra aperte verso destra, con le basi in colonna al centro."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano nelle righe (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "riga_riga",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano nelle righe (la pagina non lo prevede).",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si muove sempre una sola carta alla volta, anche per riempire una riga vuota: la sequenza che Lady Cadogan dispone nella riga vuota si ottiene spostando le carte una dopo l'altra.",
+      "modifiche": [
+        [
+          "m",
+          "riga_vuota",
+          {
+            "da": "sequenza(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si muove sempre una sola carta alla volta, anche per riempire una riga vuota: la sequenza che Lady Cadogan dispone nella riga vuota si ottiene spostando le carte una dopo l'altra.",
+          "Risposta «No»: nella riga vuota si sposta un'intera sequenza."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Portare carte sulle basi non è obbligatorio; il testo di Lady Cadogan invita a giocare subito quelle disponibili, e qui è la mossa con la priorità più alta.",
+      "modifiche": [
+        [
+          "q",
+          "riga_base",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Portare carte sulle basi non è obbligatorio; il testo di Lady Cadogan invita a giocare subito quelle disponibili, e qui è la mossa con la priorità più alta.",
+          "Risposta «No»: portare le carte sulle basi è obbligatorio."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le carte si distribuiscono una per riga a giro, così le prime due righe (una a sinistra e una a destra) ne hanno 6 e le altre 5; la pagina non dice quali righe di ciascun lato abbiano la carta in più."
+  ]
+}

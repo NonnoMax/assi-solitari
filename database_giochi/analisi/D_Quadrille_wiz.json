@@ -1,0 +1,274 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Quadrille_wiz",
+    "titolo": "Quadrille (Captive Queens)",
+    "fonte": "https://en.wikipedia.org/wiki/Quadrille_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; sulle basi in discesa, dopo l'Asso viene il Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Ridistribuzioni (3); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: nessuna carta: solo le basi, disposte attorno al posto delle Donne.\n- Carte coperte: nessuna.\n- Tallone: 52 carte coperte.\n- Altre zone: pozzo, donne prigioniere e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la cima del pozzo.\n- Eliminazioni: le Donne, che dal pozzo vanno al centro e restano fuori dal gioco.\n- Basi: una per seme dal 6 in salita fino al Fante; una per seme dal 5 in discesa, 4, 3, 2, Asso, Re; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ridistribuzioni» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi e le Donne al centro.\n- Sconfitta: nessuna mossa possibile.\n- Risultato: carte rimaste nel tallone e nel pozzo (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: i 5 e i 6 non sono preparati prima: aprono le basi quando escono; il giocatore non sceglie, perché ogni carta ha un solo posto.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 3
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.35,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.35,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "basi_cinque",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei Cinque (scendono fino al Re)",
+      "posizione": {
+        "x": 0.35,
+        "y": 0.02,
+        "larghezza": 0.55,
+        "altezza": 0.28
+      }
+    },
+    {
+      "nome": "regine",
+      "tipo": "scarti",
+      "etichetta": "Donne prigioniere",
+      "posizione": {
+        "x": 0.56,
+        "y": 0.36,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "basi_sei",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei Sei (salgono fino al Fante)",
+      "posizione": {
+        "x": 0.35,
+        "y": 0.68,
+        "larghezza": 0.55,
+        "altezza": 0.28
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.02,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "regina_al_centro",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "regine",
+      "condizione": "valori_elenco",
+      "parametro": "Q",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "apri_sei",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sei",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "valori_elenco",
+      "parametro": "6",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "apri_cinque",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_cinque",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "valori_elenco",
+      "parametro": "5",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sali_sei",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sei",
+      "condizione": "stesso_seme_sale",
+      "operatore": "e",
+      "condizione2": "valori_elenco",
+      "parametro": "7,8,9,10,J",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "scendi_cinque",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_cinque",
+      "condizione": "stesso_seme_adiacente_circolare",
+      "operatore": "e",
+      "condizione2": "valori_elenco",
+      "parametro": "4,3,2,1,K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina chiama «Quadrille» due giochi diversi. È analizzato Captive Queens (Hoffmann, Parlett). Royal Quadrille (la Française) ha basi che salgono di due in due (A, 3, 5… e 2, 4, 6…), che il formato non sa dire.",
+    "Delle due preparazioni indicate dalla pagina si usa la seconda: Cinque e Sei sono mescolati nel mazzo e aprono le basi quando compaiono. La prima (Cinque e Sei già disposti a raggiera) migliora le probabilità di vittoria.",
+    "Le Donne, che la pagina toglie dal mazzo o mescola con le altre carte a seconda della preparazione, restano nel tallone e vanno al centro appena pescate. Non cambia le mosse possibili.",
+    "«Three re-deals» è inteso come 3 ribaltamenti del pozzo, quindi 4 passaggi in tutto, senza rimescolare.",
+    "Si gira una carta alla volta (la pagina non dice quante).",
+    "Le carte sulle basi non si spostano più (la pagina non prevede di riprenderle).",
+    "Gioco deterministico: ogni carta ha una sola destinazione e va posata appena possibile.",
+    "Sconfitta: tallone finito, ribaltamenti esauriti e carta in cima al pozzo non giocabile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "«Three re-deals» è inteso come 3 ribaltamenti del pozzo, quindi 4 passaggi in tutto, senza rimescolare.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 2
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«Three re-deals» è inteso come 3 ribaltamenti del pozzo, quindi 4 passaggi in tutto, senza rimescolare.",
+          "Risposta «No»: i ribaltamenti del pozzo sono due."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non si spostano più (la pagina non prevede di riprenderle).",
+      "modifiche": [
+        [
+          "cp",
+          "regina_al_centro",
+          "regina_al_centro_riporta_basi_cinque",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_cinque",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ],
+        [
+          "cp",
+          "regina_al_centro",
+          "regina_al_centro_riporta_basi_sei",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_sei",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non si spostano più (la pagina non prevede di riprenderle).",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Gioco deterministico: ogni carta ha una sola destinazione e va posata appena possibile.",
+    "La pagina chiama «Quadrille» due giochi diversi. È analizzato Captive Queens (Hoffmann, Parlett). Royal Quadrille (la Française) ha basi che salgono di due in due (A, 3, 5… e 2, 4, 6…), che il formato non sa dire.",
+    "Le Donne, che la pagina toglie dal mazzo o mescola con le altre carte a seconda della preparazione, restano nel tallone e vanno al centro appena pescate. Non cambia le mosse possibili.",
+    "Sconfitta: tallone finito, ribaltamenti esauriti e carta in cima al pozzo non giocabile (la pagina non la definisce).",
+    "Si gira una carta alla volta (la pagina non dice quante)."
+  ]
+}

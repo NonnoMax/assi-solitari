@@ -1,0 +1,130 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Coprisette_wiz",
+    "titolo": "Coprisette",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40, un mazzo dall'Asso al 7 con Fante, Donna e Re.\n- Ordine dei valori: dall'Asso (1) al 7; Fante, Donna e Re non hanno valore.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 pile da una carta, con al massimo 3 figure.\n- Carte coperte: nessuna.\n- Tallone: 28 carte coperte.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: la prima carta del tallone.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: una carta va sulla pila la cui cima, sommata a lei, fa 7; un 7 va solo su un 7; una figura va su qualsiasi pila che non abbia in cima una figura.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non ce ne sono: le pile non si svuotano mai.\n- Uso del tallone: una carta alla volta, direttamente sulle pile.\n- Giri del tallone: uno solo.\n- Regole particolari: una pila con una figura in cima è bloccata; le figure oltre la terza nella distribuzione vanno in fondo al mazzo e si sostituiscono.\n\n4. Condizione di vittoria\n- Vittoria: il tallone è vuoto.\n- Sconfitta: la prima carta del tallone non può andare su nessuna pila.\n- Risultato: carte rimaste nel tallone (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si perde appena la carta del tallone non ha una pila dove andare.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Schieramento",
+      "pile": 12,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.1,
+        "larghezza": 0.8,
+        "altezza": 0.85
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "al_massimo",
+      "carte": 3,
+      "scelte": "J,Q,K"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 28,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "somma_sette",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "somma_target",
+      "parametro": "7",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "figura_su_pila",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "valori_elenco",
+      "parametro": "J,Q,K | mai_su:J+Q+K",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "tallone"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "risultato": "carte_in(tallone)",
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste nel tallone",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si perde appena la carta del tallone non ha una pila dove andare."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Si perde appena la carta del tallone non ha una pila dove andare."
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Thirteen_Up_wiz",
+    "titolo": "Thirteen Up (Storehouse)",
+    "fonte": "https://en.wikipedia.org/wiki/Canfield_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 4 colonne da una carta (4 in tutto).\n- Carte coperte: quelle della riserva, tranne la cima.\n- Tallone: 31 carte coperte.\n- Altre zone: riserva di 13 carte; 4 basi con gli Assi; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima della riserva, l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa per seme.\n- Gruppi di carte: solo la sequenza ordinata intera, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va subito la cima della riserva; finita la riserva, la cima del pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: le basi, che dovrebbero andare dal 2 all'Asso, vanno dall'Asso al Re: i valori sono scalati di uno e le probabilità non cambiano.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (dal 2 vero, mostrato come Asso)",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.02,
+        "larghezza": 0.6,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 4,
+      "posizione": {
+        "x": 0.3,
+        "y": 0.3,
+        "larghezza": 0.6,
+        "altezza": 0.68
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.72,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.16,
+        "y": 0.72,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 31,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riserva_colonna_vuota",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il formato non sa far partire le basi dai 2, quindi i valori sono scalati di un grado (2 vero = Asso del gioco, …, Re vero = Donna, Asso vero = Re). La scala è equivalente: i 2 sono tutti sulle basi fin dall'inizio, quindi sulle colonne non serve alcun giro circolare tra i valori del gioco. Giocando con carte vere bisogna tenere conto della corrispondenza.",
+    "La pagina descrive la variante solo per differenze: tutto ciò che non cambia è preso dalle regole di Canfield della stessa pagina.",
+    "La riserva ha 13 carte con la sola cima scoperta, come nel gioco principale; le colonne sono 4 con una carta ciascuna.",
+    "«Building in this game is by suit»: sulle colonne si scende nello stesso seme, al posto dei colori alterni.",
+    "Sulle colonne resta il giro dall'Asso al Re di Canfield (il Re vero va sull'Asso vero): la pagina non dice se la variante lo mantiene.",
+    "Il tallone «can be used only twice» è inteso come due passate in tutto, cioè un solo ribaltamento del pozzo.",
+    "La pagina dice che la riserva va usata appena possibile per riempire i vuoti o costruire sulle basi: entrambe le mosse sono obbligatorie. Molte versioni rendono obbligatorio solo il riempimento dei vuoti.",
+    "La pagina dice che le carte si spostano tra colonne «individually or as a complete sequence, provided the entire column is moved»: si è inteso che si sposta solo una colonna intera, anche di una sola carta.",
+    "Finita la riserva, una colonna vuota si riempie solo dal pozzo, quando il giocatore vuole, e non con carte di altre colonne.",
+    "Le carte già sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+    "Sconfitta: nessuna mossa che porti a una posizione nuova (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte già sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina dice che la riserva va usata appena possibile per riempire i vuoti o costruire sulle basi: entrambe le mosse sono obbligatorie. Molte versioni rendono obbligatorio solo il riempimento dei vuoti.",
+      "modifiche": [
+        [
+          "m",
+          "riserva_base",
+          {
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "m",
+          "riserva_colonna_vuota",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice che la riserva va usata appena possibile per riempire i vuoti o costruire sulle basi: entrambe le mosse sono obbligatorie. Molte versioni rendono obbligatorio solo il riempimento dei vuoti.",
+          "Risposta «No»: usare la riserva è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina dice che le carte si spostano tra colonne «individually or as a complete sequence, provided the entire column is moved»: si è inteso che si sposta solo una colonna intera, anche di una sola carta.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "param": "tutte"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice che le carte si spostano tra colonne «individually or as a complete sequence, provided the entire column is moved»: si è inteso che si sposta solo una colonna intera, anche di una sola carta.",
+          "Risposta «No»: si sposta anche una parte di una colonna."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il tallone «can be used only twice» è inteso come due passate in tutto, cioè un solo ribaltamento del pozzo.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tallone «can be used only twice» è inteso come due passate in tutto, cioè un solo ribaltamento del pozzo.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: nessuna mossa che porti a una posizione nuova (la pagina non la definisce)."
+  ]
+}

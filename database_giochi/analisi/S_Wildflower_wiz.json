@@ -1,0 +1,257 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Wildflower_wiz",
+    "titolo": "Wildflower (variante di Flower Garden)",
+    "fonte": "https://en.wikipedia.org/wiki/Flower_Garden_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 6 colonne da 6 carte (36 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 16 carte di riserva; 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e tutte le carte della riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa, di qualsiasi seme.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza; la riserva non si riempie.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Aiuole",
+      "pile": 6,
+      "posizione": {
+        "x": 0.1,
+        "y": 0.22,
+        "larghezza": 0.8,
+        "altezza": 0.5
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Bouquet (riserva)",
+      "pile": 16,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.75,
+        "larghezza": 1.0,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 6,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice di Wildflower solo che «consente di spostare le sequenze»: tutto il resto (6 colonne da 6, riserva di 16 carte, basi, colonne vuote) è preso dal Flower Garden principale, non dalla variante a 7 colonne.",
+    "Sequenza spostabile: carte in fondo a una colonna che scendono di un punto con qualsiasi seme, come la regola di costruzione. La pagina non la definisce.",
+    "Si può spostare anche solo una parte della sequenza, senza limiti al numero di carte (la pagina non ne indica).",
+    "Una colonna vuota accetta anche una sequenza intera: la pagina parla di «qualsiasi carta» nel gioco principale, dove le carte si muovono una alla volta.",
+    "«Built down» è inteso come scendere di un punto esatto; l'Asso non va sul Re.",
+    "Le carte già sulle basi non tornano sul tavolo (la pagina non lo dice).",
+    "La riserva non si riempie di nuovo e non accetta carte.",
+    "Sconfitta: nessuna mossa che porti a una posizione nuova (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte già sulle basi non tornano sul tavolo (la pagina non lo dice).",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non tornano sul tavolo (la pagina non lo dice).",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La riserva non si riempie di nuovo e non accetta carte.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "sequenza_in_riserva",
+          {
+            "a": "ogni_pila(zona)",
+            "a_zona": "riserva",
+            "condizione": "zona_vuota",
+            "param": "",
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La riserva non si riempie di nuovo e non accetta carte.",
+          "Risposta «No»: nei posti vuoti della riserva si può mettere una carta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si può spostare anche solo una parte della sequenza, senza limiti al numero di carte (la pagina non ne indica).",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si può spostare anche solo una parte della sequenza, senza limiti al numero di carte (la pagina non ne indica).",
+          "Risposta «No»: una sequenza si sposta solo per intero."
+        ]
+      ]
+    },
+    {
+      "assunzione": "«Built down» è inteso come scendere di un punto esatto; l'Asso non va sul Re.",
+      "modifiche": [
+        [
+          "m",
+          "riserva_colonna",
+          {
+            "condizione": "costruzione",
+            "param": "scende,giro"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«Built down» è inteso come scendere di un punto esatto; l'Asso non va sul Re.",
+          "Risposta «No»: fra Re e Asso si può girare."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: nessuna mossa che porti a una posizione nuova (la pagina non la definisce)."
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Thumb_and_Pouch_wiz",
+    "titolo": "Thumb and Pouch",
+    "fonte": "https://en.wikipedia.org/wiki/Klondike_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Con rimescolamento (no); Max ribaltamenti (3); Carte per pescata, da 1 a 3 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne, da 1 a 7 carte (28 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 24 carte coperte.\n- Altre zone: pozzo e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna, la cima del pozzo e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re.\n- Spostamenti: sulle colonne in discesa, su una carta di seme diverso.\n- Gruppi di carte: solo la sequenza ordinata intera, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Max ribaltamenti» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: una carta può tornare dalle basi alle colonne.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "carte_pescate",
+      "etichetta": "Carte per pescata",
+      "tipo": "intero",
+      "default": 1,
+      "min": 1,
+      "max": 3
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.43,
+        "y": 0.0,
+        "larghezza": 0.57,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.27,
+        "larghezza": 1.0,
+        "altezza": 0.73
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "scende,seme_diverso",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "scende,seme_diverso",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_colonna",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "scende,seme_diverso",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_illimitato"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La sezione «Variants» indica solo due differenze da Klondike (si costruisce con qualsiasi seme diverso dal proprio; negli spazi vuoti va qualsiasi carta o sequenza): tutto il resto è preso dalle regole di Klondike della stessa pagina.",
+    "La frase inglese «a card in the tableau can be built upon another that is any suit other than its own» è intesa come: si scende di un punto, come in Klondike, su una carta di uno qualsiasi degli altri tre semi.",
+    "Pescata: la pagina elenca più modi (1 o 3 carte; uno, tre o infiniti passaggi) senza dire quale vale per la variante. Si è scelta 1 carta alla volta con passaggi limitati dal parametro «Max ribaltamenti» (predefinito 3); il numero di carte è un parametro da 1 a 3.",
+    "La carta in cima a una base può tornare su una colonna: le regole principali non lo dicono, ma la pagina lo cita nella tabella dei punteggi («Foundation to Tableau») e in una didascalia.",
+    "Sconfitta quando non restano mosse che portino a una posizione nuova."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La sezione «Variants» indica solo due differenze da Klondike (si costruisce con qualsiasi seme diverso dal proprio; negli spazi vuoti va qualsiasi carta o sequenza): tutto il resto è preso dalle regole di Klondike della stessa pagina.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ],
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ],
+        [
+          "m",
+          "base_colonna",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La sezione «Variants» indica solo due differenze da Klondike (si costruisce con qualsiasi seme diverso dal proprio; negli spazi vuoti va qualsiasi carta o sequenza): tutto il resto è preso dalle regole di Klondike della stessa pagina.",
+          "Risposta «No»: su un posto vuoto va solo un Re."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La carta in cima a una base può tornare su una colonna: le regole principali non lo dicono, ma la pagina lo cita nella tabella dei punteggi («Foundation to Tableau») e in una didascalia.",
+      "modifiche": [
+        [
+          "-m",
+          "base_colonna"
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta in cima a una base può tornare su una colonna: le regole principali non lo dicono, ma la pagina lo cita nella tabella dei punteggi («Foundation to Tableau») e in una didascalia.",
+          "Risposta «No»: le carte delle basi non tornano sulle colonne."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Pescata: la pagina elenca più modi (1 o 3 carte; uno, tre o infiniti passaggi) senza dire quale vale per la variante. Si è scelta 1 carta alla volta con passaggi limitati dal parametro «Max ribaltamenti» (predefinito 3); il numero di carte è un parametro da 1 a 3.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 0
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Pescata: la pagina elenca più modi (1 o 3 carte; uno, tre o infiniti passaggi) senza dire quale vale per la variante. Si è scelta 1 carta alla volta con passaggi limitati dal parametro «Max ribaltamenti» (predefinito 3); il numero di carte è un parametro da 1 a 3.",
+          "Risposta «No»: il pozzo non si ribalta: un solo passaggio."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta quando non restano mosse che portino a una posizione nuova."
+  ]
+}

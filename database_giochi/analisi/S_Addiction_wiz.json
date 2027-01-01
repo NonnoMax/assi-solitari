@@ -1,0 +1,124 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Addiction_wiz",
+    "titolo": "Addiction",
+    "fonte": "https://en.wikipedia.org/wiki/Gaps",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni, da 0 a 99 (3).\n\n2. Preparazione del tavolo\n- Tavolo: griglia di 4 righe da 13 carte; tolti i 4 Assi restano 4 spazi.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: scarti per gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: tutte le carte della griglia.\n- Eliminazioni: solo i 4 Assi, all'inizio.\n- Basi: non applicabile.\n- Spostamenti: in uno spazio va la carta dello stesso seme che segue quella alla sua sinistra; al primo posto di una riga va un 2.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: dopo un Re o dopo un altro spazio non va nessuna carta.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono altre mosse si raccolgono le carte fuori posto, si mescolano e si ridanno nei posti liberi, lasciando gli spazi a caso; le sequenze già a posto dal 2 in poi restano.\n\n4. Condizione di vittoria\n- Vittoria: ogni riga va dal 2 al Re dello stesso seme.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori posto nelle righe (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: gli spazi dopo ogni ridistribuzione possono cadere anche subito dopo una sequenza già a posto.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 3,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Righe",
+      "pile": 52,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.15,
+        "larghezza": 1.0,
+        "altezza": 0.85
+      },
+      "forma": {
+        "colonne": 13,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "griglia",
+      "schema": "a_giro",
+      "carte": 52,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "togli_assi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "griglia",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "parametro": "1",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_spazio",
+      "da": "ogni_pila(zona)",
+      "da_zona": "griglia",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "zona_vuota",
+      "parametro": "| accanto:13",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "griglia",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "righe:13,vuoti_a_caso,giri:3",
+      "effetto": "ridistribuisci"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "fuori_fila(griglia:13)"
+  },
+  "assunzioni": [
+    "Gli spazi dopo ogni ridistribuzione possono cadere anche subito dopo una sequenza già a posto."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Gli spazi dopo ogni ridistribuzione possono cadere anche subito dopo una sequenza già a posto."
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Frog_wiz",
+    "titolo": "Frog (Il Rospo)",
+    "fonte": "https://en.wikipedia.org/wiki/Frog_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 5 pile di scarto, vuote.\n- Carte coperte: nessuna.\n- Tallone: 91 carte coperte, una in meno per ogni Asso uscito nel formare la rana.\n- Altre zone: riserva di 13 carte, la rana; posto per la carta girata e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la cima della rana, la carta girata e la cima di ogni pila di scarto.\n- Eliminazioni: non applicabile.\n- Basi: 8 dall'Asso al Re, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a una pila di scarto qualsiasi; le pile di scarto e la rana danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila di scarto vuota va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: non applicabile.\n- Regole particolari: un Asso in cima alla rana o appena girato va subito sulle basi.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: i semi non contano, quindi il programma usa solo carte di cuori.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 8,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pescata",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.26,
+        "y": 0.0,
+        "larghezza": 0.74,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "rana",
+      "tipo": "pila",
+      "etichetta": "Rana (riserva)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.32,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzi",
+      "tipo": "colonne",
+      "etichetta": "Pile di scarto",
+      "pile": 5,
+      "posizione": {
+        "x": 0.26,
+        "y": 0.32,
+        "larghezza": 0.62,
+        "altezza": 0.68
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "rana",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "nessuna",
+      "scelte": "1>basi"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 91,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "asso_rana",
+      "da": "cima(zona)",
+      "da_zona": "rana",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "asso_pescata",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "rana_base",
+      "da": "cima(zona)",
+      "da_zona": "rana",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "scarto_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pescata_base",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pescata_scarto",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pozzi",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "pescata",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "risultato": "carte_in(tallone,pescata,rana,pozzi)",
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le basi sono 8, una per ogni Asso dei due mazzi.",
+    "Poiché i semi non contano, il mazzo è simulato come 8 serie di cuori.",
+    "La carta girata dal tallone si sistema (su una base o su una pila di scarto) prima di girarne un'altra.",
+    "Giocare sulle basi le carte diverse dagli Assi è facoltativo.",
+    "Sconfitta: tallone finito e nessuna carta giocabile sulle basi (la pagina non la definisce).",
+    "Se formando la Rana non esce nessun Asso non se ne toglie uno dal tallone: la prima base si apre quando ne esce uno."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Giocare sulle basi le carte diverse dagli Assi è facoltativo.",
+      "modifiche": [
+        [
+          "q",
+          "rana_base",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "scarto_base",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "pescata_base",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Giocare sulle basi le carte diverse dagli Assi è facoltativo.",
+          "Risposta «No»: giocare sulle basi è obbligatorio."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le basi sono 8, una per ogni Asso dei due mazzi.",
+    "Poiché i semi non contano, il mazzo è simulato come 8 serie di cuori.",
+    "Sconfitta: tallone finito e nessuna carta giocabile sulle basi (la pagina non la definisce)."
+  ]
+}

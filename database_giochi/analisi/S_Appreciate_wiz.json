@@ -1,0 +1,116 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Appreciate_wiz",
+    "titolo": "Appreciate",
+    "fonte": "https://www.goodsol.com/games/appreciate.html",
+    "descrizione": "1. Tipo mazzo\n52 carte francesi (4 semi, 13 valori).\n\n2. Preparazione del tavolo\n- Una carta scoperta su ciascuna delle 4 basi.\n- Le restanti 48 carte distribuite scoperte in 8 pile da 6 carte ciascuna (tutte le carte sono visibili all'inizio).\n\n3. Mosse ammesse\n- Le carte sulle basi possono essere spostate tra le basi, ad eccezione della prima carta distribuita su ciascuna base.\n- Le regole complete di costruzione sulle basi, sugli spostamenti tra le 8 pile e sull'eventuale uso di spazi vuoti non sono indicate dalla fonte e vanno completate.\n\n4. Condizione di vittoria\n- Si vince completando le basi secondo le regole del gioco.\n- Risultato: carte rimaste fuori dalle basi (0 = vittoria).",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.05,
+        "larghezza": 0.6,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Tableau",
+      "pile": 8,
+      "posizione": {
+        "x": 0.05,
+        "y": 0.3,
+        "larghezza": 0.9,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "a_giro",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 6,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tra_basi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "basi",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Mazzo da 52 carte francesi (cqfp, 1 copia) ricavato dal totale di 4 carte iniziali sulle basi più 48 carte in 8 pile da 6 (4 + 48 = 52).",
+    "Condizione di sconfitta impostata su nessuna_mossa poiché la pagina non esplicita la condizione di perdita.",
+    "Strategia impostata su lookahead_regole con lookahead_max 3 e 500 partite per consentire scelte tra mosse."
+  ],
+  "regole_non_esprimibili": [
+    "La fonte non specifica le regole di costruzione sulle basi, gli spostamenti dalle 8 pile alle basi o tra le pile e il trattamento delle pile vuote.",
+    "Spostamento di carte tra basi con divieto per la prima carta distribuita su ciascuna base."
+  ],
+  "assunzioni_non_accettate": []
+}

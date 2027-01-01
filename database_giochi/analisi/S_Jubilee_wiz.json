@@ -1,0 +1,216 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Jubilee_wiz",
+    "titolo": "Jubilee",
+    "fonte": "https://en.wikipedia.org/wiki/Jubilee_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: Re, Asso, Fante, 2, 10, 3, 9, 4, 8, 5, 7, 6, Donna.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile di scarto, vuote.\n- Carte coperte: nessuna.\n- Tallone: 96 carte coperte.\n- Altre zone: 8 basi con i Re; posto per la carta girata, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata e la cima di ogni pila di scarto.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dal Re alla Donna nell'ordine dei valori; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a una pila di scarto qualsiasi; le pile di scarto danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila di scarto vuota va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: tre: finite le mosse, le pile di scarto si raccolgono dall'ultima alla prima senza mescolare e tornano tallone, due volte.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.35,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pescata",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.35,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzetti",
+      "tipo": "colonne",
+      "etichetta": "Pile di scarto",
+      "pile": 4,
+      "posizione": {
+        "x": 0.35,
+        "y": 0.35,
+        "larghezza": 0.65,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 96,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pescata_base",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "stesso_seme,sequenza:K.1.J.2.10.3.9.4.8.5.7.6.Q"
+    },
+    {
+      "nome": "scarto_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "stesso_seme,sequenza:K.1.J.2.10.3.9.4.8.5.7.6.Q"
+    },
+    {
+      "nome": "pescata_scarto",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pozzetti",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "pescata",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raccogli",
+      "da": "tutta(zona)",
+      "da_zona": "pozzetti",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "giri:2,inverso",
+      "effetto": "capovolgi"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "carte_in(tallone,pescata,pozzetti)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive due giochi chiamati Jubilee: si analizza Jubilee 1. Jubilee 2 (con la disposizione a cuore attorno alla Donna di cuori) è un gioco diverso e non è trattato.",
+    "La costruzione sulle basi è approssimata con «stesso seme, un valore in più o in meno, con l'Asso accanto al Re», al posto dell'ordine K-A-J-2-10-3-9-4-8-5-7-6-Q. Il gioco così generato non è fedele.",
+    "«When all of the cards have been dealt... This can be done twice» è inteso come due ridistribuzioni oltre alla prima, quindi tre passaggi in tutto, come conferma la frase sulla fine dopo la seconda ridistribuzione.",
+    "Raccolta degli scarti «starting the fourth pile»: si comincia dalla quarta pila; la pagina non precisa l'ordine delle altre né quali carte si distribuiscano per prime.",
+    "La carta girata va subito collocata, su una base o su uno scarto, prima di girarne un'altra.",
+    "Le carte sulle basi non si possono più spostare (la pagina non prevede di riprenderle).",
+    "Vittoria quando tallone, carta girata e pile di scarto sono vuoti."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La pagina descrive due giochi chiamati Jubilee: si analizza Jubilee 1. Jubilee 2 (con la disposizione a cuore attorno alla Donna di cuori) è un gioco diverso e non è trattato.",
+    "Vittoria quando tallone, carta girata e pile di scarto sono vuoti."
+  ],
+  "alternative": [
+    {
+      "assunzione": "«When all of the cards have been dealt... This can be done twice» è inteso come due ridistribuzioni oltre alla prima, quindi tre passaggi in tutto, come conferma la frase sulla fine dopo la seconda ridistribuzione.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«When all of the cards have been dealt... This can be done twice» è inteso come due ridistribuzioni oltre alla prima, quindi tre passaggi in tutto, come conferma la frase sulla fine dopo la seconda ridistribuzione.",
+          "Risposta «No»: un solo ribaltamento (due passaggi in tutto)."
+        ]
+      ]
+    }
+  ]
+}

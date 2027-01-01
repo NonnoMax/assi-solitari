@@ -1,0 +1,190 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Tuts_Tomb_wiz",
+    "titolo": "Tut's Tomb (King Tut)",
+    "fonte": "https://en.wikipedia.org/wiki/Pyramid_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante 11, Donna 12, Re 13.\n- Opzioni: Carte per pescata, da 1 a 5 (3); Con rimescolamento (no); Max ribaltamenti (3).\n\n2. Preparazione del tavolo\n- Tavolo: una piramide di 7 file, da 1 a 7 carte (28 in tutto), con il Re di picche in punta.\n- Carte coperte: non applicabile.\n- Tallone: 24 carte coperte.\n- Altre zone: pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: quelle della piramide non coperte da carte della fila sotto e la cima del pozzo.\n- Eliminazioni: un Re da solo o due carte che insieme fanno 13.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Max ribaltamenti» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: la piramide è vuota.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nella piramide (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Coppie eliminate",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "piramide",
+      "tipo": "piramide",
+      "etichetta": "Piramide",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.22,
+        "larghezza": 0.8,
+        "altezza": 0.76
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "piramide",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:p"
+    },
+    {
+      "zona": "piramide",
+      "schema": "piramide",
+      "carte": 7,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re_piramide",
+      "da": "esposta(zona)",
+      "da_zona": "piramide",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "re_singolo",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "re_singolo",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia",
+      "da": "coppia(zona)",
+      "da_zona": "piramide,pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "somma_target",
+      "parametro": "13",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "3",
+      "effetto": "ricicla_illimitato"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "piramide"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(piramide)",
+    "asse_x": "Carte rimaste nella piramide",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La variante descrive solo le differenze: tutto il resto (piramide di 7 file da 28 carte, carte libere, coppie a somma 13, Re eliminati da soli) è preso dalle regole di Pyramid sulla stessa pagina.",
+    "«The King of Spades is laid down first... atop a pyramid» è stato inteso così: il Re di picche è la carta al vertice e fa parte delle 28 carte della piramide.",
+    "«Dealing three cards at a time» è stato inteso come 3 carte girate dal tallone al pozzo, con giocabile solo quella in cima.",
+    "«Repeating until no matches can be made» è stato inteso come ribaltamenti ripetuti del pozzo finché un giro permette ancora eliminazioni, con un massimo dato dal parametro «Max ribaltamenti» (predefinito 3).",
+    "Per la vittoria basta svuotare la piramide, come dicono l'obiettivo iniziale e il punteggio della pagina. La stessa sezione delle regole dice anche che per vincere devono uscire tutte le carte, comprese quelle del tallone, e la variante non specifica quale criterio usare.",
+    "Entrambe le carte di una coppia devono essere libere: la pagina cita versioni che permettono di accoppiare una carta con quella che copre, ma non le attribuisce a Tut's Tomb.",
+    "Il tallone è coperto, come nelle regole base; la pagina dice che nella versione Microsoft Solitaire Collection le carte del tallone sono scoperte."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "«Repeating until no matches can be made» è stato inteso come ribaltamenti ripetuti del pozzo finché un giro permette ancora eliminazioni, con un massimo dato dal parametro «Max ribaltamenti» (predefinito 3).",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 0
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«Repeating until no matches can be made» è stato inteso come ribaltamenti ripetuti del pozzo finché un giro permette ancora eliminazioni, con un massimo dato dal parametro «Max ribaltamenti» (predefinito 3).",
+          "Risposta «No»: il pozzo non si ribalta: un solo passaggio."
+        ]
+      ]
+    }
+  ]
+}

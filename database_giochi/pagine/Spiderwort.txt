@@ -1,0 +1,17 @@
+Spiderwort: Spider per tre mazzi, di Boris Sandberg.
+
+Carte
+Tre mazzi francesi, 156 carte. Si vince formando dodici serie dello stesso seme che vanno dal Re giù fino all'Asso.
+
+Come si comincia
+In tavola ci sono tredici colonne: le sei di sinistra hanno sei carte, le altre sette ne hanno cinque, per un totale di 71. Di ogni colonna è visibile soltanto l'ultima carta. Le 85 carte avanzate stanno coperte nel tallone.
+
+Che cosa si può fare
+- Una carta va sopra un'altra che vale un punto in più; il seme non conta. L'Asso è il valore più basso, quindi sotto di esso non continua nessuna serie e un Re non gli si può mettere sopra.
+- Più carte si muovono insieme solo se sono già in scala discendente e dello stesso seme.
+- Una colonna rimasta senza carte accoglie qualunque carta o scala trasportabile.
+- Appena una serie dal Re all'Asso di un seme è intera, lascia il tavolo e occupa una delle dodici basi.
+- Il tallone si distribuisce una carta scoperta per colonna. È permesso solo se nessuna colonna è vuota. Il tallone si percorre una volta sola.
+
+Fine della partita
+Si vince con tutte le dodici serie sulle basi. Si perde se il tallone non si può più distribuire e sul tavolo non resta nessuna mossa che serva.

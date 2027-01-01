@@ -1,0 +1,232 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Bakers_Game_wiz",
+    "titolo": "Baker's Game",
+    "fonte": "https://en.wikipedia.org/wiki/Baker%27s_Game",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 colonne, quattro da 7 e quattro da 6 carte (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 celle libere e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e l'ultima di ogni cella.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa per seme.\n- Gruppi di carte: sequenze ordinate dello stesso seme, al massimo tante carte quante sono le celle e le colonne vuote più una.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza; in una cella vuota qualsiasi carta, dalle colonne.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "celle",
+      "tipo": "griglia",
+      "etichetta": "Celle libere",
+      "pile": 4,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.45,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.55,
+        "y": 0.0,
+        "larghezza": 0.45,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.27,
+        "larghezza": 1.0,
+        "altezza": 0.73
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 52,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "cella_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "libere(celle,colonne)",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "cella_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_cella",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Una colonna vuota accetta qualsiasi carta o sequenza. La pagina cita come variante più difficile quella in cui accetta solo i Re: non è adottata.",
+    "4 celle libere e 8 colonne, la versione principale; le varianti con da 1 a 10 celle o da 4 a 10 colonne non sono adottate.",
+    "Le sequenze si spostano insieme nel limite consentito da celle libere e colonne vuote: la pagina descrive lo spostamento come una successione di mosse di carte singole attraverso posti intermedi, senza dare una formula.",
+    "Le carte già sulle basi non tornano in gioco: la pagina non prevede questa mossa.",
+    "Distribuzione una carta per colonna a giro da sinistra a destra: le prime quattro colonne hanno 7 carte, le altre 6.",
+    "Sconfitta quando non ci sono più mosse che portino a una posizione nuova: la pagina non la definisce."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte già sulle basi non tornano in gioco: la pagina non prevede questa mossa.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non tornano in gioco: la pagina non prevede questa mossa.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Una colonna vuota accetta qualsiasi carta o sequenza. La pagina cita come variante più difficile quella in cui accetta solo i Re: non è adottata.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "re_su_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "cella_colonna",
+          {
+            "condizione2": "re_su_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota accetta qualsiasi carta o sequenza. La pagina cita come variante più difficile quella in cui accetta solo i Re: non è adottata.",
+          "Risposta «No»: in una colonna vuota va solo un Re."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Distribuzione una carta per colonna a giro da sinistra a destra: le prime quattro colonne hanno 7 carte, le altre 6.",
+    "Le sequenze si spostano insieme nel limite consentito da celle libere e colonne vuote: la pagina descrive lo spostamento come una successione di mosse di carte singole attraverso posti intermedi, senza dare una formula.",
+    "Sconfitta quando non ci sono più mosse che portino a una posizione nuova: la pagina non la definisce."
+  ]
+}

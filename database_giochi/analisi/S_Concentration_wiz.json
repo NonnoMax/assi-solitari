@@ -1,0 +1,112 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Concentration_wiz",
+    "titolo": "Concentration (Memory)",
+    "fonte": "https://en.wikipedia.org/wiki/Concentration_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n52 carte, senza jolly.\n\n2. Preparazione del tavolo\n- Tutte le 52 carte si dispongono coperte in 4 righe da 13.\n\n3. Mosse ammesse\n- A ogni turno si scelgono due carte qualsiasi e si scoprono.\n- Se hanno lo stesso valore e lo stesso colore (6 di cuori e 6 di quadri, Donna di fiori e Donna di picche) la coppia si toglie dal tavolo.\n- Altrimenti le due carte si rigirano coperte al loro posto: conviene ricordare dove sono.\n- Ogni tentativo senza coppia si conta come un punto.\n\n4. Condizione di vittoria\n- La partita finisce quando tutte le coppie sono state tolte: non si può perdere.\n- Lo scopo è finire con il minor numero di turni, cioè con il punteggio (coppie sbagliate) più basso.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Carte",
+      "pile": 52,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.15,
+        "larghezza": 1.0,
+        "altezza": 0.85
+      },
+      "forma": {
+        "colonne": 13,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "coppia",
+      "da": "coppia(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "stesso_valore",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si usa la versione con 52 carte in 4 righe da 13; la pagina ammette anche i due jolly (6 righe da 9), altri mazzi e disposizioni libere.",
+    "Coppia valida con stesso valore e stesso colore (regola principale); le varianti ammettono il solo valore o valore e seme. Nelle mosse è approssimata con «stesso_valore» perché manca la condizione sul colore.",
+    "La pagina propone il solitario come semplice esercizio o con il punteggio delle coppie sbagliate: si considera questa seconda forma."
+  ],
+  "regole_non_esprimibili": [
+    "Le carte restano coperte: si scoprono solo le due scelte e, se non fanno coppia, si rigirano al loro posto.",
+    "La memoria delle carte già viste e la scelta alla cieca di quali girare.",
+    "La coppia richiede stesso valore e stesso colore.",
+    "Il punteggio è il numero di tentativi senza coppia (o di turni), da rendere il più basso possibile, e non le carte rimaste."
+  ]
+}

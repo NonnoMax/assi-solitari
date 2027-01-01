@@ -1,0 +1,241 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Cortile_wiz",
+    "titolo": "Cortile",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n52 carte.\n\n2. Preparazione del tavolo\n- 18 carte scoperte disposte a quadrato: due colonne (est e ovest) di cinque carte unite da due righe (nord e sud) di quattro carte.\n- Sono libere le 4 caselle del lato nord e le 6 del lato sud, angoli sud compresi; sono bloccate le 8 caselle dei lati est e ovest sopra gli angoli sud, angoli nord compresi.\n- Le altre 34 carte formano il tallone coperto; il pozzo (all'angolo sud-ovest) è vuoto.\n- Al centro ci sono 4 basi vuote, che ricevono i Re.\n\n3. Mosse ammesse\n- Un Re di una casella libera va in una base vuota; sui Re si costruisce per seme in ordine discendente (Q, J, 10…).\n- Su una casella libera si costruiscono sequenze ascendenti per seme; si può spostare da una casella libera a un'altra anche un'intera sequenza. Non è obbligatorio costruire.\n- Sulle caselle bloccate non si costruisce mai; le loro carte si spostano solo quando la casella sottostante si è liberata, e solo con una mossa «ragionevole» (la carta sottostante va su una base o forma sequenza).\n- Esaurite le mosse, i vuoti si riempiono dal tallone (est e ovest dall'alto al basso, poi nord e sud da sinistra a destra); se una carta del tallone non trova posto va nel pozzo. La cima del pozzo si usa prima del tallone.\n\n4. Condizione di vittoria\n- Si vince con le quattro basi complete, dal Re all'Asso.\n- Si perde quando non ci sono più mosse.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.8,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi (Re)",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.35,
+        "y": 0.4,
+        "larghezza": 0.3,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "libere",
+      "tipo": "griglia",
+      "etichetta": "Caselle libere (nord e sud)",
+      "pile": 10,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.7,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "bloccate",
+      "tipo": "griglia",
+      "etichetta": "Caselle bloccate (est e ovest)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.2,
+        "larghezza": 1.0,
+        "altezza": 0.6
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "bloccate",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "libere",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 34,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re_su_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "libere",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_re_su_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "libera_su_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "libere",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_libera",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "libere",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "libera_libera",
+      "da": "sequenza(zona)",
+      "da_zona": "libere",
+      "a": "ogni_pila(zona)",
+      "a_zona": "libere",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "libere",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le sequenze sulle caselle libere sono ascendenti per seme: la pagina dice «per seme» nei Principi e «per colore» nello Svolgimento; si sceglie il seme, coerente con le basi.",
+    "Il testo non dice come si distribuiscono le 18 carte iniziali; si dà una carta per casella, tutte scoperte.",
+    "Il tallone dopo la distribuzione ha 34 carte e si usa una volta sola, senza ribaltamento del pozzo.",
+    "Si sposta la sequenza più lunga; lo spostamento di una sola parte di sequenza non è modellato.",
+    "I vuoti delle caselle libere si riempiono dal tallone; le basi sono quattro posti qualsiasi, in cui entra un Re.",
+    "La pesca dal tallone al pozzo viene per ultima nell'ordine delle regole, quindi solo quando non ci sono altre mosse.",
+    "Il pozzo ha la precedenza sul tallone perché le sue mosse stanno prima di «riempi» e «pesca»."
+  ],
+  "regole_non_esprimibili": [
+    "Le 8 caselle bloccate (lati est e ovest, angoli nord compresi) non ricevono mai carte e le loro carte si liberano solo quando la casella sottostante è vuota; nel formato restano ferme per sempre.",
+    "Una casella sottostante a una bloccata si può liberare solo con una mossa «ragionevole»: la carta va su una base o forma sequenza.",
+    "I vuoti delle caselle bloccate si riempiono dal tallone nell'ordine est e ovest dall'alto al basso, poi nord e sud da sinistra a destra: non modellato.",
+    "Una carta può restare sul tavolo anche se potrebbe formare una sequenza (non è obbligatorio costruire): vale come scelta del giocatore, ma l'ordine dei riempimenti da tallone non è esprimibile."
+  ]
+}

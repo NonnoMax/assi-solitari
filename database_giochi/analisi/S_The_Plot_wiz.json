@@ -1,0 +1,248 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_The_Plot_wiz",
+    "titolo": "The Plot",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 12 pile da una carta (12 in tutto), in 3 file da 4.\n- Carte coperte: nessuna.\n- Tallone: 78 carte coperte.\n- Altre zone: riserva di 13 carte; 8 basi, una con un Asso e 7 vuote; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila, la cima della riserva e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: 8 dall'Asso al Re, di qualsiasi seme; le altre 7 si aprono solo quando la prima è completa; le carte non tornano indietro.\n- Spostamenti: sulle pile in discesa, di qualsiasi seme, con il Re sull'Asso; la riserva dà carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila vuota va una carta del pozzo; finché la prima base non è completa, solo un Asso.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; la prima base parte sempre da un Asso.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "pile": 8,
+      "etichetta": "Basi",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.26,
+        "y": 0,
+        "larghezza": 0.74,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Tavolo",
+      "pile": 12,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.25,
+        "larghezza": 0.8,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 3
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 13
+    },
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "1:*"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 78
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tavolo_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,giro,massimo:13"
+    },
+    {
+      "nome": "tavolo_apre",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "valore_delle_basi",
+      "effetto": "nessuno",
+      "parametro": "| dopo_prima_completa"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,giro,massimo:13"
+    },
+    {
+      "nome": "riserva_apre",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "valore_delle_basi",
+      "effetto": "nessuno",
+      "parametro": "| dopo_prima_completa"
+    },
+    {
+      "nome": "scarti_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,giro,massimo:13"
+    },
+    {
+      "nome": "scarti_apre",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "valore_delle_basi",
+      "effetto": "nessuno",
+      "parametro": "| dopo_prima_completa"
+    },
+    {
+      "nome": "tavolo_tavolo",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,giro"
+    },
+    {
+      "nome": "scarti_tavolo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,giro"
+    },
+    {
+      "nome": "scarti_vuota",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "| valore_basi_o_completa:basi"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "1"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,pozzo,riserva,colonne)"
+  },
+  "assunzioni": [
+    "La prima base parte sempre da un Asso: con semi indifferenti e tutte le costruzioni a giro i valori sono equivalenti, quindi le probabilità non cambiano.",
+    "La carta del valore di partenza messa in un posto vuoto prima della prima base completa può ricevere altre carte."
+  ],
+  "regole_non_esprimibili": []
+}

@@ -1,0 +1,251 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Crapette_wiz",
+    "titolo": "Crapette (Banca Russa)",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\nDue mazzi da 52 carte (104 carte), uno per giocatore, con dorsi di colore diverso. Gioco per due giocatori.\n\n2. Preparazione del tavolo\n- Ogni giocatore mescola il proprio mazzo e lo fa tagliare all'avversario.\n- Tra i due giocatori ci sono due colonne di 4 caselle ciascuna (8 caselle, ognuna mette in banco 4 carte scoperte a testa), con in mezzo lo spazio per le 8 basi (gli otto Assi).\n- Ogni giocatore conta 10 carte coperte e ne mette sopra un'undicesima scoperta: è la sua crapette.\n- Le carte restanti, coperte, formano il tallone di ciascuno; il pozzo di ciascuno è vuoto.\n- Primo di mano è chi ha la carta più alta in cima alla crapette (a parità, semi in ordine decrescente picche, fiori, quadri, cuori); se le carte sono uguali, si rimettono in fondo alla crapette e si sostituiscono con l'ultima del pacchetto.\n\n3. Mosse ammesse\n- Regola fondamentale, in ordine: prima gli Assi e le loro sequenze, poi l'avversario, poi le caselle.\n- Gli Assi vanno sulle basi appena disponibili, usando le carte scoperte delle caselle e le cime di crapette e pozzo propri e dell'avversario; sugli Assi si sale per seme, dall'Asso al Re.\n- Poi si scaricano carte sulla crapette e sul pozzo dell'avversario (se già inaugurato), costruendo per seme in su o in giù, anche in modo caotico (su un 4♣ vanno 5♣, 3♣…). Lo scarico è obbligatorio.\n- Poi si scaricano carte sulle caselle, scendendo a colori alterni (una Q nera su un K rosso); le sequenze si sovrappongono a ventaglio e tra le caselle si può spostare quanto si vuole.\n- Una casella libera si riempie con una carta dal proprio pozzo, dalla crapette o dal tallone.\n- Solo dopo si gioca la propria crapette (la carta sotto si scopre quando la prima è stata giocata); quando una carta non si può giocare la crapette resta bloccata. Poi si gioca il tallone: la prima carta inutilizzabile inaugura il pozzo e la mano passa all'avversario.\n- Se un giocatore sbaglia l'ordine o omette una mossa, l'avversario dice «crapette!» e prende la mano.\n\n4. Condizione di vittoria\n- Vince chi per primo esaurisce crapette, pozzo e tallone.\n- A gioco bloccato vince chi tra crapette, pozzo e tallone ha meno carte.\n- Il perdente paga una somma per ogni carta rimasta (o per la differenza di carte).\n- Nella simulazione a un solo lato il risultato è le carte rimaste (0 = vittoria).",
+    "giocatori": 2
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.75,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.75,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "crapette",
+      "tipo": "pila",
+      "etichetta": "Crapette",
+      "posizione": {
+        "x": 0.24,
+        "y": 0.75,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "caselle",
+      "tipo": "griglia",
+      "etichetta": "Caselle",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.1,
+        "larghezza": 0.4,
+        "altezza": 0.6
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi (Assi)",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.45,
+        "y": 0.1,
+        "larghezza": 0.2,
+        "altezza": 0.6
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "caselle",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "crapette",
+      "schema": "n_carte",
+      "carte": 11,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 0,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "casella_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "caselle",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "sale,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "crapette_base",
+      "da": "cima(zona)",
+      "da_zona": "crapette",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "sale,stesso_seme",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "sale,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza_caselle",
+      "da": "sequenza(zona)",
+      "da_zona": "caselle",
+      "a": "ogni_pila(zona)",
+      "a_zona": "caselle",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "crapette_caselle",
+      "da": "cima(zona)",
+      "da_zona": "crapette",
+      "a": "ogni_pila(zona)",
+      "a_zona": "caselle",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_caselle",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "caselle",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_caselle",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "caselle",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "L'analisi rappresenta un solo lato del tavolo (un giocatore, un mazzo da 52 più il secondo mazzo come copie); la pagina descrive un gioco a due e il formato non può rappresentare l'avversario.",
+    "Le 8 basi e le 8 caselle sono rese come due griglie; le caselle sono condivise tra i giocatori nel gioco vero, qui solo del giocatore simulato.",
+    "Sulle basi si sale per seme dall'Asso al Re: la pagina fa salire le basi per seme senza precisare che finiscono al Re.",
+    "Una casella vuota accetta qualsiasi carta da pozzo, crapette o tallone: la pagina dice solo che può essere riempita con quelle carte.",
+    "Il pozzo si può ribaltare più volte (secondo la pagina i pozzi si possono rigirare ripetutamente); qui il numero di giri è il parametro del wizard.",
+    "La disposizione delle carte (distribuzione dei due mazzi) è semplificata: i mazzi non sono due distinti per giocatore."
+  ],
+  "regole_non_esprimibili": [
+    "Due giocatori che si alternano: la mano passa all'avversario quando si inaugura il pozzo, e nessuno dei due ha un ruolo nel simulatore.",
+    "Scarico di carte sulla crapette e sul pozzo dell'avversario, costruendo catene caotiche per seme (in su o in giù).",
+    "Ordine obbligato della «regola fondamentale» (prima le basi, poi l'avversario, poi le caselle, poi la crapette, infine il tallone) e obbligo dello scarico sull'avversario.",
+    "Richiamo «crapette!» che toglie la mano a chi sbaglia.",
+    "Scelta del primo di mano con confronto delle carte in cima alle due crapette (e semi in ordine picche, fiori, quadri, cuori).",
+    "Vittoria a chi esaurisce per primo crapette, pozzo e tallone, o a chi ha meno carte a gioco bloccato; pagamento per ogni carta rimasta."
+  ]
+}

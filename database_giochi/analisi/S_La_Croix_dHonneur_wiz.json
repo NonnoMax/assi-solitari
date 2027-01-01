@@ -1,0 +1,239 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_La_Croix_dHonneur_wiz",
+    "titolo": "La Croix d'Honneur",
+    "fonte": "https://en.wikipedia.org/wiki/La_Croix_d%27Honneur",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo che i valori siano uguali.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: una croce di 8 raggi, con una carta interna e una esterna ciascuno (16 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 36 carte coperte.\n- Altre zone: scarti, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: le carte interne dei raggi e la cima degli scarti.\n- Eliminazioni: la cima degli scarti con una carta interna dello stesso valore; finiti tallone e scarti, anche due carte interne dello stesso valore.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: tolta la carta interna, quella esterna prende il suo posto; un raggio vuoto si può riempire con la cima degli scarti quando non ci sono altre mosse.\n- Uso del tallone: si girano sugli scarti tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: finito il tallone, riempire i raggi vuoti non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.27,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "croce",
+      "tipo": "griglia",
+      "etichetta": "Croce",
+      "pile": 8,
+      "disposizione": "stella:1",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.65,
+        "altezza": 1.0
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "croce",
+      "schema": "per_pila",
+      "carte": 2,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 36,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "coppia_scarti",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "stesso_valore",
+      "parametro": "",
+      "effetto": "elimina_coppia"
+    },
+    {
+      "nome": "gira",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia_croce",
+      "da": "coppia(zona)",
+      "da_zona": "croce",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "effetto": "nessuno",
+      "condizione": "stesso_valore",
+      "parametro": "| vuote:tallone+pozzo"
+    },
+    {
+      "nome": "riempi_finale",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "| vuote:tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Mazzo da 52 carte: la pagina dice solo «un mazzo», e la categoria è quella dei solitari a un mazzo.",
+    "Ogni raggio è una pila di 2 carte: quella in cima è la carta interna, quella sotto la corrispondente esterna. Così la sostituzione è immediata e automatica.",
+    "Anche le carte esterne sono scoperte (la pagina non lo dice).",
+    "Dal tallone si gira una carta alla volta negli scarti, e si può girare anche se c'è una coppia disponibile (la pagina non lo dice).",
+    "«Not all however» è inteso così: nella seconda fase non è obbligatorio riempire tutti i posti vuoti.",
+    "Nella seconda fase un posto vuoto si riempie solo con la carta in cima agli scarti.",
+    "Nella terza fase i posti vuoti restano vuoti e si accoppiano le carte in cima ai raggi.",
+    "Sconfitta quando non ci sono più mosse (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Nella seconda fase un posto vuoto si riempie solo con la carta in cima agli scarti.",
+      "modifiche": [
+        [
+          "cp",
+          "riempi_finale",
+          "riempi_finale_dal_tallone",
+          {
+            "da": "cima(zona)",
+            "da_zona": "tallone"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Nella seconda fase un posto vuoto si riempie solo con la carta in cima agli scarti.",
+          "Risposta «No»: un posto vuoto si riempie anche dal tallone."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Dal tallone si gira una carta alla volta negli scarti, e si può girare anche se c'è una coppia disponibile (la pagina non lo dice).",
+      "modifiche": [
+        [
+          "q",
+          "gira",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Dal tallone si gira una carta alla volta negli scarti, e si può girare anche se c'è una coppia disponibile (la pagina non lo dice).",
+          "Risposta «No»: non si gira dal tallone finché ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Anche le carte esterne sono scoperte (la pagina non lo dice).",
+      "modifiche": [
+        [
+          "d",
+          "croce",
+          {
+            "coperte": "tranne_ultima"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Anche le carte esterne sono scoperte (la pagina non lo dice).",
+          "Risposta «No»: le carte esterne sono coperte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Ogni raggio è una pila di 2 carte: quella in cima è la carta interna, quella sotto la corrispondente esterna. Così la sostituzione è immediata e automatica.",
+    "Sconfitta quando non ci sono più mosse (la pagina non la definisce)."
+  ]
+}

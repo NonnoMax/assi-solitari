@@ -1,0 +1,156 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Pas_de_Deux_wiz",
+    "titolo": "Pas de Deux",
+    "fonte": "https://en.wikipedia.org/wiki/Pas_de_Deux_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re, da sinistra a destra.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 4 righe da 13 carte: tutto il primo mazzo (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 52 carte coperte: il secondo mazzo.\n- Altre zone: posto per la carta girata, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: solo quella uguale, per valore e seme, alla carta girata.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: la carta indicata si scambia con una qualsiasi della sua riga o della sua colonna, una volta per ogni carta girata.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sulla carta girata tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: ogni riga ha un seme in ordine dall'Asso al Re: fiori, picche, cuori e quadri dall'alto.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori posto (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: lo scambio non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "fpcq",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.08,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.0,
+        "larghezza": 0.08,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 52,
+      "posizione": {
+        "x": 0,
+        "y": 0.22,
+        "larghezza": 1,
+        "altezza": 0.78
+      },
+      "forma": {
+        "colonne": 13,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "griglia",
+      "schema": "doppio",
+      "carte": 52,
+      "scelte": "",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "scelte": "",
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scambia",
+      "da": "ogni_pila(zona)",
+      "da_zona": "griglia",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "sempre",
+      "effetto": "scambia_cima",
+      "parametro": "| indicata:pozzo,in_linea:13,volte:1"
+    },
+    {
+      "nome": "gira",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "effetto": "ricicla_tallone",
+      "parametro": "1 | azzera:scambia"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte fuori posto",
+    "asse_y": "Frequenza",
+    "risultato": "fuori_posto(griglia)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La carta girata indica la carta del tavolo con lo stesso valore e lo stesso seme: la pagina dice solo che la carta del tallone «rappresenta» l'unica carta che si può muovere.",
+    "«In orizzontale o in verticale» significa con qualsiasi carta della stessa riga o colonna, anche non adiacente.",
+    "Lo scambio è facoltativo e se ne fa al massimo uno per ogni carta girata: la pagina dice che la carta «si può» muovere.",
+    "Le carte girate si impilano nel pozzo. Per il secondo passaggio il pozzo si capovolge senza rimescolare: la pagina parla solo di una ridistribuzione.",
+    "La partita finisce al termine del secondo passaggio, oppure prima se tutte le carte sono al loro posto."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Lo scambio è facoltativo e se ne fa al massimo uno per ogni carta girata: la pagina dice che la carta «si può» muovere.",
+      "modifiche": [
+        [
+          "-v",
+          "scambia",
+          "volte"
+        ]
+      ],
+      "frasi": [
+        [
+          "Lo scambio è facoltativo e se ne fa al massimo uno per ogni carta girata: la pagina dice che la carta «si può» muovere.",
+          "Risposta «No»: si può scambiare quante volte si vuole per ogni carta girata."
+        ]
+      ]
+    }
+  ]
+}

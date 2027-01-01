@@ -1,0 +1,150 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Due_a_Due_wiz",
+    "titolo": "Due a Due",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 32, un mazzo da 52 senza le carte dal 2 al 6.\n- Ordine dei valori: conta solo che i valori siano uguali.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 pacchetti da 4 carte (32 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni pacchetto.\n- Tallone: non applicabile.\n- Altre zone: scarti, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pacchetto.\n- Eliminazioni: due carte giocabili dello stesso valore.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la carta coperta che resta in cima a un pacchetto si gira.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: con tre o quattro carte uguali il giocatore sceglie quali due eliminare.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "senza": "2,3,4,5,6"
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.0,
+        "larghezza": 0.15,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pacchetti",
+      "tipo": "colonne",
+      "etichetta": "Pacchetti",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "pacchetti",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tranne_ultima"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "elimina_coppia",
+      "da": "coppia(zona)",
+      "da_zona": "pacchetti",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "stesso_valore",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il mazzo da 32 carte non è specificato: si assume il mazzo da picchetto (Asso, 7, 8, 9, 10, J, Q, K), ottenuto dal mazzo da 52 togliendo i valori dal 2 al 6.",
+    "Il testo dice che si scoprono le carte sovrastanti ogni pacchetto: all'inizio la carta in cima a ogni pacchetto è scoperta e le altre tre sono coperte.",
+    "Con tre o quattro carte scoperte dello stesso valore la pagina non dice quali due eliminare: la scelta è del giocatore (per questo il gioco è S_).",
+    "Le carte eliminate vanno nella zona «scarti»; la pagina non dice dove stanno sul tavolo, quindi la posizione delle zone è scelta qui.",
+    "Sconfitta: nessuna coppia eliminabile con carte ancora sul tavolo (la pagina non la definisce).",
+    "Le coppie hanno lo stesso valore, di qualsiasi seme."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il testo dice che si scoprono le carte sovrastanti ogni pacchetto: all'inizio la carta in cima a ogni pacchetto è scoperta e le altre tre sono coperte.",
+      "modifiche": [
+        [
+          "d",
+          "pacchetti",
+          {
+            "coperte": "nessuna"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il testo dice che si scoprono le carte sovrastanti ogni pacchetto: all'inizio la carta in cima a ogni pacchetto è scoperta e le altre tre sono coperte.",
+          "Risposta «No»: tutte le carte dei pacchetti sono scoperte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Con tre o quattro carte scoperte dello stesso valore la pagina non dice quali due eliminare: la scelta è del giocatore (per questo il gioco è S_).",
+    "Le carte eliminate vanno nella zona «scarti»; la pagina non dice dove stanno sul tavolo, quindi la posizione delle zone è scelta qui.",
+    "Le coppie hanno lo stesso valore, di qualsiasi seme.",
+    "Sconfitta: nessuna coppia eliminabile con carte ancora sul tavolo (la pagina non la definisce)."
+  ]
+}

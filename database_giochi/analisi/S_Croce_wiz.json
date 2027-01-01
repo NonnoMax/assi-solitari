@@ -1,0 +1,372 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Croce_wiz",
+    "titolo": "Croce",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: 5 posti a croce, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 35 carte coperte.\n- Altre zone: pozzo e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni posto della croce e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulla croce in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da un posto all'altro.\n- Posti vuoti: in un posto vuoto va qualsiasi carta o sequenza, anche dal pozzo o dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 40 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.7,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "croce",
+      "tipo": "colonne",
+      "etichetta": "Croce",
+      "pile": 5,
+      "disposizione": "celle:1,0;0,1;1,1;2,1;1,2",
+      "posizione": {
+        "x": 0.25,
+        "y": 0.3,
+        "larghezza": 0.5,
+        "altezza": 0.7
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "croce",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 35,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "croce_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "croce",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_base",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza_croce",
+      "da": "sequenza(zona)",
+      "da_zona": "croce",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_croce",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_croce",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "croce",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Mazzo da 40 carte (1-7, J, Q, K), versione base della pagina; la variante a 52 carte (nota anche come «Croce di Malta», con costruzione sulla croce solo per valore numerico e una sola smazzata) non è modellata.",
+    "La pagina prevede tre smazzate, ripetendo due volte il procedimento: il pozzo si ribalta senza mescolare due volte (tre passaggi del tallone in tutto), parametro n_round = 2.",
+    "Un posto vuoto della croce accetta qualsiasi carta o sequenza, da tallone, pozzo o altra pila (la pagina dice solo «colmare i vuoti»).",
+    "La pagina lascia libero il giocatore di prendere carte dal tallone o dal pozzo come preferisce (alcuni danno la priorità al tallone): le mosse sono ordinate con prima le basi, poi la croce e infine la pesca, e la strategia sceglie tra le legali.",
+    "Le carte del tallone possono andare direttamente su basi o croce prima di finire nel pozzo, come descrive la pagina.",
+    "Sulle basi non si fanno tornare carte alla croce (non previsto dalla pagina).",
+    "Il disegno originale ha le basi agli angoli, a 45° o in parallelo: qui sono semplicemente in alto, con la croce al centro.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Un posto vuoto della croce accetta qualsiasi carta o sequenza, da tallone, pozzo o altra pila (la pagina dice solo «colmare i vuoti»).",
+      "modifiche": [
+        [
+          "m",
+          "sequenza_croce",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ],
+        [
+          "m",
+          "pozzo_croce",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ],
+        [
+          "m",
+          "tallone_croce",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un posto vuoto della croce accetta qualsiasi carta o sequenza, da tallone, pozzo o altra pila (la pagina dice solo «colmare i vuoti»).",
+          "Risposta «No»: su un posto vuoto va solo un Re."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte del tallone possono andare direttamente su basi o croce prima di finire nel pozzo, come descrive la pagina.",
+      "modifiche": [
+        [
+          "-m",
+          "tallone_base"
+        ],
+        [
+          "-m",
+          "tallone_croce"
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte del tallone possono andare direttamente su basi o croce prima di finire nel pozzo, come descrive la pagina.",
+          "Risposta «No»: le carte del tallone passano dal pozzo prima di essere giocate."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Sulle basi non si fanno tornare carte alla croce (non previsto dalla pagina).",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza_croce",
+          "sequenza_croce_riporta",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sulle basi non si fanno tornare carte alla croce (non previsto dalla pagina).",
+          "Risposta «No»: le carte delle basi possono tornare sulla croce."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il disegno originale ha le basi agli angoli, a 45° o in parallelo: qui sono semplicemente in alto, con la croce al centro.",
+      "modifiche": [
+        [
+          "z",
+          "croce",
+          {
+            "disposizione": "celle:1,0;0,1;1,1;2,1;1,2"
+          }
+        ],
+        [
+          "z",
+          "basi",
+          {
+            "disposizione": "celle:0,0;2,0;2,2;0,2"
+          }
+        ],
+        [
+          "t",
+          "croce",
+          {
+            "x": 86,
+            "y": 100,
+            "w": 148,
+            "h": 250
+          }
+        ],
+        [
+          "t",
+          "basi",
+          {
+            "x": 86,
+            "y": 100,
+            "w": 148,
+            "h": 250
+          }
+        ],
+        [
+          "t",
+          "tallone",
+          {
+            "x": 12,
+            "y": 12
+          }
+        ],
+        [
+          "t",
+          "pozzo",
+          {
+            "x": 12,
+            "y": 200
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il disegno originale ha le basi agli angoli, a 45° o in parallelo: qui sono semplicemente in alto, con la croce al centro.",
+          "Risposta «No»: le basi stanno ai quattro angoli della croce."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina prevede tre smazzate, ripetendo due volte il procedimento: il pozzo si ribalta senza mescolare due volte (tre passaggi del tallone in tutto), parametro n_round = 2.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 0
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina prevede tre smazzate, ripetendo due volte il procedimento: il pozzo si ribalta senza mescolare due volte (tre passaggi del tallone in tutto), parametro n_round = 2.",
+          "Risposta «No»: una sola smazzata."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Fly_wiz",
+    "titolo": "Fly (La mosca)",
+    "fonte": "https://en.wikipedia.org/wiki/Frog_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 5 pozzi, vuoti.\n- Carte coperte: nessuna.\n- Tallone: 83 carte coperte.\n- Altre zone: riserva di 13 carte; 8 basi con gli Assi; posto per la carta girata, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima della riserva, la carta girata e la cima di ogni pozzo.\n- Eliminazioni: non applicabile.\n- Basi: 8 dall'Asso al Re, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a un pozzo qualsiasi; i pozzi e la riserva danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un pozzo vuoto va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: i semi non contano, quindi il programma usa solo carte di cuori.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 8,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "mano",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.26,
+        "y": 0.0,
+        "larghezza": 0.74,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva (Mosca)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzi",
+      "tipo": "colonne",
+      "etichetta": "Pozzi",
+      "pile": 5,
+      "posizione": {
+        "x": 0.26,
+        "y": 0.28,
+        "larghezza": 0.74,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 83,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mano_base",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mano_pozzo",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pozzi",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "mano",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,mano,riserva,pozzi)"
+  },
+  "assunzioni": [
+    "La pagina dice solo che Fly si gioca come Frog, ma con gli Assi tolti e messi sulle basi prima di cominciare: tutte le altre regole sono quelle di Frog.",
+    "Si tolgono tutti gli 8 Assi dei due mazzi, quindi le basi sono 8, la riserva ha 13 carte e il tallone 83.",
+    "Le basi si costruiscono senza badare al seme (come in Frog): per rappresentarlo il mazzo è composto da 8 serie di soli cuori.",
+    "La carta girata dal tallone va subito su una base o in un pozzo, prima di girarne un'altra; sta intanto nella pila «Carta girata». Nel frattempo si possono giocare sulle basi anche le carte della riserva e dei pozzi.",
+    "Un pozzo vuoto accetta la carta girata, ma la riserva non alimenta i pozzi: le sue carte vanno solo sulle basi.",
+    "La vittoria si ha quando tallone, carta girata, riserva e pozzi sono vuoti; le carte sulle basi non contano nel risultato."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Un pozzo vuoto accetta la carta girata, ma la riserva non alimenta i pozzi: le sue carte vanno solo sulle basi.",
+      "modifiche": [
+        [
+          "cp",
+          "mano_pozzo",
+          "mano_pozzo_riserva_pozzo",
+          {
+            "da": "cima(zona)",
+            "da_zona": "riserva",
+            "condizione": "zona_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un pozzo vuoto accetta la carta girata, ma la riserva non alimenta i pozzi: le sue carte vanno solo sulle basi.",
+          "Risposta «No»: anche la riserva può alimentare i pozzi vuoti."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina dice solo che Fly si gioca come Frog, ma con gli Assi tolti e messi sulle basi prima di cominciare: tutte le altre regole sono quelle di Frog.",
+    "La vittoria si ha quando tallone, carta girata, riserva e pozzi sono vuoti; le carte sulle basi non contano nel risultato.",
+    "Le basi si costruiscono senza badare al seme (come in Frog): per rappresentarlo il mazzo è composto da 8 serie di soli cuori.",
+    "Si tolgono tutti gli 8 Assi dei due mazzi, quindi le basi sono 8, la riserva ha 13 carte e il tallone 83."
+  ]
+}

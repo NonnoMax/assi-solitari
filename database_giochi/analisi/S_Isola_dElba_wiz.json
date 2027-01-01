@@ -1,0 +1,215 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Isola_dElba_wiz",
+    "titolo": "Isola d'Elba",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ribaltamenti del tallone, da 0 a 99 (2).\n\n2. Preparazione del tavolo\n- Tavolo: 12 caselle da una carta attorno alle basi, numerate in senso orario.\n- Carte coperte: nessuna.\n- Tallone: 84 carte coperte.\n- Altre zone: 8 basi: un Re e un Asso per seme.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni casella.\n- Eliminazioni: non applicabile.\n- Basi: sugli Assi si sale, sui Re si scende, dello stesso seme.\n- Spostamenti: sulle caselle in salita o in discesa, dello stesso seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono solo con le ricariche.\n- Uso del tallone: quando non ci sono altre mosse si dà una carta a ogni casella.\n- Giri del tallone: tre: le caselle si raccolgono due volte, senza mescolare.\n- Regole particolari: le caselle da 1 a 4 danno carte solo ai Re, quelle da 7 a 10 solo agli Assi, le altre a entrambi; la prima raccolta segue l'ordine delle caselle, nella seconda l'ordine si sceglie.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; con più di 4 caselle piene il programma prova solo gli ordini che partono da una casella qualsiasi e girano in un verso o nell'altro.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi_desc",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei Re (scendono)",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.28,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_asc",
+      "tipo": "basi_seme",
+      "etichetta": "Basi degli Assi (salgono)",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.52,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "pile",
+      "tipo": "cornice",
+      "etichetta": "Pile",
+      "pile": 12,
+      "lati": "alto:4,destra:2,basso:4,sinistra:2",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.02,
+        "larghezza": 0.82,
+        "altezza": 0.96
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0,
+        "y": 0,
+        "larghezza": 0.08,
+        "altezza": 0.08
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_desc",
+      "schema": "re",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_asc",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "pile",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 84,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "su_asso",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asc",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| posti:5+6+7+8+9+10+11+12",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_desc",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| posti:1+2+3+4+5+6+11+12",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tra_pile",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "costruzione",
+      "parametro": "su_o_giu,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ricarica",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raccogli",
+      "da": "tutta(zona)",
+      "da_zona": "pile",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "ordine_libero:2,giri:2 | vuote:tallone",
+      "effetto": "capovolgi"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si muove una carta alla volta.",
+    "Con più di 4 caselle piene il programma prova solo gli ordini che partono da una casella qualsiasi e girano in un verso o nell'altro."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si muove una carta alla volta.",
+      "modifiche": [
+        [
+          "m",
+          "tra_pile",
+          {
+            "da": "sequenza(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si muove una carta alla volta.",
+          "Risposta «No»: si spostano anche intere sequenze ordinate."
+        ]
+      ]
+    }
+  ]
+}

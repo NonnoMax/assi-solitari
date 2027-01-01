@@ -1,0 +1,277 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Grandfathers_Patience_wiz",
+    "titolo": "Grandfather's Patience",
+    "fonte": "https://www.solavant.com/solitaire/grandfathers_patience.php",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ridistribuzioni (1).\n\n2. Preparazione del tavolo\n- Tavolo: 20 pile da una carta (20 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 84 carte coperte.\n- Altre zone: pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle delle pile e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: la cima del pozzo va su una pila qualsiasi, fino a 2 carte per pila; le pile danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: una pila vuota si riempie subito dal tallone o, se è finito, con la cima del pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ridistribuzioni» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 1,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.05,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.17,
+        "y": 0.05,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi in salita",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.3,
+        "y": 0,
+        "larghezza": 0.33,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi in discesa",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.66,
+        "y": 0,
+        "larghezza": 0.33,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tableau",
+      "tipo": "colonne",
+      "etichetta": "Tableau",
+      "pile": 20,
+      "posizione": {
+        "x": 0,
+        "y": 0.26,
+        "larghezza": 1,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tableau",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 84
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tableau_basi_su",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme"
+    },
+    {
+      "nome": "tableau_apre_basi_su",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "tableau_basi_giu",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "tableau_apre_basi_giu",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "K",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "pozzo_basi_su",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme"
+    },
+    {
+      "nome": "pozzo_apre_basi_su",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "pozzo_basi_giu",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "pozzo_apre_basi_giu",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "base_unica",
+      "effetto": "nessuno",
+      "parametro": "K",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "riempi_vuoto_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "zona_vuota",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_vuoto_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "zona_vuota",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "pozzo_tableau",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "| max:2"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "effetto": "ricicla_tallone_n",
+      "parametro": "1"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le basi partono vuote: si aprono con un Asso o un Re, uno per seme in ciascuna fila."
+  ],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": []
+}

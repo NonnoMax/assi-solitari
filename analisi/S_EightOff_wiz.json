@@ -1,0 +1,190 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_EightOff_wiz",
+    "titolo": "Eight Off",
+    "fonte": "https://www.solitalian.it/eight-off",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 colonne da 6 carte (48 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 8 celle libere, 4 con una carta; 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e l'ultima di ogni cella.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa per seme.\n- Gruppi di carte: sequenze ordinate, al massimo tante carte quante sono le celle vuote più una.\n- Posti vuoti: in una colonna vuota va solo un Re, o una sequenza che comincia con un Re; in una cella vuota qualsiasi carta, dalle colonne.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "celle",
+      "tipo": "griglia",
+      "etichetta": "Celle libere",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.55,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.7,
+        "y": 0.0,
+        "larghezza": 0.3,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.5700000000000001,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 6,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "celle",
+      "schema": "a_giro",
+      "carte": 4,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "effetto": "nessuno",
+      "parametro": "",
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota"
+    },
+    {
+      "effetto": "nessuno",
+      "parametro": "",
+      "nome": "cella_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota"
+    },
+    {
+      "effetto": "nessuno",
+      "parametro": "libere(celle)",
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota"
+    },
+    {
+      "effetto": "nessuno",
+      "parametro": "",
+      "nome": "cella_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota"
+    },
+    {
+      "effetto": "nessuno",
+      "parametro": "",
+      "nome": "colonna_cella",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "zona_vuota"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le 4 carte iniziali nelle celle sono le ultime del mazzo, scoperte, nelle prime 4 celle (la pagina non dice quali né se sono visibili).",
+    "Colonna vuota: un Re o una sequenza che inizia con un Re (testo principale; le istruzioni rapide dicono solo un Re).",
+    "Carte spostate insieme: celle libere + 1 (testo principale; le istruzioni rapide contano anche le pile vuote).",
+    "Una carta delle colonne può andare in una cella libera (la pagina non lo dice in modo esplicito).",
+    "Sconfitta: nessuna mossa che porti a una posizione nuova (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": []
+}

@@ -1,0 +1,125 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Maze_wiz",
+    "titolo": "Maze",
+    "fonte": "https://en.wikipedia.org/wiki/Maze_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso alla Donna; i Re si tolgono.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 6 righe da 9 posti, con 52 carte e 2 posti vuoti alla fine delle prime due righe.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: Re scartati, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle che possono andare in un vuoto.\n- Eliminazioni: i 4 Re, tolti all'inizio per aprire altri vuoti.\n- Basi: non applicabile.\n- Spostamenti: in un vuoto va la carta dello stesso seme che segue quella alla sua sinistra o che precede quella alla sua destra.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: a destra di una Donna va anche un Asso qualsiasi.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: le righe si leggono di seguito, e dopo l'ultimo posto si torna al primo.\n\n4. Condizione di vittoria\n- Vittoria: le 48 carte formano 4 sequenze per seme, dall'Asso alla Donna, una dopo l'altra.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte fuori dalle sequenze (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Labirinto",
+      "pile": 54,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.86,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 9,
+        "righe": 6
+      }
+    },
+    {
+      "nome": "re_scartati",
+      "tipo": "scarti",
+      "etichetta": "Re scartati",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "griglia",
+      "schema": "a_giro",
+      "carte": 52,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarta_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "griglia",
+      "a": "fuori_gioco",
+      "a_zona": "re_scartati",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_vuoto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "griglia",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "zona_vuota",
+      "parametro": "| labirinto",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "fuori_labirinto(griglia)"
+  },
+  "assunzioni": [
+    "I due posti mancanti nelle prime due righe sono considerati l'ultimo di ciascuna riga: la pagina non dice dove stanno. Nella distribuzione del wizard le 52 carte riempiono invece i primi 52 posti, e i due vuoti iniziali finiscono in fondo alla sesta riga.",
+    "Si sposta nel vuoto una carta presa da qualsiasi posto della griglia, che lascia un nuovo vuoto: la pagina lo lascia intendere ma non lo dice.",
+    "«A gap to the left of an Ace is not filled» è inteso così: dal lato destro l'Asso non ammette alcuna carta, ma il vuoto si può ancora riempire in base alla carta alla sua sinistra.",
+    "Un vuoto accanto a un altro vuoto si può riempire solo in base al vicino occupato; con vuoti da entrambi i lati non si può riempire.",
+    "L'ordine dei quattro semi nella disposizione finale è libero.",
+    "Sconfitta quando nessun vuoto si può riempire (la pagina non la definisce).",
+    "I due vuoti iniziali oltre a quelli dei Re sono in fondo all'ultima riga, non nelle prime due."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "I due posti mancanti nelle prime due righe sono considerati l'ultimo di ciascuna riga: la pagina non dice dove stanno. Nella distribuzione del wizard le 52 carte riempiono invece i primi 52 posti, e i due vuoti iniziali finiscono in fondo alla sesta riga.",
+    "I due vuoti iniziali oltre a quelli dei Re sono in fondo all'ultima riga, non nelle prime due.",
+    "L'ordine dei quattro semi nella disposizione finale è libero.",
+    "Sconfitta quando nessun vuoto si può riempire (la pagina non la definisce)."
+  ]
+}

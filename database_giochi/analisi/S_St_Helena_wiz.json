@@ -1,0 +1,278 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_St_Helena_wiz",
+    "titolo": "St. Helena (Sant'Elena)",
+    "fonte": "https://en.wikipedia.org/wiki/St._Helena_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 12 pile da 8 carte (96 in tutto), attorno alle basi.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sulle pile per seme, in salita o in discesa.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: nella prima distribuzione le 4 pile sopra le basi giocano solo sulle basi dei Re e le 4 sotto solo su quelle degli Assi; quando non ci sono più mosse, le pile si raccolgono in ordine e si ridistribuiscono senza mescolare, due volte.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; Asso e Re non sono vicini.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi_desc",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei Re (scendono)",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.28,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_asc",
+      "tipo": "basi_seme",
+      "etichetta": "Basi degli Assi (salgono)",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.52,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "pile",
+      "tipo": "cornice",
+      "etichetta": "Pile",
+      "pile": 12,
+      "lati": "alto:4,destra:2,basso:4,sinistra:2",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.02,
+        "larghezza": 0.82,
+        "altezza": 0.96
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0,
+        "y": 0,
+        "larghezza": 0.08,
+        "altezza": 0.08
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_desc",
+      "schema": "re",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_asc",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "pile",
+      "schema": "a_giro",
+      "carte": 96,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pila_base_asc",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asc",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| posti:5+6+7+8+9+10+11+12, finche:ridistribuisci",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pila_base_desc",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_desc",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| posti:1+2+3+4+5+6+11+12, finche:ridistribuisci",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pila_pila",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "ordine,inverso,giri:2",
+      "effetto": "ridistribuisci"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Posti vuoti: la pagina riporta due versioni (qualsiasi carta può occupare un posto vuoto, oppure il posto non si riempie). Si è scelto di non riempirlo.",
+    "Numero di ridistribuzioni: la pagina non lo dice in modo esplicito, ma nomina una seconda ridistribuzione. Si è deciso per due, cioè tre distribuzioni in tutto.",
+    "La costruzione sulle pile può cambiare direzione nella stessa pila (su e giù): la pagina dice solo «up or down by suit».",
+    "Le carte sulle basi non si spostano più, né verso le pile né tra le basi: la pagina non prevede queste mosse.",
+    "Tutte le carte delle pile sono scoperte: la pagina non parla di carte coperte.",
+    "La ridistribuzione si fa solo quando non ci sono altre mosse, comprese quelle tra le pile.",
+    "Approssimazione: le restrizioni della prima distribuzione non sono applicate, quindi ogni pila può giocare su qualsiasi base fin dall'inizio. Così la seconda e la terza distribuzione restano corrette, ma la prima è più permissiva del gioco vero.",
+    "Approssimazione: a ogni ridistribuzione le carte vengono mescolate, mentre nel gioco vero si raccolgono in ordine inverso e non si mescolano."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non si spostano più, né verso le pile né tra le basi: la pagina non prevede queste mosse.",
+      "modifiche": [
+        [
+          "cp",
+          "pila_pila",
+          "riporta_basi_asc",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_asc",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi_asc",
+          "riporta_basi_desc",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_desc",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non si spostano più, né verso le pile né tra le basi: la pagina non prevede queste mosse.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Posti vuoti: la pagina riporta due versioni (qualsiasi carta può occupare un posto vuoto, oppure il posto non si riempie). Si è scelto di non riempirlo.",
+      "modifiche": [
+        [
+          "cp",
+          "pila_pila",
+          "pila_pila_vuoto",
+          {
+            "condizione": "zona_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Posti vuoti: la pagina riporta due versioni (qualsiasi carta può occupare un posto vuoto, oppure il posto non si riempie). Si è scelto di non riempirlo.",
+          "Risposta «No»: un posto vuoto accetta qualsiasi carta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La costruzione sulle pile può cambiare direzione nella stessa pila (su e giù): la pagina dice solo «up or down by suit».",
+      "modifiche": [
+        [
+          "+v",
+          "pila_pila",
+          "verso_fisso"
+        ]
+      ],
+      "frasi": [
+        [
+          "La costruzione sulle pile può cambiare direzione nella stessa pila (su e giù): la pagina dice solo «up or down by suit».",
+          "Risposta «No»: su una pila il verso di costruzione, una volta preso, non si cambia."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Numero di ridistribuzioni: la pagina non lo dice in modo esplicito, ma nomina una seconda ridistribuzione. Si è deciso per due, cioè tre distribuzioni in tutto.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Numero di ridistribuzioni: la pagina non lo dice in modo esplicito, ma nomina una seconda ridistribuzione. Si è deciso per due, cioè tre distribuzioni in tutto.",
+          "Risposta «No»: una sola ridistribuzione."
+        ]
+      ]
+    }
+  ]
+}

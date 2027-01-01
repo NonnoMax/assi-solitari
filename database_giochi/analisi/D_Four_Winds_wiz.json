@@ -1,0 +1,351 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Four_Winds_wiz",
+    "titolo": "Four Winds",
+    "fonte": "https://en.wikipedia.org/wiki/Carpet_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 16 posti da una carta, in quattro gruppi da 4 attorno alle basi: Nord, Ovest, Est e Sud.\n- Carte coperte: nessuna.\n- Tallone: 32 carte coperte.\n- Altre zone: 4 basi con gli Assi; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle dei 16 posti e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui 16 posti non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono con la cima del pozzo.\n- Uso del tallone: quando non ci sono altre mosse si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa possibile.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: prima le carte vanno sulle basi, poi si riempiono i posti vuoti, infine si pesca.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.38,
+        "y": 0.35,
+        "larghezza": 0.24,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "nord",
+      "tipo": "griglia",
+      "etichetta": "Nord",
+      "pile": 4,
+      "posizione": {
+        "x": 0.38,
+        "y": 0.0,
+        "larghezza": 0.24,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "ovest",
+      "tipo": "griglia",
+      "etichetta": "Ovest",
+      "pile": 4,
+      "posizione": {
+        "x": 0.08,
+        "y": 0.35,
+        "larghezza": 0.24,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "est",
+      "tipo": "griglia",
+      "etichetta": "Est",
+      "pile": 4,
+      "posizione": {
+        "x": 0.68,
+        "y": 0.35,
+        "larghezza": 0.24,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "sud",
+      "tipo": "griglia",
+      "etichetta": "Sud",
+      "pile": 4,
+      "posizione": {
+        "x": 0.38,
+        "y": 0.7,
+        "larghezza": 0.24,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.13,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "nord",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "ovest",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "est",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "sud",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 32,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "nord_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "nord",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ovest_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "ovest",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "est_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "est",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sud_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "sud",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_nord",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "nord",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_ovest",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ovest",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_est",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "est",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_sud",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "sud",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice solo che Four Winds è nello stile di Carpet e ha 16 pile di tableau a forma dei quattro punti cardinali (affermazione senza fonte): mazzo, basi, mosse, tallone e fine partita sono presi dalle regole di Carpet.",
+    "Un solo mazzo da 52 carte, con i 4 Assi messi sulle basi all'inizio, come nel Carpet principale.",
+    "Ognuna delle 16 pile riceve una sola carta scoperta e funziona come un posto del tappeto: non vi si costruisce sopra. Restano 32 carte nel tallone.",
+    "Le 16 pile sono divise in quattro gruppi da 4 (Nord, Ovest, Est, Sud), disegnati come blocchi 2×2 attorno alle basi: la pagina non descrive la forma nel dettaglio.",
+    "I posti vuoti accettano qualsiasi carta dal pozzo, in qualunque gruppo, e si riempiono appena possibile. Se il pozzo è vuoto, la carta del tallone passa prima dal pozzo.",
+    "Le carte non si spostano da un posto all'altro e non tornano dalle basi.",
+    "Il tallone si usa una volta sola.",
+    "Gioco trattato come deterministico: prima le mosse verso le basi, poi il riempimento dei posti (Nord, Ovest, Est, Sud), infine la pesca."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Gioco trattato come deterministico: prima le mosse verso le basi, poi il riempimento dei posti (Nord, Ovest, Est, Sud), infine la pesca.",
+    "La pagina dice solo che Four Winds è nello stile di Carpet e ha 16 pile di tableau a forma dei quattro punti cardinali (affermazione senza fonte): mazzo, basi, mosse, tallone e fine partita sono presi dalle regole di Carpet.",
+    "Le 16 pile sono divise in quattro gruppi da 4 (Nord, Ovest, Est, Sud), disegnati come blocchi 2×2 attorno alle basi: la pagina non descrive la forma nel dettaglio.",
+    "Un solo mazzo da 52 carte, con i 4 Assi messi sulle basi all'inizio, come nel Carpet principale."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Il tallone si usa una volta sola.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tallone si usa una volta sola.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte non si spostano da un posto all'altro e non tornano dalle basi.",
+      "modifiche": [
+        [
+          "cp",
+          "pozzo_nord",
+          "pozzo_nord_riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non si spostano da un posto all'altro e non tornano dalle basi.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_British_Constitution_wiz",
+    "titolo": "British Constitution",
+    "fonte": "https://en.wikipedia.org/wiki/British_Constitution_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 88, due mazzi da 52 senza le Donne e i Re.\n- Ordine dei valori: dall'Asso (basso) al Fante.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 righe da 8 posti, una carta ciascuno (32 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 48 carte coperte.\n- Altre zone: 8 basi con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: sulle basi solo l'ultima di ogni posto della riga 1.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Fante, solo dalla riga 1; le carte non tornano indietro.\n- Spostamenti: nella riga 1 in discesa a colori alterni, dalla riga 1 e dalla riga 2.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito: quelli delle righe 1, 2 e 3 con una carta qualsiasi della riga sotto, quelli della riga 4 dal tallone.\n- Uso del tallone: serve solo a riempire i posti vuoti della riga 4.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 88 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; se la riga sotto è vuota il posto resta vuoto.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false,
+    "senza": "Q,K"
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi_a",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (primo mazzo)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.42,
+        "altezza": 0.17
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_b",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (secondo mazzo)",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.42,
+        "altezza": 0.17
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.89,
+        "y": 0.0,
+        "larghezza": 0.11,
+        "altezza": 0.17
+      }
+    },
+    {
+      "nome": "riga1",
+      "tipo": "colonne",
+      "etichetta": "Riga 1 (Consiglio privato)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.2,
+        "larghezza": 1.0,
+        "altezza": 0.29
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riga2",
+      "tipo": "griglia",
+      "etichetta": "Riga 2",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.5,
+        "larghezza": 1.0,
+        "altezza": 0.16
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riga3",
+      "tipo": "griglia",
+      "etichetta": "Riga 3",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.67,
+        "larghezza": 1.0,
+        "altezza": 0.16
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riga4",
+      "tipo": "griglia",
+      "etichetta": "Riga 4 (Popolo)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.84,
+        "larghezza": 1.0,
+        "altezza": 0.16
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_a",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_b",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riga1",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riga2",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riga3",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riga4",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 48,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_riga1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga2",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga1",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_riga2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga3",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga2",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_riga3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga4",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga3",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riempi_riga4",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga4",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "riga1_base_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riga1_base_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga1",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riga2_riga1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga2",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga1",
+      "condizione": "colore_alterno_scende",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riga1_riga1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga1",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga1",
+      "condizione": "colore_alterno_scende",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si seguono le regole principali della pagina (Morehead e Mott-Smith), non la variante di Lady Cadogan, in cui ogni riga riceve carte solo dalla riga sotto e la riga 4 da un pozzo.",
+    "Approssimazione: Donne e Re restano nel mazzo e le basi salgono fino al Re (104 carte, tallone di 64), perché il formato non permette di toglierli. Nel gioco vero il mazzo ha 88 carte, il tallone 48 e le basi finiscono al Fante.",
+    "Il riempimento dei posti vuoti è obbligatorio e si fa subito, prima di ogni altra mossa.",
+    "Una pila della riga 1 lascia un posto vuoto solo quando perde la sua ultima carta; quelle sotto restano al loro posto.",
+    "Se la riga sotto non ha più carte, il posto resta vuoto e non vi si possono spostare altre carte.",
+    "Le carte già sulle basi non tornano sul tavolo (la pagina non lo prevede)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte già sulle basi non tornano sul tavolo (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "riga1_riga1",
+          "riporta_basi_a",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_a",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi_a",
+          "riporta_basi_b",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_b",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non tornano sul tavolo (la pagina non lo prevede).",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il riempimento dei posti vuoti è obbligatorio e si fa subito, prima di ogni altra mossa.",
+      "modifiche": [
+        [
+          "m",
+          "riempi_riga1",
+          {
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "m",
+          "riempi_riga2",
+          {
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "m",
+          "riempi_riga3",
+          {
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "m",
+          "riempi_riga4",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento dei posti vuoti è obbligatorio e si fa subito, prima di ogni altra mossa.",
+          "Risposta «No»: riempire i posti vuoti è facoltativo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Se la riga sotto non ha più carte, il posto resta vuoto e non vi si possono spostare altre carte.",
+    "Si seguono le regole principali della pagina (Morehead e Mott-Smith), non la variante di Lady Cadogan, in cui ogni riga riceve carte solo dalla riga sotto e la riga 4 da un pozzo.",
+    "Una pila della riga 1 lascia un posto vuoto solo quando perde la sua ultima carta; quelle sotto restano al loro posto."
+  ]
+}

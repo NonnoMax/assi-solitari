@@ -1,0 +1,176 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Birthday_wiz",
+    "titolo": "Birthday (Il compleanno)",
+    "fonte": "https://en.wikipedia.org/wiki/Birthday_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (sì); Ridistribuzioni (3).\n\n2. Preparazione del tavolo\n- Tavolo: non applicabile.\n- Carte coperte: nessuna.\n- Tallone: 48 carte coperte.\n- Altre zone: 4 basi, una per seme, ciascuna con una carta presa a caso; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dalla carta di partenza in salita fino a 13 carte; dopo il Re viene l'Asso.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; la cima va sulla base del suo seme appena può.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ridistribuzioni» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa possibile.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: una carta che può andare sulla base ci va sempre.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 3,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.297,
+        "y": 0.048,
+        "larghezza": 0.598,
+        "altezza": 0.348
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.047,
+        "y": 0.548,
+        "larghezza": 0.135,
+        "altezza": 0.298
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.22,
+        "y": 0.548,
+        "larghezza": 0.135,
+        "altezza": 0.298
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.047,
+        "y": 0.048,
+        "larghezza": 0.135,
+        "altezza": 0.118
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "coperte": "nessuna",
+      "scelte": "a_caso:c,a_caso:q,a_caso:f,a_caso:p"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 48,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,massimo:13",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "mescola",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": "0",
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le basi salgono in modo circolare (dopo il Re l'Asso), ognuna per 13 carte: la pagina dice solo «in ordine crescente».",
+    "La carta di partenza di ogni seme è scelta a caso tra tutte le carte del seme (la pagina la dà dalle cifre di un numero): ogni base fa il giro completo, quindi la probabilità di vittoria non dipende dal valore di partenza.",
+    "A fine giro il pozzo si rimescola e diventa il nuovo tallone, per 3 volte (4 giri in tutto).",
+    "Una carta che può andare sulla base ci va sempre: non c'è alcun vantaggio a lasciarla nel pozzo, quindi il gioco è trattato come senza scelte. La carta girata passa dal pozzo prima di andare sulla base."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "A fine giro il pozzo si rimescola e diventa il nuovo tallone, per 3 volte (4 giri in tutto).",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "A fine giro il pozzo si rimescola e diventa il nuovo tallone, per 3 volte (4 giri in tutto).",
+          "Risposta «No»: il pozzo si riusa senza rimescolare."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La carta di partenza di ogni seme è scelta a caso tra tutte le carte del seme (la pagina la dà dalle cifre di un numero): ogni base fa il giro completo, quindi la probabilità di vittoria non dipende dal valore di partenza.",
+    "Una carta che può andare sulla base ci va sempre: non c'è alcun vantaggio a lasciarla nel pozzo, quindi il gioco è trattato come senza scelte. La carta girata passa dal pozzo prima di andare sulla base."
+  ]
+}

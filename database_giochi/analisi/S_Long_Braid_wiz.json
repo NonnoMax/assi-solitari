@@ -1,0 +1,350 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Long_Braid_wiz",
+    "titolo": "Long Braid (Treccia lunga)",
+    "fonte": "https://en.wikipedia.org/wiki/Herring-Bone_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: treccia di 24 carte.\n- Carte coperte: nessuna.\n- Tallone: 79 carte coperte.\n- Altre zone: 8 basi, la prima con una carta che dà il valore di partenza a tutte; 12 celle libere e pozzo, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima della treccia, quelle delle celle e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: l'ultima della treccia e la cima del pozzo vanno in una cella vuota.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: una cella vuota tiene una carta sola; riempirla non è obbligatorio.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: se l'ultima della treccia può andare su una base, ci va subito.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi_a",
+      "tipo": "basi_seme",
+      "etichetta": "Basi di sinistra",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.11,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "celle",
+      "tipo": "griglia",
+      "etichetta": "Celle libere",
+      "pile": 12,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.46,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 3
+      }
+    },
+    {
+      "nome": "treccia",
+      "tipo": "pila",
+      "etichetta": "Treccia",
+      "disposizione": "serpente",
+      "posizione": {
+        "x": 0.63,
+        "y": 0.0,
+        "larghezza": 0.22,
+        "altezza": 0.75
+      }
+    },
+    {
+      "nome": "basi_b",
+      "tipo": "basi_seme",
+      "etichetta": "Basi di destra",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.11,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.25,
+        "y": 0.78,
+        "larghezza": 0.11,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarto",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.39,
+        "y": 0.78,
+        "larghezza": 0.11,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.65,
+        "y": 0.8,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "treccia",
+      "schema": "n_carte",
+      "carte": 24,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_a",
+      "schema": "prima_carta",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 79,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "treccia_base_a",
+      "da": "cima(zona)",
+      "da_zona": "treccia",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "treccia_base_b",
+      "da": "cima(zona)",
+      "da_zona": "treccia",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "cella_base_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "cella_base_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_a",
+      "da": "pozzo",
+      "da_zona": "scarto",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_b",
+      "da": "pozzo",
+      "da_zona": "scarto",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "treccia_cella",
+      "da": "cima(zona)",
+      "da_zona": "treccia",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_cella",
+      "da": "pozzo",
+      "da_zona": "scarto",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "scarto",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Celle libere: 12, sei per lato. La pagina dice «six free cells to the left and to the right of the bone», che si potrebbe leggere anche come sei in tutto. Nella variante Long Braid la treccia può andare in tutte, quindi le quattro collegate alla treccia non si distinguono dalle altre.",
+    "Le celle libere partono vuote: la pagina non dice di distribuirvi carte.",
+    "Basi: la pagina dice solo che sono otto e «wrap-around». Come nella versione classica, la prima carta dopo la treccia fissa il valore di partenza di tutte le basi, che salgono per seme in modo circolare. La scelta di costruire in discesa, ammessa in alcune versioni, non è prevista.",
+    "Tallone: si gira una carta alla volta nel pozzo, con due ribaltamenti (tre giri in tutto), come nella versione classica; la pagina nomina solo il pozzo.",
+    "L'ultima carta della treccia va in una cella solo se non può andare su una base, come dice la pagina: per questo la mossa dalla treccia alla base è obbligatoria appena possibile, anche prima delle altre mosse.",
+    "Una cella vuota non va riempita per forza dalla treccia: lo spostamento è facoltativo.",
+    "Dalle celle le carte vanno solo sulle basi; le carte sulle basi non si spostano più."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "L'ultima carta della treccia va in una cella solo se non può andare su una base, come dice la pagina: per questo la mossa dalla treccia alla base è obbligatoria appena possibile, anche prima delle altre mosse.",
+      "modifiche": [
+        [
+          "q",
+          "treccia_base_a",
+          "scelta"
+        ],
+        [
+          "q",
+          "treccia_base_b",
+          "scelta"
+        ]
+      ],
+      "frasi": [
+        [
+          "L'ultima carta della treccia va in una cella solo se non può andare su una base, come dice la pagina: per questo la mossa dalla treccia alla base è obbligatoria appena possibile, anche prima delle altre mosse.",
+          "Risposta «No»: mandare la treccia sulle basi è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Dalle celle le carte vanno solo sulle basi; le carte sulle basi non si spostano più.",
+      "modifiche": [
+        [
+          "cp",
+          "treccia_cella",
+          "treccia_cella_riporta_basi_a",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_a",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ],
+        [
+          "cp",
+          "treccia_cella",
+          "treccia_cella_riporta_basi_b",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_b",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Dalle celle le carte vanno solo sulle basi; le carte sulle basi non si spostano più.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Tallone: si gira una carta alla volta nel pozzo, con due ribaltamenti (tre giri in tutto), come nella versione classica; la pagina nomina solo il pozzo.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Tallone: si gira una carta alla volta nel pozzo, con due ribaltamenti (tre giri in tutto), come nella versione classica; la pagina nomina solo il pozzo.",
+          "Risposta «No»: un solo ribaltamento (due passaggi in tutto)."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Strigoli_wiz",
+    "titolo": "Strigoli (versione wizard)",
+    "fonte": "giochi/D_Strigoli.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40 o 52, un mazzo.\n- Ordine dei valori: dall'Asso alla Donna, un posto per valore; i Re non hanno un posto.\n- Opzioni: Tipo mazzo (40 carte).\n\n2. Preparazione del tavolo\n- Tavolo: 4 righe, una per seme, con un posto per valore: 36 carte con il mazzo da 40, 48 con quello da 52.\n- Carte coperte: tutte.\n- Tallone: 4 carte coperte.\n- Altre zone: posto per la carta in mano e per i Re, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta in mano.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: la carta in mano va scoperta al suo posto e si prende in mano quella che c'era.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si pesca una carta all'inizio e dopo ogni Re.\n- Giri del tallone: non applicabile.\n- Regole particolari: un Re in mano si scarta in fondo alla riga del suo seme.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono al loro posto.\n- Sconfitta: esce il quarto Re, o finisce il tallone, prima che le righe siano a posto.\n- Risultato: posti con una carta sbagliata (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie; una carta già al suo posto alla distribuzione conta come sistemata.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40|52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Righe dei semi",
+      "pile": 36,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.9,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 9,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.78,
+        "larghezza": 0.08,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "mano",
+      "tipo": "pila",
+      "etichetta": "In mano",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.78,
+        "larghezza": 0.08,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "kappa",
+      "tipo": "basi_seme",
+      "etichetta": "Re",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.7
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "griglia",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 4,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "base_del_seme(zona)",
+      "a_zona": "kappa",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "automatica"
+    },
+    {
+      "nome": "posto",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "griglia",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "scambia_cima"
+    },
+    {
+      "nome": "pesca",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "mano",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte coperte",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "fuori_posto(griglia)"
+  },
+  "assunzioni": [
+    "Mazzo a scelta come nell'originale (predefinito 40 carte): la griglia ha una pila per posto, 4 righe da 9 con 40 carte e da 12 con 52.",
+    "Le carte già al loro posto alla distribuzione contano come scoperte, come nell'originale: il risultato conta i posti con una carta fuori posto.",
+    "I Re scartati si posano in fondo alla riga del loro seme (zona «kappa» di tipo basi_seme, una per seme): non cambia il risultato, serve solo a vederli sul tavolo.",
+    "Mossa obbligata: un Re pescato va da solo al suo posto in fondo alla riga (effetto «automatica»). Nella partita a mano le altre mosse si possono fare in qualsiasi ordine purché non cambino l'esito del gioco deterministico."
+  ],
+  "regole_non_esprimibili": []
+}

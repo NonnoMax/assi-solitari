@@ -1,0 +1,174 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Fourteens_wiz",
+    "titolo": "Fourteens (variante di Monte Carlo)",
+    "fonte": "https://en.wikipedia.org/wiki/Monte_Carlo_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo che i valori siano uguali.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 25 posti in quadrato 5×5, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 27 carte coperte.\n- Altre zone: coppie eliminate, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo.\n- Eliminazioni: due carte dello stesso valore nella stessa riga o nella stessa colonna, anche non vicine.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si chiudono quando il giocatore compatta il quadrato.\n- Uso del tallone: quando si compatta, le carte scorrono verso l'inizio in ordine di lettura e il tallone riempie i posti rimasti in fondo.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si può compattare anche quando restano coppie da eliminare.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.02,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Griglia",
+      "pile": 25,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.02,
+        "larghezza": 0.6,
+        "altezza": 0.96
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 5
+      }
+    },
+    {
+      "nome": "eliminate",
+      "tipo": "scarti",
+      "etichetta": "Coppie eliminate",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.02,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.25,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "griglia",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 27,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "coppia",
+      "da": "coppia(zona)",
+      "da_zona": "griglia",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "stesso_valore",
+      "operatore": "e",
+      "condizione2": "stessa_riga_o_colonna",
+      "parametro": "colonne:5",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "compatta",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "sempre",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "compatta"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le coppie sono di carte dello stesso valore, nonostante il nome «Fourteens»: la pagina dice che rispetto a Monte Carlo cambia solo la posizione (stessa riga o colonna invece che adiacenti), e che Aces Square abbina per seme «invece che per valore». La somma 14 è attribuita a un'altra variante, «Monte Carlo Fourteens».",
+    "Nella stessa riga o colonna le due carte possono essere anche non vicine; le diagonali non valgono.",
+    "Preparazione, compattamento e riempimento sono quelli di Monte Carlo (griglia 5×5, non la versione meno comune 5×4).",
+    "Il compattamento segue l'ordine di lettura: le carte scorrono a sinistra e passano alla riga superiore quando c'è posto.",
+    "Il compattamento si può fare anche quando restano coppie eliminabili («alcune o tutte»); il giocatore sceglie quando farlo.",
+    "A tallone esaurito le carte rimaste continuano a compattarsi: la pagina non lo precisa, ma il processo si ripete finché si possono eliminare coppie.",
+    "Sconfitta: restano carte e non è possibile alcuna mossa."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il compattamento si può fare anche quando restano coppie eliminabili («alcune o tutte»); il giocatore sceglie quando farlo.",
+      "modifiche": [
+        [
+          "q",
+          "compatta",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il compattamento si può fare anche quando restano coppie eliminabili («alcune o tutte»); il giocatore sceglie quando farlo.",
+          "Risposta «No»: si compatta solo quando non restano coppie."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: restano carte e non è possibile alcuna mossa."
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Blockade_wiz",
+    "titolo": "Blockade",
+    "fonte": "https://en.wikipedia.org/wiki/Blockade_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 pile da una carta (12 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 92 carte coperte.\n- Altre zone: 8 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle pile in discesa per seme.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una pila all'altra.\n- Posti vuoti: finché c'è il tallone, una pila vuota si riempie subito con la sua prima carta; poi ci va qualsiasi carta o sequenza.\n- Uso del tallone: si dà una carta scoperta a ogni pila, anche se è vuota.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si può distribuire in qualsiasi momento; nell'ultima distribuzione le carte possono non bastare per tutte le pile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.08,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi1",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (prima serie)",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi2",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (seconda serie)",
+      "posizione": {
+        "x": 0.58,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Pile",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.26,
+        "larghezza": 1.0,
+        "altezza": 0.74
+      },
+      "forma": {
+        "colonne": 12,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 92,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_vuota",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le 12 carte iniziali sono scoperte e anche quelle distribuite dopo: la pagina non lo dice, ma è la norma nei giochi di questo tipo.",
+    "Le basi sono 8, due per seme: la pagina dice solo che salgono per seme dall'Asso e che devono ricevere tutte le 104 carte.",
+    "Un gruppo di carte si sposta solo se è una sequenza decrescente dello stesso seme, intera o in parte, senza limite di lunghezza: la pagina parla solo di «gruppi di carte».",
+    "La distribuzione dal tallone si può fare in qualsiasi momento ma ha la priorità più bassa: la pagina la prevede quando le altre mosse sono esaurite.",
+    "All'ultima distribuzione restano 8 carte per 12 pile (92 carte, meno quelle usate per riempire i vuoti, possono non bastare per un giro intero): si distribuiscono sulle prime pile finché ce ne sono.",
+    "Le carte sulle basi non tornano sulle pile: la pagina non lo prevede.",
+    "Sconfitta quando non ci sono più mosse utili e il tallone è finito: la pagina non la definisce."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano sulle pile: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi1",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi1",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi1",
+          "riporta_basi2",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi2",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sulle pile: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La distribuzione dal tallone si può fare in qualsiasi momento ma ha la priorità più bassa: la pagina la prevede quando le altre mosse sono esaurite.",
+      "modifiche": [
+        [
+          "q",
+          "distribuisci",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "La distribuzione dal tallone si può fare in qualsiasi momento ma ha la priorità più bassa: la pagina la prevede quando le altre mosse sono esaurite.",
+          "Risposta «No»: si distribuisce solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Un gruppo di carte si sposta solo se è una sequenza decrescente dello stesso seme, intera o in parte, senza limite di lunghezza: la pagina parla solo di «gruppi di carte».",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un gruppo di carte si sposta solo se è una sequenza decrescente dello stesso seme, intera o in parte, senza limite di lunghezza: la pagina parla solo di «gruppi di carte».",
+          "Risposta «No»: si sposta una carta alla volta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "All'ultima distribuzione restano 8 carte per 12 pile (92 carte, meno quelle usate per riempire i vuoti, possono non bastare per un giro intero): si distribuiscono sulle prime pile finché ce ne sono.",
+    "Le 12 carte iniziali sono scoperte e anche quelle distribuite dopo: la pagina non lo dice, ma è la norma nei giochi di questo tipo.",
+    "Le basi sono 8, due per seme: la pagina dice solo che salgono per seme dall'Asso e che devono ricevere tutte le 104 carte.",
+    "Sconfitta quando non ci sono più mosse utili e il tallone è finito: la pagina non la definisce."
+  ]
+}

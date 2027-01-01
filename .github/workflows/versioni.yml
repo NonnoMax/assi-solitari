@@ -1,0 +1,41 @@
+# Con un tag «v<versione>» costruisce le portatili e l'AppImage e le mette in una release in bozza,
+# che si pubblica a mano dopo averla controllata. Gira solo nel repository pubblico.
+name: Versioni da scaricare / Downloads
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  versioni:
+    if: github.repository != 'NonnoMax/analizzatore_solitari'
+    runs-on: ubuntu-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Pacchetti di sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+      - name: Librerie
+        run: pip install -r docs/requirements.txt
+      - name: Il tag corrisponde alla versione del programma
+        run: |
+          versione=$(python -c "from core import info_app; print(info_app.VERSIONE)")
+          test "$GITHUB_REF_NAME" = "v$versione" || { echo "Il tag è $GITHUB_REF_NAME, il programma è $versione"; exit 1; }
+      - name: Costruzione
+        run: python -m tools.crea_portatile
+      - name: Release in bozza
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" \
+            --generate-notes distribuzione/*.tar.xz distribuzione/*.tar.gz distribuzione/*.zip distribuzione/*.AppImage

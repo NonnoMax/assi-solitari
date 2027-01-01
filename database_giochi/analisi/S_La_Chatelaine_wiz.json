@@ -1,0 +1,259 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_La_Chatelaine_wiz",
+    "titolo": "La Chatelaine (Lady of the Manor)",
+    "fonte": "https://en.wikipedia.org/wiki/Archway_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 mazzetti da 12 carte (48 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni mazzetto.\n- Tallone: 48 carte coperte, che prima di cominciare vanno nelle pile di riserva.\n- Altre zone: 8 basi con gli Assi; 13 pile di riserva, una per valore, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto e di ogni pila di riserva.\n- Eliminazioni: non applicabile.\n- Basi: 8 dall'Asso al Re, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un mazzetto vuoto va qualsiasi carta, da un altro mazzetto o dalla riserva.\n- Uso del tallone: prima di cominciare, ogni carta va nella pila di riserva del suo valore.\n- Giri del tallone: non applicabile.\n- Regole particolari: la carta coperta che resta in cima a un mazzetto si gira.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: sui mazzetti non vuoti non si mette niente.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 8,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "riserve",
+      "tipo": "cornice",
+      "etichetta": "Riserve (Asso - Re)",
+      "pile": 13,
+      "lati": "sinistra:5,alto:3,destra:5",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.76
+      },
+      "disposizione": "arco"
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Mazzetti",
+      "pile": 4,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.22,
+        "larghezza": 0.5,
+        "altezza": 0.5
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.1,
+        "y": 0.8,
+        "larghezza": 0.8,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Carte da dividere",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.8,
+        "larghezza": 0.09,
+        "altezza": 0.2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 12,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 48,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "dividi_riserve",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "riserve",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserve",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserve",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(colonne,riserve,tallone)",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive La Chatelaine solo per differenza da Archway: riserve per valore, mosse e riempimento dei mazzetti vuoti sono presi dalle regole di Archway.",
+    "I 4 mazzetti hanno 12 carte ciascuno, come le colonne di Archway; la pagina dice solo «four face-up piles».",
+    "Dei mazzetti si può vedere e giocare solo la carta in cima: le carte sotto sono rappresentate come coperte, perché la pagina dice che il gioco non è a informazione completa.",
+    "Le basi si costruiscono senza badare al seme, come dice la pagina; per questo la simulazione usa 8 serie di cuori.",
+    "Un mazzetto vuoto accoglie una carta qualsiasi, presa da una riserva o dalla cima di un altro mazzetto; la pagina dice solo «any card».",
+    "Le carte sulle basi non si riprendono e non si possono aggiungere carte alle riserve durante il gioco."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Un mazzetto vuoto accoglie una carta qualsiasi, presa da una riserva o dalla cima di un altro mazzetto; la pagina dice solo «any card».",
+      "modifiche": [
+        [
+          "m",
+          "riserva_colonna",
+          {
+            "condizione": "re_su_vuota"
+          }
+        ],
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione": "re_su_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un mazzetto vuoto accoglie una carta qualsiasi, presa da una riserva o dalla cima di un altro mazzetto; la pagina dice solo «any card».",
+          "Risposta «No»: un mazzetto vuoto accetta solo un Re."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Dei mazzetti si può vedere e giocare solo la carta in cima: le carte sotto sono rappresentate come coperte, perché la pagina dice che il gioco non è a informazione completa.",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "coperte": "nessuna"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Dei mazzetti si può vedere e giocare solo la carta in cima: le carte sotto sono rappresentate come coperte, perché la pagina dice che il gioco non è a informazione completa.",
+          "Risposta «No»: tutte le carte dei mazzetti sono scoperte."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non si riprendono e non si possono aggiungere carte alle riserve durante il gioco.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "colonna_colonna_riporta_basi",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non si riprendono e non si possono aggiungere carte alle riserve durante il gioco.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Grandfathers_Clock_wiz",
+    "titolo": "Grandfather's Clock",
+    "fonte": "https://en.wikipedia.org/wiki/Grandfather%27s_Clock",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 colonne da 5 carte (40 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 12 basi in cerchio come le ore, ognuna con la sua carta di partenza, dal 2 al Re.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: 12, in salita per seme, con l'Asso dopo il Re, finché la cima ha il valore della sua ora; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa, di qualsiasi seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna vuota va qualsiasi carta.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le colonne sono vuote: ogni base mostra la sua ora.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nelle colonne (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "orologio",
+      "tipo": "circolare",
+      "etichetta": "Orologio (basi)",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.45,
+        "altezza": 1.0
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.48,
+        "y": 0.05,
+        "larghezza": 0.52,
+        "altezza": 0.95
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "orologio",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "10:c,J:p,Q:q,K:f,2:c,3:p,4:q,5:f,6:c,7:p,8:q,9:f"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 5,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_orologio",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "orologio",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,fino_posto"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(colonne)",
+    "asse_x": "Carte rimaste nelle colonne",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Sulle colonne l'Asso non accetta il Re (nessun giro nella discesa): la pagina dice solo che si costruisce in discesa senza badare al seme.",
+    "Sulle basi dopo il Re viene l'Asso: la pagina non lo dice esplicitamente, ma è necessario perché le basi da 10, J, Q e K arrivino a 1, 2, 3 e 4.",
+    "Una base completa non riceve altre carte: la carta successiva dello stesso seme è già la carta di partenza di un'altra base.",
+    "Le carte sulle basi non tornano nelle colonne.",
+    "La pagina dice che la partita finisce quando nessuna carta delle colonne si può muovere: è considerata sconfitta se le colonne non sono vuote.",
+    "Approssimazione: sulle basi si usa «stesso seme, valore adiacente circolare», che ammette anche di scendere (per esempio il 5♥ sul 6♥), cosa vietata dal gioco vero."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Sulle colonne l'Asso non accetta il Re (nessun giro nella discesa): la pagina dice solo che si costruisce in discesa senza badare al seme.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione": "scende_circolare"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sulle colonne l'Asso non accetta il Re (nessun giro nella discesa): la pagina dice solo che si costruisce in discesa senza badare al seme.",
+          "Risposta «No»: sulle colonne l'Asso accetta il Re."
+        ]
+      ]
+    }
+  ]
+}

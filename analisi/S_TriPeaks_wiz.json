@@ -1,0 +1,141 @@
+{
+ "formato": "analisi-solitario",
+ "versione": 1,
+ "gioco": {
+  "nome": "S_TriPeaks_wiz",
+  "titolo": "TriPeaks (versione wizard)",
+  "fonte": "regole del Solitario TriPeaks (testo fornito dall'utente)",
+  "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: tre picchi affiancati, in file da 3, 6, 9 e 10 carte (28 in tutto).\n- Carte coperte: quelle dei picchi coperte da altre carte.\n- Tallone: 23 carte coperte.\n- Altre zone: pila degli scarti, con una carta.\n\n3. Mosse ammesse\n- Carte giocabili: quelle dei picchi non coperte da altre carte.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: sugli scarti, su una carta che vale uno in più o in meno, di qualsiasi seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: quando non ci sono altre mosse, si gira una carta sugli scarti.\n- Giri del tallone: uno solo.\n- Regole particolari: una carta dei picchi si gira quando non è più coperta.\n\n4. Condizione di vittoria\n- Vittoria: i tre picchi sono vuoti.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nei picchi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: Asso e Re non sono vicini.\n- Regole non applicate: il punteggio su più mani.",
+  "giocatori": 1
+ },
+ "mazzo": {
+  "valori": "52",
+  "semi": "cqfp",
+  "copie": 1,
+  "senza_assi_doppio": false
+ },
+ "parametri": [],
+ "zone": [
+  {
+   "nome": "picchi",
+   "tipo": "tripeaks",
+   "etichetta": "Picchi",
+   "posizione": {
+    "x": 0.0,
+    "y": 0.0,
+    "larghezza": 1.0,
+    "altezza": 0.65
+   }
+  },
+  {
+   "nome": "tallone",
+   "tipo": "pila_coperta",
+   "etichetta": "Tallone",
+   "posizione": {
+    "x": 0.3,
+    "y": 0.75,
+    "larghezza": 0.1,
+    "altezza": 0.25
+   }
+  },
+  {
+   "nome": "scarti",
+   "tipo": "scarti",
+   "etichetta": "Scarti",
+   "posizione": {
+    "x": 0.45,
+    "y": 0.75,
+    "larghezza": 0.1,
+    "altezza": 0.25
+   }
+  }
+ ],
+ "distribuzione": [
+  {
+   "zona": "picchi",
+   "schema": "tripeaks",
+   "carte": 4,
+   "coperte": "nessuna"
+  },
+  {
+   "zona": "scarti",
+   "schema": "n_carte",
+   "carte": 1,
+   "coperte": "nessuna"
+  },
+  {
+   "zona": "tallone",
+   "schema": "resto",
+   "carte": 23,
+   "coperte": "tutte"
+  }
+ ],
+ "mosse": [
+  {
+   "nome": "gioca_su_scarti",
+   "da": "esposta(zona)",
+   "da_zona": "picchi",
+   "a": "cima(zona)",
+   "a_zona": "scarti",
+   "condizione": "adiacente_rango",
+   "effetto": "nessuno"
+  },
+  {
+   "nome": "pesca",
+   "da": "cima(zona)",
+   "da_zona": "tallone",
+   "a": "cima(zona)",
+   "a_zona": "scarti",
+   "condizione": "nessuna_altra_mossa",
+   "effetto": "nessuno"
+  }
+ ],
+ "fine": [
+  {
+   "esito": "vittoria",
+   "tipo": "zona_vuota",
+   "zona": "picchi"
+  },
+  {
+   "esito": "sconfitta",
+   "tipo": "nessuna_mossa",
+   "zona": ""
+  }
+ ],
+ "strategia": {
+  "modello": "lookahead_regole",
+  "lookahead_max": 2,
+  "partite": 100,
+  "lookahead_min_max": [
+   1,
+   6
+  ]
+ },
+ "output": {
+  "vittoria_valore": 0,
+  "vittoria_etichetta": "Vittoria",
+  "asse_x": "Carte rimaste",
+  "asse_y": "Frequenza",
+  "metriche": [
+   "lookahead",
+   "n",
+   "vinte",
+   "pct_vinte",
+   "media",
+   "std",
+   "vmin",
+   "vmax"
+  ],
+  "risultato": "carte_in(picchi)"
+ },
+ "assunzioni": [
+  "Si pesca dal tallone solo quando nessuna carta del tavolo può andare sugli scarti (condizione «nessuna_altra_mossa»), come dice la regola; la scelta fra le carte giocabili la fa il look-ahead generico.",
+  "Le carte del tallone sono 24 e la prima, girata per avviare gli scarti, diventa la prima carta degli scarti: restano 23 da pescare.",
+  "Le carte coperte da altre sono mostrate girate e si scoprono quando si liberano; per le regole non cambia nulla, perché una carta coperta non si può giocare.",
+  "Il punteggio a più mani non è descritto dalle regole fornite: il risultato di una mano sono le carte rimaste sul tavolo.",
+  "Versione classica: sul Re va solo la Donna e sull'Asso solo il 2."
+ ],
+ "regole_non_esprimibili": [
+  "Punteggio a più mani (1 punto per carta rimasta): il wizard analizza una mano alla volta."
+ ]
+}

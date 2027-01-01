@@ -1,0 +1,8 @@
+{# Il collegamento alla stessa pagina nell'altra lingua, in fondo all'indice a sinistra #}
+{% extends "!layout.html" %}
+{% block menu %}
+{{ super() }}
+{% if altra_lingua %}
+<p class="caption"><a class="reference external" href="{{ altra_lingua(pagename) }}" lang="{{ 'it' if language == 'en' else 'en' }}">{{ 'Guida in italiano' if language == 'en' else 'Guide in English' }}</a></p>
+{% endif %}
+{% endblock %}

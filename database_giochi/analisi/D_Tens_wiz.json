@@ -1,0 +1,239 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Tens_wiz",
+    "titolo": "Tens (Dieci)",
+    "fonte": "https://en.wikipedia.org/wiki/Elevens",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante, Donna e Re non hanno un numero.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 13 posti con una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 39 carte coperte.\n- Altre zone: carte eliminate, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo.\n- Eliminazioni: due carte dall'Asso al 9 che insieme fanno 10; i quattro 10, i quattro Fanti, le quattro Donne o i quattro Re insieme.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito dal tallone, finché ce n'è.\n- Uso del tallone: serve solo a riempire i posti vuoti.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: sul tavolo non c'è più niente da eliminare.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: si elimina la prima combinazione trovata.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Eliminate",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 13,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.28,
+        "larghezza": 1.0,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 39,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "coppia_dieci",
+      "da": "coppia(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "somma_target",
+      "parametro": "10 | di:2, solo:1+2+3+4+5+6+7+8+9",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "quaterna_dieci",
+      "da": "gruppo(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_valore",
+      "operatore": "e",
+      "condizione2": "somma_target",
+      "parametro": "40 | di:4",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "quaterna_fanti",
+      "da": "gruppo(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_valore",
+      "operatore": "e",
+      "condizione2": "somma_target",
+      "parametro": "44 | di:4",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "quaterna_donne",
+      "da": "gruppo(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_valore",
+      "operatore": "e",
+      "condizione2": "somma_target",
+      "parametro": "48 | di:4",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "quaterna_re",
+      "da": "gruppo(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_valore",
+      "operatore": "e",
+      "condizione2": "somma_target",
+      "parametro": "52 | di:4",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice solo che Tens applica un concetto simile a Elevens con un altro totale: le regole specifiche vengono dalla versione classica di Tens, nota a chi ha fatto l'analisi e non verificata sulla pagina.",
+    "Tavolo di 13 carte (versione classica). L'alternativa è ereditare la griglia 3×3 di Elevens descritta nella pagina: sarebbe codificabile, ma è un gioco diverso e presumibilmente più difficile.",
+    "10, J, Q e K si eliminano a quaterne dello stesso valore. La pagina descrive solo il gruppo J+Q+K di Elevens, che con totale 10 lascerebbe i 10 senza modo di uscire.",
+    "Le carte eliminate escono dal gioco e il posto si riempie dal tallone. La pagina, per Elevens, dice di coprirle con nuove carte: ai fini del gioco è equivalente.",
+    "Il riempimento dei posti vuoti è immediato e obbligatorio.",
+    "Gioco trattato come deterministico (D_): si può scegliere quale coppia eliminare prima, ma i semi e le posizioni non contano e ogni valore partecipa a un solo tipo di eliminazione, quindi l'ordine non cambia l'esito.",
+    "Vittoria con tutte le carte eliminate, sconfitta quando non ci sono più eliminazioni possibili."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il riempimento dei posti vuoti è immediato e obbligatorio.",
+      "modifiche": [
+        [
+          "m",
+          "riempi",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento dei posti vuoti è immediato e obbligatorio.",
+          "Risposta «No»: riempire i posti vuoti è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Tavolo di 13 carte (versione classica). L'alternativa è ereditare la griglia 3×3 di Elevens descritta nella pagina: sarebbe codificabile, ma è un gioco diverso e presumibilmente più difficile.",
+      "modifiche": [
+        [
+          "z",
+          "tavolo",
+          {
+            "n": 9
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Tavolo di 13 carte (versione classica). L'alternativa è ereditare la griglia 3×3 di Elevens descritta nella pagina: sarebbe codificabile, ma è un gioco diverso e presumibilmente più difficile.",
+          "Risposta «No»: tavolo di 9 carte (griglia 3×3)."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Gioco trattato come deterministico (D_): si può scegliere quale coppia eliminare prima, ma i semi e le posizioni non contano e ogni valore partecipa a un solo tipo di eliminazione, quindi l'ordine non cambia l'esito.",
+    "La pagina dice solo che Tens applica un concetto simile a Elevens con un altro totale: le regole specifiche vengono dalla versione classica di Tens, nota a chi ha fatto l'analisi e non verificata sulla pagina.",
+    "Le carte eliminate escono dal gioco e il posto si riempie dal tallone. La pagina, per Elevens, dice di coprirle con nuove carte: ai fini del gioco è equivalente.",
+    "Vittoria con tutte le carte eliminate, sconfitta quando non ci sono più eliminazioni possibili."
+  ]
+}

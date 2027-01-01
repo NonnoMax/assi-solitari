@@ -1,0 +1,180 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Tappeto_wiz",
+    "titolo": "Tappeto (versione wizard)",
+    "fonte": "giochi/D_Tappeto.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 20 posti in rettangolo 4×5, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 28 carte coperte.\n- Altre zone: 4 basi con gli Assi; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle dei 20 posti e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui 20 posti non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono con la cima del pozzo.\n- Uso del tallone: quando non ci sono altre mosse si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa possibile.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: prima le carte vanno sulle basi, poi si riempiono i posti vuoti, infine si pesca.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (Assi)",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "tappeto",
+      "tipo": "griglia",
+      "etichetta": "Tappeto",
+      "pile": 20,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.25,
+        "larghezza": 0.7,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.13,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tappeto",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 28,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tappeto_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tappeto",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_tappeto",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tappeto",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "automatica"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Ordine delle mosse: prima tutte le carte possibili sulle basi (dal Tappeto, poi dal pozzo), poi i posti vuoti dal pozzo, infine la pescata. L'originale, in ogni giro, porta sulle basi le carte del Tappeto, una sola carta del pozzo e poi riempie i vuoti: su alcuni mazzi l'ordine diverso cambia l'esito. Prova su 500 mazzi: stesso risultato dell'originale su tutti.",
+    "Un posto vuoto si riempie sempre dal pozzo; se il pozzo è vuoto la pescata dal tallone lo rifornisce (come nell'originale, che pesca nel pozzo e poi riempie).",
+    "Mossa obbligata: un posto vuoto si riempie da solo con la carta del pozzo quando non ci sono carte da portare sulle basi (effetto «automatica»). Nella partita a mano le altre mosse si possono fare in qualsiasi ordine purché non cambino l'esito del gioco deterministico."
+  ],
+  "regole_non_esprimibili": []
+}

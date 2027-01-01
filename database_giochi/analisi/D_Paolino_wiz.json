@@ -1,0 +1,126 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Paolino_wiz",
+    "titolo": "Paolino",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40, un mazzo dall'Asso al 7 con Fante, Donna e Re.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 righe da 9 posti, uno per ogni carta dal 2 al Re; davanti a ogni riga c'è il suo Asso.\n- Carte coperte: tutte tranne gli Assi.\n- Tallone: la sola carta scoperta all'inizio, presa dal primo posto.\n- Altre zone: 4 Assi, uno per riga.\n\n3. Mosse ammesse\n- Carte giocabili: la carta scoperta.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: la carta scoperta va al suo posto, nella riga del suo seme e nella colonna del suo valore; si scopre la carta che c'era.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: il primo posto è vuoto dall'inizio e si riempie con la carta che gli spetta.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non ci sono scelte: ogni carta ha un posto solo.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono al loro posto.\n- Sconfitta: esce la carta che spetta al primo posto quando ce ne sono ancora di coperte.\n- Risultato: posti senza la loro carta (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: anche i Re hanno il loro posto, l'ultimo della riga, invece di essere scartati.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "assi",
+      "tipo": "basi_seme",
+      "etichetta": "Assi (colonna dei semi)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.1,
+        "larghezza": 0.1,
+        "altezza": 0.8
+      }
+    },
+    {
+      "nome": "mano",
+      "tipo": "pila",
+      "etichetta": "Carta in mano",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "posti",
+      "tipo": "griglia",
+      "etichetta": "Posti (4 righe da 9)",
+      "pile": 36,
+      "posizione": {
+        "x": 0.12,
+        "y": 0.25,
+        "larghezza": 0.88,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 9,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "assi",
+      "schema": "assi",
+      "carte": 4
+    },
+    {
+      "zona": "mano",
+      "schema": "n_carte",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "posti",
+      "schema": "a_giro",
+      "carte": 35,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "metti_al_posto",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "posti",
+      "condizione": "sempre",
+      "parametro": "| primo_posto:2",
+      "effetto": "scambia_cima"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Posti fuori posto",
+    "asse_y": "Frequenza",
+    "risultato": "fuori_posto(posti)",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Anche i Re hanno il loro posto, l'ultimo della riga, invece di essere scartati."
+  ],
+  "regole_non_esprimibili": []
+}

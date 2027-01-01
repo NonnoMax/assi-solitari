@@ -1,0 +1,72 @@
+# Virtualenv
+.venv/
+.venv_*/
+
+# Bytecode Python
+__pycache__/
+*.py[cod]
+
+# Documentazione generata da Sphinx (cd docs && make html)
+docs/build/
+
+# Archivi e backup
+*.zip
+*.bak
+giochi_bak/
+
+# Backup creati da tools/correggi_giochi.py
+backup_correzioni/
+
+# File salvati dall'applicazione, una cartella per tipo (core/percorsi.py)
+esportazioni/
+
+# Database delle partite giocate e analizzate (core/db_partite.py): dati personali
+database_partite/
+
+# Log delle operazioni e comandi visti (core/log_operazioni.py): dati personali
+log_operazioni/
+
+# Report generati da tools/migra_giochi.py e tools/builder_tableau.py
+giochi_new/
+
+# Statistiche esportate dalla GUI
+/S_*.csv
+/D_*.csv
+
+# PyCharm: file personali dell'utente
+.idea/workspace.xml
+.idea/shelf/
+.idea/misc.xml
+
+# Backup di installazioni e disinstallazioni dei giochi (tools/installa_gioco.py)
+backup_giochi/
+backup_database_giochi/
+
+# Testi delle regole copiati da libri e siti (tools/database_giochi.py): non si pubblicano
+database_giochi/testi_locali/
+
+# File sostituiti importando i dati da un'altra cartella (tools/importa_dati.py)
+backup_importazione/
+
+# Cartelle scelte con File → Percorsi… (core/percorsi.py): impostazione personale
+percorsi.json
+
+# Tema e colori scelti con File → Tema e colori… (ui/palette.py): impostazione personale
+tema.json
+
+# Mazzo di carte scelto nella finestra «Gioca una partita…» (ui/mazzi_carte.py): impostazione personale
+mazzo_carte.json
+
+# Preferenze del menu Opzioni (core/impostazioni.py): impostazione personale
+impostazioni.json
+preferenze.json
+
+# Note scritte con «Scrivi nota…» (core/note_giochi.py): dati personali
+note/
+
+# Versione portatile provata dalla cartella di sviluppo (core/percorsi.py)
+portatile.txt
+dati/
+
+# Versione portatile preparata da tools/crea_portatile.py
+distribuzione/

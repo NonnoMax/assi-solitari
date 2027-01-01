@@ -1,0 +1,139 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Old_Fashioned_wiz",
+    "titolo": "Old Fashioned",
+    "fonte": "https://en.wikipedia.org/wiki/Sir_Tommy",
+    "descrizione": "1. Tipo mazzo\n52 carte.\n\n2. Preparazione del tavolo\n- La pagina non descrive la preparazione di Old Fashioned. Si assume l'impianto di Sir Tommy, da cui deriva: tutto il mazzo mescolato forma il tallone; non c'è altro sul tavolo.\n- Gli Assi che escono formano le 4 basi; le carte che non vanno sulle basi si posano su 8 pile di scarto.\n\n3. Mosse ammesse\n- Si gira una carta alla volta dal tallone. Un Asso apre una base.\n- Le basi salgono fino al Re, senza badare al seme.\n- Una carta che non va ancora sulle basi si posa su una delle 8 pile di scarto; una volta posata non si sposta più, ma la carta in cima a ogni pila di scarto può andare su una base.\n- Le regole specifiche di Old Fashioned (basi, numero delle pile, modo di pescare) non sono nella pagina.\n\n4. Condizione di vittoria\n- Si vince quando tutte le carte sono sulle basi e le pile di scarto sono vuote.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "colonne",
+      "etichetta": "Basi (dall'Asso al Re)",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "scarti_pile",
+      "tipo": "colonne",
+      "etichetta": "Pile di scarto",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.35,
+        "larghezza": 1.0,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarto_su_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "scarti_pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "asso_su_vuota",
+      "operatore": "o",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca_su_scarto",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "scarti_pile",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina cita Old Fashioned solo in una frase («una versione leggermente più facile di Auld Lang Syne»); non dà né preparazione né mosse. Si è preso come modello Sir Tommy, descritto nella pagina, ma le regole reali di Old Fashioned possono essere diverse e vanno verificate su un'altra fonte.",
+    "Numero di pile di scarto (8), pesca di una carta alla volta e 4 basi sono quelli di Sir Tommy, non di Old Fashioned.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce).",
+    "La mossa «scarto_su_base» è solo un segnaposto: la condizione «sempre» lascia passare qualunque carta, perché il formato non ha una condizione per salire di un rango senza badare al seme."
+  ],
+  "regole_non_esprimibili": [
+    "Le regole specifiche di Old Fashioned non sono nella pagina: preparazione, numero di carte per pescata e differenze rispetto ad Auld Lang Syne.",
+    "Basi che salgono dall'Asso al Re senza badare al seme, aperte dagli Assi man mano che escono: «basi_seme» è una base per seme e manca una condizione «rango sale, qualsiasi seme».",
+    "Le carte posate sulle pile di scarto non si spostano più, salvo la cima verso le basi: il formato non può vietare gli spostamenti tra pile di scarto."
+  ]
+}

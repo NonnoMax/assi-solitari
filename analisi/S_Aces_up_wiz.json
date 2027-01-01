@@ -1,0 +1,132 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Aces_up_wiz",
+    "titolo": "Aces up (versione wizard)",
+    "fonte": "giochi/S_Aces_up.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40 o 52, un mazzo.\n- Ordine dei valori: dal 2 all'Asso, che è la carta più alta.\n- Opzioni: Tipo mazzo (52 carte).\n\n2. Preparazione del tavolo\n- Tavolo: 4 colonne, vuote.\n- Carte coperte: non applicabile.\n- Tallone: tutto il mazzo.\n- Altre zone: scarti, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: una carta, quando un'altra carta giocabile dello stesso seme è più alta.\n- Basi: non applicabile.\n- Spostamenti: solo in una colonna vuota.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna vuota va qualsiasi carta.\n- Uso del tallone: si dà una carta scoperta a ogni colonna, anche se è vuota.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: restano solo i quattro Assi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste oltre ai quattro Assi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52|40",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.9
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 48,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scarta",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "superata_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sposta",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "4"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 1,
+    "partite": 100,
+    "lookahead_min_max": [
+      1,
+      10
+    ],
+    "motore": "per_turno"
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_rimaste - 4"
+  },
+  "assunzioni": [
+    "La mossa la sceglie il motore «per turno» (TUR), che come l'originale prova tutti gli scarti e gli spostamenti possibili prima di scoprire altre 4 carte. A differenza dell'originale non guarda le carte coperte del tallone: aumentare il look-ahead cambia qualcosa solo con l'opzione «Sbircia il tallone»."
+  ],
+  "regole_non_esprimibili": []
+}

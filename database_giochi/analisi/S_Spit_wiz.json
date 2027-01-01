@@ -1,0 +1,283 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Spit_wiz",
+    "titolo": "Spit",
+    "fonte": "https://en.wikipedia.org/wiki/Spit_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n52 carte francesi, senza Jolly.\n\n2. Preparazione del tavolo\n- Due giocatori, con 26 carte ciascuno.\n- Ognuno forma davanti a sé una fila di 5 pile da 1, 2, 3, 4 e 5 carte, con solo la carta in cima scoperta.\n- Le 11 carte rimaste di ciascuno formano il suo mazzetto coperto (carte «spit»).\n- Al centro, tra le due file, c'è lo spazio per due pile comuni, all'inizio vuote.\n- Nella propria fila si possono sovrapporre carte scoperte dello stesso valore, girando le carte che restano scoperte.\n\n3. Mosse ammesse\n- Per cominciare i giocatori dicono insieme «spit» e girano ciascuno la carta in cima al proprio mazzetto, avviando le due pile centrali.\n- Senza turni e il più in fretta possibile, ognuno gioca le carte scoperte della propria fila su una delle due pile centrali, se il valore è consecutivo, di qualsiasi seme. L'Asso è consecutivo sia al Re sia al 2.\n- Si gioca una carta alla volta. La carta coperta rimasta in cima a una pila si gira.\n- Nella propria fila si sovrappongono carte dello stesso valore. In una pila vuota si può spostare una qualsiasi carta scoperta della propria fila.\n- Se nessuno dei due può o vuole giocare, entrambi dicono «spit» e girano una nuova carta dal proprio mazzetto su una delle pile centrali.\n- Quando un giocatore svuota la sua fila, ciascuno cerca di battere la mano sulla pila centrale che ritiene più piccola: chi arriva primo prende quella, l'altro prende l'altra. Ognuno unisce le carte prese al proprio mazzetto, mescola e ridistribuisce la fila.\n- Quando un giocatore comincia una smazzata con 15 carte o meno, c'è una sola pila centrale. Chi svuota per primo la fila non prende nulla e l'avversario prende la pila centrale e le proprie carte sul tavolo.\n\n4. Condizione di vittoria\n- Vince chi per primo si libera di tutte le carte: chi non ha più carte nel mazzetto e svuota per primo la fila. Se la svuota prima l'avversario, la partita continua.\n- Risultato nella simulazione: carte rimaste al primo giocatore, tra fila e mazzetto (0 = vittoria).",
+    "giocatori": 2
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "riga_b",
+      "tipo": "colonne",
+      "etichetta": "Fila del giocatore 2",
+      "pile": 5,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.7,
+        "altezza": 0.32
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone_b",
+      "tipo": "pila_coperta",
+      "etichetta": "Mazzetto del giocatore 2",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "centro_1",
+      "tipo": "pila",
+      "etichetta": "Pila centrale 1",
+      "posizione": {
+        "x": 0.35,
+        "y": 0.39,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "centro_2",
+      "tipo": "pila",
+      "etichetta": "Pila centrale 2",
+      "posizione": {
+        "x": 0.55,
+        "y": 0.39,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riga_a",
+      "tipo": "colonne",
+      "etichetta": "Fila del giocatore 1",
+      "pile": 5,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.66,
+        "larghezza": 0.7,
+        "altezza": 0.34
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone_a",
+      "tipo": "pila_coperta",
+      "etichetta": "Mazzetto del giocatore 1",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.66,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riga_a",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "riga_b",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone_a",
+      "schema": "n_carte",
+      "carte": 11,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone_b",
+      "schema": "resto",
+      "carte": 11,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "a_centro1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga_a",
+      "a": "cima(zona)",
+      "a_zona": "centro_1",
+      "condizione": "adiacente_rango_circolare",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "a_centro2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga_a",
+      "a": "cima(zona)",
+      "a_zona": "centro_2",
+      "condizione": "adiacente_rango_circolare",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "b_centro1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga_b",
+      "a": "cima(zona)",
+      "a_zona": "centro_1",
+      "condizione": "adiacente_rango_circolare",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "b_centro2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga_b",
+      "a": "cima(zona)",
+      "a_zona": "centro_2",
+      "condizione": "adiacente_rango_circolare",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "a_stesso_valore",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga_a",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga_a",
+      "condizione": "stesso_valore",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "b_stesso_valore",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga_b",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga_b",
+      "condizione": "stesso_valore",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "a_pila_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga_a",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga_a",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "b_pila_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riga_b",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga_b",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "spit_a",
+      "da": "cima(zona)",
+      "da_zona": "tallone_a",
+      "a": "cima(zona)",
+      "a_zona": "centro_1",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "spit_b",
+      "da": "cima(zona)",
+      "da_zona": "tallone_b",
+      "a": "cima(zona)",
+      "a_zona": "centro_2",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "riga_a"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "zona_vuota",
+      "zona": "riga_b"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "carte_in(riga_a,tallone_a)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La simulazione copre solo la prima smazzata: la «vittoria» è del giocatore 1 che svuota per primo la sua fila.",
+    "I due giocatori sono mossi da un unico decisore e la priorità delle regole (prima il giocatore 1) sostituisce la velocità. Questo altera molto le probabilità di vittoria.",
+    "La pagina dice «cinque pile»: si usa la disposizione principale da 1 a 5 carte e si ignora quella alternativa simile a Canfield (quattro carte scoperte più un mazzo di dieci coperte e una scoperta).",
+    "La prima carta di ciascun mazzetto apre una pila centrale diversa: il giocatore 1 la pila 1, il giocatore 2 la pila 2. Anche dopo, ognuno gira sempre sulla stessa pila, mentre la pagina non dice su quale.",
+    "Le carte si girano solo quando non ci sono altre mosse. La regola facoltativa «scelgono di non giocare» è ignorata.",
+    "La sovrapposizione di carte dello stesso valore è ammessa in qualsiasi momento, una carta alla volta, e non solo durante la preparazione.",
+    "La pagina dice che le file vanno sistemate finché mostrano cinque valori diversi, ma non dice come trattare le pile che restano vuote: qui si possono riempire con una carta scoperta della stessa fila.",
+    "La pagina non dice cosa fare se un giocatore ha finito il mazzetto quando si deve girare una carta: qui gira solo chi ne ha ancora.",
+    "Sconfitta anche quando non resta nessuna mossa e nessuna carta da girare (la pagina non lo prevede)."
+  ],
+  "regole_non_esprimibili": [
+    "Gioco simultaneo senza turni, deciso dalla velocità e dalla destrezza dei due giocatori.",
+    "Gioco a due: ogni giocatore muove solo le carte della propria fila e ha un proprio obiettivo.",
+    "A fine smazzata, gara a battere la mano sulla pila centrale più piccola e assegnazione delle due pile ai giocatori.",
+    "Smazzate successive: le carte prese si uniscono al mazzetto, si mescolano e si ridistribuisce la fila.",
+    "Con 15 carte o meno c'è una sola pila centrale, e chi svuota per primo la fila non prende nulla.",
+    "Vittoria finale di chi si libera di tutte le carte dopo più smazzate.",
+    "Nella mossa «spit» i due giocatori girano le carte contemporaneamente: le due regole in sequenza possono non riprodurlo, perché dopo la prima carta girata la seconda resta bloccata se si apre un'altra mossa."
+  ]
+}

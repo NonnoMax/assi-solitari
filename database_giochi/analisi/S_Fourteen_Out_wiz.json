@@ -1,0 +1,125 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Fourteen_Out_wiz",
+    "titolo": "Fourteen Out",
+    "fonte": "https://en.wikipedia.org/wiki/Fourteen_Out",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante 11, Donna 12, Re 13.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 colonne, quattro da 5 carte e otto da 4 (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: carte eliminate, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: due carte giocabili che insieme fanno 14.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 12,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "eliminate",
+      "tipo": "scarti",
+      "etichetta": "Carte eliminate",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.0,
+        "larghezza": 0.13,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 52,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "coppia_14",
+      "da": "coppia(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "somma_target",
+      "parametro": "14",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le carte si distribuiscono una per colonna a giro: secondo la pagina si parte da sinistra e le prime quattro colonne ricevono una carta in più.",
+    "Le colonne vuote non si riempiono e non si spostano carte: la pagina prevede solo l'eliminazione di coppie.",
+    "Sconfitta quando nessuna coppia di carte libere somma 14 (la pagina non la definisce).",
+    "Si usa la disposizione a cascata, con tutte le carte visibili; la variante con le colonne impilate non è considerata.",
+    "Le carte eliminate vanno in una pila a parte in alto a destra (la pagina non dice dove metterle)."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Le carte eliminate vanno in una pila a parte in alto a destra (la pagina non dice dove metterle).",
+    "Sconfitta quando nessuna coppia di carte libere somma 14 (la pagina non la definisce).",
+    "Si usa la disposizione a cascata, con tutte le carte visibili; la variante con le colonne impilate non è considerata."
+  ]
+}

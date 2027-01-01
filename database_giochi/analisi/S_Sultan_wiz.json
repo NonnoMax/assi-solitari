@@ -1,0 +1,242 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Sultan_wiz",
+    "titolo": "Sultano",
+    "fonte": "https://en.wikipedia.org/wiki/Sultan_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) alla Donna; i Re, tranne quello al centro, aprono le basi.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (sì); Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 6 carte di riserva, il divano, attorno al quadrato delle basi.\n- Carte coperte: nessuna.\n- Tallone: 89 carte coperte.\n- Altre zone: Re di cuori al centro, il Sultano; 8 basi, 7 con gli altri Re e una con un Asso di cuori; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle del divano e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, in salita fino alla Donna; sul Re va l'Asso; le carte non tornano indietro.\n- Spostamenti: sul divano e sul Sultano non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: un posto vuoto del divano si riempie subito dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ridistribuzioni» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi, tranne il Sultano.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi dei Re e Sultano",
+      "pile": 8,
+      "posizione": {
+        "x": 0.22,
+        "y": 0,
+        "larghezza": 0.56,
+        "altezza": 0.68
+      },
+      "sistemate": true,
+      "disposizione": "celle:0,0;1,0;2,0;0,1;2,1;0,2;1,2;2,2"
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Divano",
+      "pile": 6,
+      "posizione": {
+        "x": 0.12,
+        "y": 0.74,
+        "larghezza": 0.76,
+        "altezza": 0.24
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "sultano",
+      "tipo": "griglia",
+      "pile": 1,
+      "sistemate": true,
+      "etichetta": "Sultano",
+      "posizione": {
+        "x": 0.42,
+        "y": 0.23,
+        "larghezza": 0.16,
+        "altezza": 0.22
+      },
+      "disposizione": "celle:1,1"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:q,1:c,K:q,K:p,K:p,K:f,K:c,K:f"
+    },
+    {
+      "zona": "sultano",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:c"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 89
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_basi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,fino:Q"
+    },
+    {
+      "nome": "pozzo_basi",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,fino:Q"
+    },
+    {
+      "nome": "riempi_divano",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "mescola",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,pozzo,riserva)"
+  },
+  "assunzioni": [
+    "Divano di 6 carte: la pagina dice sei, oppure otto in alcune versioni.",
+    "Le basi si fermano alla Donna: la pagina lo indica solo con l'obiettivo del Sultano circondato dalle Donne.",
+    "La carta del divano si sostituisce con la prima del tallone, come dice la pagina. A tallone finito il posto resta vuoto finché un nuovo tallone non permette di riempirlo (la pagina non lo specifica).",
+    "Le carte del divano e degli scarti vanno solo sulle basi; non ci sono spostamenti tra le basi.",
+    "I due rimescolamenti sono approssimati ribaltando gli scarti senza mescolarli.",
+    "Il Sultano è uno dei due K♥ distribuiti nella zona delle basi; con la sola salita per seme non riceve carte."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte del divano e degli scarti vanno solo sulle basi; non ci sono spostamenti tra le basi.",
+      "modifiche": [
+        [
+          "cp",
+          "riempi_divano",
+          "riempi_divano_dal_pozzo",
+          {
+            "da": "pozzo(zona)",
+            "da_zona": "pozzo"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte del divano e degli scarti vanno solo sulle basi; non ci sono spostamenti tra le basi.",
+          "Risposta «No»: tra le basi e il divano non ci sono altri spostamenti, ma la carta del pozzo può riempire il divano."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Divano di 6 carte: la pagina dice sei, oppure otto in alcune versioni.",
+      "modifiche": [
+        [
+          "z",
+          "riserva",
+          {
+            "n": 8
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Divano di 6 carte: la pagina dice sei, oppure otto in alcune versioni.",
+          "Risposta «No»: divano di 8 carte."
+        ]
+      ]
+    }
+  ]
+}

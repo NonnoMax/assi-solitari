@@ -1,0 +1,204 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Martha_wiz",
+    "titolo": "Martha",
+    "fonte": "https://en.wikipedia.org/wiki/Martha_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 colonne da 4 carte (48 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna non vuota all'altra.\n- Posti vuoti: in una colonna vuota va una carta sola, qualsiasi.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la distribuzione, che dovrebbe alternare carte coperte e scoperte, copre tutte le carte tranne l'ultima.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 12,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tranne_ultima"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza_colonna",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "carta_in_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina elenca le carte «dall'alto» e mostra uno schema: si intende che l'ultima carta di ogni colonna (quella libera) è scoperta e che, dal fondo, si alternano coperta, scoperta, coperta, scoperta.",
+    "La distribuzione alternata è approssimata con tutte le carte coperte tranne l'ultima di ogni colonna.",
+    "Le carte non tornano dalle basi alle colonne: la pagina non lo prevede.",
+    "Una colonna vuota accetta una carta singola di qualsiasi valore, mai una sequenza di più carte.",
+    "Una carta coperta si scopre quando resta in cima alla colonna (la pagina non lo dice).",
+    "Sconfitta quando non ci sono più mosse (la pagina non la definisce).",
+    "La pagina non indica la disposizione sul tavolo: basi in alto e 12 colonne in una sola fila sotto.",
+    "Le carte scoperte in mezzo a quelle coperte sono trattate come coperte: si voltano quando arrivano in cima."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte non tornano dalle basi alle colonne: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza_colonna",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non tornano dalle basi alle colonne: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina elenca le carte «dall'alto» e mostra uno schema: si intende che l'ultima carta di ogni colonna (quella libera) è scoperta e che, dal fondo, si alternano coperta, scoperta, coperta, scoperta.",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "coperte": "nessuna"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina elenca le carte «dall'alto» e mostra uno schema: si intende che l'ultima carta di ogni colonna (quella libera) è scoperta e che, dal fondo, si alternano coperta, scoperta, coperta, scoperta.",
+          "Risposta «No»: le colonne sono tutte scoperte."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Una colonna vuota accetta una carta singola di qualsiasi valore, mai una sequenza di più carte.",
+      "modifiche": [
+        [
+          "m",
+          "carta_in_vuota",
+          {
+            "da": "sequenza(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota accetta una carta singola di qualsiasi valore, mai una sequenza di più carte.",
+          "Risposta «No»: in una colonna vuota va anche una sequenza."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina non indica la disposizione sul tavolo: basi in alto e 12 colonne in una sola fila sotto.",
+    "Sconfitta quando non ci sono più mosse (la pagina non la definisce)."
+  ]
+}

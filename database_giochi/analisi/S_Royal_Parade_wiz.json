@@ -1,0 +1,420 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Royal_Parade_wiz",
+    "titolo": "Royal Parade",
+    "fonte": "https://en.wikipedia.org/wiki/Royal_Parade_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 96, due mazzi da 52 senza gli Assi.\n- Ordine dei valori: di 3 in 3: 2, 5, 8 e Fante; 3, 6, 9 e Donna; 4, 7, 10 e Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 3 file da 8 posti, una carta ciascuno (24 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 72 carte coperte.\n- Altre zone: 8 depositi sotto le file, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la cima di ogni deposito e le carte ancora sole nelle file.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: per seme, di 3 in 3, sui posti che cominciano con il valore della fila: 2 nella prima, 3 nella seconda, 4 nella terza.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un posto vuoto va solo la carta che apre quella fila: 2, 3 o 4; i depositi ricevono carte solo dal tallone.\n- Uso del tallone: si dà una carta scoperta a ogni deposito, anche se è vuoto.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: i 24 posti hanno tutti la loro serie completa di 4 carte.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non sistemate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false,
+    "senza": "1"
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "fila_due",
+      "tipo": "griglia",
+      "pile": 8,
+      "etichetta": "Parade dei 2",
+      "posizione": {
+        "x": 0.14,
+        "y": 0,
+        "larghezza": 0.86,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "fila_tre",
+      "tipo": "griglia",
+      "pile": 8,
+      "etichetta": "Parade dei 3",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.2,
+        "larghezza": 0.86,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "fila_quattro",
+      "tipo": "griglia",
+      "pile": 8,
+      "etichetta": "Parade dei 4",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.4,
+        "larghezza": 0.86,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "depositi",
+      "tipo": "colonne",
+      "etichetta": "Depositi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.62,
+        "larghezza": 0.86,
+        "altezza": 0.36
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "fila_due",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "fila_tre",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "fila_quattro",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 72
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "deposito_fila_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "depositi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_due",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:2"
+    },
+    {
+      "nome": "deposito_apre_fila_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "depositi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_due",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "2",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "fila_due_su_fila_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_due",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_due",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:2 | da_max:1"
+    },
+    {
+      "nome": "fila_tre_su_fila_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_tre",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_due",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:2 | da_max:1"
+    },
+    {
+      "nome": "fila_tre_apre_fila_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_tre",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_due",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "2 | da_max:1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "fila_quattro_su_fila_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_quattro",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_due",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:2 | da_max:1"
+    },
+    {
+      "nome": "fila_quattro_apre_fila_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_quattro",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_due",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "2 | da_max:1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "deposito_fila_tre",
+      "da": "ogni_pila(zona)",
+      "da_zona": "depositi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_tre",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:3"
+    },
+    {
+      "nome": "deposito_apre_fila_tre",
+      "da": "ogni_pila(zona)",
+      "da_zona": "depositi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_tre",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "3",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "fila_due_su_fila_tre",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_due",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_tre",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:3 | da_max:1"
+    },
+    {
+      "nome": "fila_due_apre_fila_tre",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_due",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_tre",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "3 | da_max:1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "fila_tre_su_fila_tre",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_tre",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_tre",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:3 | da_max:1"
+    },
+    {
+      "nome": "fila_quattro_su_fila_tre",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_quattro",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_tre",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:3 | da_max:1"
+    },
+    {
+      "nome": "fila_quattro_apre_fila_tre",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_quattro",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_tre",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "3 | da_max:1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "deposito_fila_quattro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "depositi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_quattro",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:4"
+    },
+    {
+      "nome": "deposito_apre_fila_quattro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "depositi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_quattro",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "4",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "fila_due_su_fila_quattro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_due",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_quattro",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:4 | da_max:1"
+    },
+    {
+      "nome": "fila_due_apre_fila_quattro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_due",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_quattro",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "4 | da_max:1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "fila_tre_su_fila_quattro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_tre",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_quattro",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:4 | da_max:1"
+    },
+    {
+      "nome": "fila_tre_apre_fila_quattro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_tre",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_quattro",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "4 | da_max:1",
+      "operatore": "e",
+      "condizione2": "valori_elenco"
+    },
+    {
+      "nome": "fila_quattro_su_fila_quattro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fila_quattro",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila_quattro",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:3,base:4 | da_max:1"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "depositi",
+      "condizione": "sempre",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "fuori_base(fila_due:2,fila_tre:3,fila_quattro:4)"
+  },
+  "assunzioni": [
+    "Come nel gioco classico, una carta rimasta sola nel Parade si può spostare sulla pila o sul posto vuoto giusto.",
+    "I depositi vuoti si riempiono solo con la distribuzione successiva."
+  ],
+  "regole_non_esprimibili": [],
+  "giocatori": 1,
+  "alternative": [
+    {
+      "assunzione": "I depositi vuoti si riempiono solo con la distribuzione successiva.",
+      "modifiche": [
+        [
+          "cp",
+          "deposito_fila_due",
+          "deposito_fila_due_riempi",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "depositi",
+            "a_zona": "depositi",
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "I depositi vuoti si riempiono solo con la distribuzione successiva.",
+          "Risposta «No»: un deposito vuoto si riempie con la carta di un altro deposito."
+        ]
+      ]
+    }
+  ]
+}

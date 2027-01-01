@@ -1,0 +1,366 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Last_Chance_wiz",
+    "titolo": "Last Chance",
+    "fonte": "https://en.wikipedia.org/wiki/Sir_Tommy",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 pile di scarto, vuote.\n- Carte coperte: tutto il mazzo.\n- Tallone: tutto il mazzo.\n- Altre zone: posto per la carta girata, posto di riserva e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata, la carta di riserva e la cima di ogni pila di scarto.\n- Eliminazioni: non applicabile.\n- Basi: 4 dall'Asso al Re, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a una pila di scarto qualsiasi o nella riserva; pile e riserva danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila di scarto o nella riserva vuota va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la riserva tiene una carta sola, ma si può riusare; i semi non contano, quindi il programma usa solo carte di cuori.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 4,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pescata",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.28,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "base1",
+      "tipo": "basi_seme",
+      "etichetta": "Base 1",
+      "posizione": {
+        "x": 0.46,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "base2",
+      "tipo": "basi_seme",
+      "etichetta": "Base 2",
+      "posizione": {
+        "x": 0.6,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "base3",
+      "tipo": "basi_seme",
+      "etichetta": "Base 3",
+      "posizione": {
+        "x": 0.74,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "base4",
+      "tipo": "basi_seme",
+      "etichetta": "Base 4",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzi",
+      "tipo": "colonne",
+      "etichetta": "Pile di scarto",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pescata_base1",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pescata_base2",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pescata_base3",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base3",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pescata_base4",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base4",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzi_base1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzi_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzi_base3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base3",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzi_base4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzi",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base4",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base1",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base2",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base3",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base3",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base4",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "base4",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pescata_pozzi",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pozzi",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pescata_riserva",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "pescata",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice solo che Last Chance è una variante più facile di Sir Tommy, con 7 pile sul tavolo e una riserva: tutte le altre regole sono quelle di Sir Tommy.",
+    "La riserva tiene una sola carta alla volta, presa tra quelle appena girate; la pagina non ne dice la capienza né l'uso.",
+    "La carta della riserva può andare solo sulle basi, non sulle 7 pile.",
+    "La riserva si può riutilizzare ogni volta che si libera.",
+    "La riserva parte vuota: nessuna carta viene distribuita all'inizio.",
+    "Le 7 pile si comportano come i pozzi di Sir Tommy: accettano qualsiasi carta girata, anche se vuote, e le carte non passano da una pila all'altra.",
+    "Il tallone si usa una volta sola, senza ridistribuzioni.",
+    "Le basi salgono dall'Asso al Re senza badare al seme: per questo il mazzo è simulato con 4 serie di un solo seme.",
+    "Portare una carta sulle basi non è obbligatorio."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La carta della riserva può andare solo sulle basi, non sulle 7 pile.",
+      "modifiche": [
+        [
+          "cp",
+          "pescata_pozzi",
+          "pescata_pozzi_riserva_pozzi",
+          {
+            "da_zona": "riserva"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta della riserva può andare solo sulle basi, non sulle 7 pile.",
+          "Risposta «No»: la carta della riserva può andare anche sulle pile."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le basi salgono dall'Asso al Re senza badare al seme: per questo il mazzo è simulato con 4 serie di un solo seme."
+  ]
+}

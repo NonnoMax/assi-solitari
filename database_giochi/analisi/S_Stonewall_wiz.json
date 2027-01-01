@@ -1,0 +1,233 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Stonewall_wiz",
+    "titolo": "Stonewall",
+    "fonte": "https://en.wikipedia.org/wiki/Stonewall_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 16 riserva da una carta (16 in tutto); 6 colonne da 6 carte (36 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: non applicabile.\n- Altre zone: 16 carte di riserva; 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e tutte le carte della riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza; la riserva non si riempie.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la distribuzione, che dovrebbe alternare carte coperte e scoperte, copre tutte le carte tranne l'ultima.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.6,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 16,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 1.0,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 6,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.55,
+        "larghezza": 1.0,
+        "altezza": 0.45
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 6,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La disposizione alternata (scoperte la 1ª, 3ª e 5ª carta dalla cima, coperte la 2ª, 4ª e 6ª) è approssimata con le colonne coperte tranne l'ultima carta. Così non si permettono mosse vietate, ma restano nascoste 12 carte che nel gioco vero sono visibili e si perdono alcuni spostamenti in blocco.",
+    "La riserva è resa con 16 posti da una carta, tutti scoperti: la pagina dice che le carte sono tutte disponibili.",
+    "La riserva non si riempie di nuovo e non riceve carte: la pagina non prevede mosse verso la riserva.",
+    "Le carte già sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+    "Le carte coperte si scoprono quando restano in cima alla colonna: la pagina non lo dice, è la regola usuale.",
+    "Nessun limite al numero di carte spostate in blocco: la pagina non ne indica.",
+    "Sconfitta quando non ci sono più mosse utili: la pagina non la definisce.",
+    "Le carte scoperte in mezzo a quelle coperte sono trattate come coperte: si voltano quando arrivano in cima."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte già sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La riserva non si riempie di nuovo e non riceve carte: la pagina non prevede mosse verso la riserva.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "sequenza_in_riserva",
+          {
+            "a": "ogni_pila(zona)",
+            "a_zona": "riserva",
+            "condizione": "zona_vuota",
+            "param": "",
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La riserva non si riempie di nuovo e non riceve carte: la pagina non prevede mosse verso la riserva.",
+          "Risposta «No»: nei posti vuoti della riserva si può mettere una carta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La riserva è resa con 16 posti da una carta, tutti scoperti: la pagina dice che le carte sono tutte disponibili.",
+    "Sconfitta quando non ci sono più mosse utili: la pagina non la definisce."
+  ]
+}

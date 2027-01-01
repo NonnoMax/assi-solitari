@@ -1,0 +1,247 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Granada_wiz",
+    "titolo": "Granada",
+    "fonte": "https://www.goodsol.com/games/granada.html",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 8 pile di riserva da 4 carte (32 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 64 carte coperte.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re; 4 celle, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila di riserva e l'ultima di ogni cella.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sulle celle per seme, in salita o in discesa, con Asso e Re vicini.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una cella vuota va qualsiasi carta della riserva; le pile di riserva non si riempiono.\n- Uso del tallone: si dà una carta scoperta a ogni cella, anche se è vuota.\n- Giri del tallone: tre: finito il tallone, le celle si raccolgono e si capovolgono senza mescolare, due volte.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; sulle pile di riserva non si costruisce.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi in salita",
+      "sistemate": true
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi in discesa",
+      "sistemate": true
+    },
+    {
+      "nome": "riserva",
+      "tipo": "colonne",
+      "etichetta": "Riserva",
+      "pile": 8,
+      "posizione": {
+        "x": 0.05,
+        "y": 0.35,
+        "larghezza": 0.9,
+        "altezza": 0.35
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "celle",
+      "tipo": "griglia",
+      "etichetta": "Celle",
+      "pile": 4,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.75,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "1:c,1:q,1:f,1:p"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:c,K:q,K:f,K:p"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 4
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 64
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_basi_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme"
+    },
+    {
+      "nome": "riserva_basi_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "celle_basi_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme"
+    },
+    {
+      "nome": "celle_basi_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "riserva_celle",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "su_o_giu,stesso_seme,giro",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "celle_celle",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "su_o_giu,stesso_seme,giro"
+    },
+    {
+      "nome": "distribuisci_celle",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "sempre",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raccogli",
+      "da": "tutta(zona)",
+      "da_zona": "celle",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "sempre",
+      "effetto": "capovolgi",
+      "parametro": "giri:2 | vuote:tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La carta in cima a una cella può andare sulle basi e su un'altra cella.",
+    "La ridistribuzione raccoglie le celle e le capovolge nel tallone, senza mescolare, a tallone finito: la fonte indica due ridistribuzioni ma non come si raccolgono le carte."
+  ],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": [],
+  "alternative": [
+    {
+      "assunzione": "La carta in cima a una cella può andare sulle basi e su un'altra cella.",
+      "modifiche": [
+        [
+          "-m",
+          "celle_celle"
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta in cima a una cella può andare sulle basi e su un'altra cella.",
+          "Risposta «No»: la carta di una cella non si sposta su un'altra cella."
+        ]
+      ]
+    }
+  ]
+}

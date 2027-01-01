@@ -1,0 +1,249 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Las_Vegas_Solitaire_wiz",
+    "titolo": "Las Vegas Solitaire",
+    "fonte": "https://en.wikipedia.org/wiki/Klondike_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne, da 1 a 7 carte (28 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 24 carte coperte.\n- Altre zone: pozzo e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna, la cima del pozzo e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va solo un Re, o una sequenza che comincia con un Re.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: una carta può tornare dalle basi alle colonne.\n- Regole non applicate: il punteggio in denaro, che non cambia le mosse.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "scarti_pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.56,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.28,
+        "larghezza": 1.0,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 24,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "scarti_pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "tutte",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "scarti_pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_colonna",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "scarti_pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La sezione sulla variante dice solo che si gira una carta alla volta, che il tallone si percorre una volta e come si paga: preparazione, costruzione e vittoria sono quelle del Klondike descritto nella stessa pagina.",
+    "La carta in cima a una base può tornare su una colonna: le regole non lo dicono, ma la pagina lo cita come mossa nella didascalia di una partita persa.",
+    "Un Re (o una sequenza che inizia con un Re) è l'unica cosa che può occupare una colonna vuota, come nel Klondike classico.",
+    "La partita è vinta solo con tutte le 52 carte sulle basi; il risultato sono le carte rimaste fuori dalle basi, da cui si ricava l'incasso (5 $ × carte sulle basi)."
+  ],
+  "regole_non_esprimibili": [
+    "Punteggio in denaro: posta di 50 $ per partita e 5 $ incassati per ogni carta portata sulle basi (non cambia le mosse possibili)."
+  ],
+  "alternative": [
+    {
+      "assunzione": "La carta in cima a una base può tornare su una colonna: le regole non lo dicono, ma la pagina lo cita come mossa nella didascalia di una partita persa.",
+      "modifiche": [
+        [
+          "-m",
+          "base_colonna"
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta in cima a una base può tornare su una colonna: le regole non lo dicono, ma la pagina lo cita come mossa nella didascalia di una partita persa.",
+          "Risposta «No»: le carte delle basi non tornano sulle colonne."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Un Re (o una sequenza che inizia con un Re) è l'unica cosa che può occupare una colonna vuota, come nel Klondike classico.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un Re (o una sequenza che inizia con un Re) è l'unica cosa che può occupare una colonna vuota, come nel Klondike classico.",
+          "Risposta «No»: in una colonna vuota va qualsiasi carta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La partita è vinta solo con tutte le 52 carte sulle basi; il risultato sono le carte rimaste fuori dalle basi, da cui si ricava l'incasso (5 $ × carte sulle basi).",
+    "La sezione sulla variante dice solo che si gira una carta alla volta, che il tallone si percorre una volta e come si paga: preparazione, costruzione e vittoria sono quelle del Klondike descritto nella stessa pagina."
+  ]
+}

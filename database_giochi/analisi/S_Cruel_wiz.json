@@ -1,0 +1,220 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Cruel_wiz",
+    "titolo": "Cruel",
+    "fonte": "https://en.wikipedia.org/wiki/Cruel_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (20).\n\n2. Preparazione del tavolo\n- Tavolo: 12 pile da 4 carte (48 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle pile in discesa per seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: in qualsiasi momento si possono raccogliere le pile in ordine e ridistribuirle a 4 carte senza mescolare, fino a «Ridistribuzioni» volte.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; le regole non limitano le ridistribuzioni, il programma sì, per far finire la partita.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 20,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Pile",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.28,
+        "larghezza": 1.0,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "ridistribuisci",
+      "condizione": "sempre",
+      "parametro": "per:4,ordine"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le pile vuote non ricevono carte: la pagina ammette solo di posare una carta sul valore successivo dello stesso seme.",
+    "Le carte sono tutte scoperte: la pagina parla di carte esposte in cima alle pile e non dice di coprire le altre.",
+    "Le carte sulle basi non tornano sul tavolo: la pagina non prevede questa mossa.",
+    "La ridistribuzione è approssimata con quella del formato, che mescola le carte, le dà una per pila a giro e si può fare al massimo n_round volte (predefinito 9). Nel gioco vero non si mescola, si formano pile da 4 e non c'è limite.",
+    "Le 12 pile sono disposte su 2 righe da 6: la pagina dice solo che si raccolgono da sinistra a destra, riga per riga.",
+    "Le ridistribuzioni, senza limiti nelle regole, sono limitate dal parametro «Ridistribuzioni» per far finire la partita."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano sul tavolo: la pagina non prevede questa mossa.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sul tavolo: la pagina non prevede questa mossa.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le pile vuote non ricevono carte: la pagina ammette solo di posare una carta sul valore successivo dello stesso seme.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le pile vuote non ricevono carte: la pagina ammette solo di posare una carta sul valore successivo dello stesso seme.",
+          "Risposta «No»: una pila vuota accetta qualsiasi carta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le ridistribuzioni, senza limiti nelle regole, sono limitate dal parametro «Ridistribuzioni» per far finire la partita.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 99
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le ridistribuzioni, senza limiti nelle regole, sono limitate dal parametro «Ridistribuzioni» per far finire la partita.",
+          "Risposta «No»: le ridistribuzioni sono praticamente senza limite (99)."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le 12 pile sono disposte su 2 righe da 6: la pagina dice solo che si raccolgono da sinistra a destra, riga per riga.",
+    "Le carte sono tutte scoperte: la pagina parla di carte esposte in cima alle pile e non dice di coprire le altre."
+  ]
+}

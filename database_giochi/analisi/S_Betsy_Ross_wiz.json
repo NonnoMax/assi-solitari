@@ -1,0 +1,191 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Betsy_Ross_wiz",
+    "titolo": "Betsy Ross (Musical)",
+    "fonte": "https://en.wikipedia.org/wiki/Musical_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: 4 carte in fila, Asso, 2, 3 e 4, che indicano il passo delle basi e non si muovono.\n- Carte coperte: nessuna.\n- Tallone: 44 carte coperte.\n- Altre zone: 4 basi, che partono da un 2, un 4, un 6 e un 8; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: 4, di qualsiasi seme, in salita di 1 in 1 dal 2, di 2 in 2 dal 4, di 3 in 3 dal 6 e di 4 in 4 dall'8; dopo il Re si continua a contare dall'Asso; ognuna finisce con il Re.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tallone e pozzo sono vuoti: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nel tallone e nel pozzo (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: portare la cima del pozzo su una base non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.6067,
+        "larghezza": 0.1351,
+        "altezza": 0.2809
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.25,
+        "y": 0.6067,
+        "larghezza": 0.1351,
+        "altezza": 0.2809
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi (passo 1, 2, 3, 4)",
+      "pile": 4,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3034,
+        "larghezza": 1.0,
+        "altezza": 0.2809
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "indicatori",
+      "tipo": "griglia",
+      "pile": 4,
+      "sistemate": true,
+      "etichetta": "Indicatori",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.2809
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "indicatori",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "1:*,2:*,3:*,4:*"
+    },
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "2:*,4:*,6:*,8:*"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 44,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,passo:posto,fino:K"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,pozzo)"
+  },
+  "assunzioni": [
+    "I semi non contano, né per le carte di partenza né per costruire le basi: la pagina indica solo i valori.",
+    "Le basi finiscono con il Re, dopo 12 carte ciascuna, come nelle sequenze della tabella.",
+    "Il tallone si gira una carta alla volta e il pozzo si capovolge senza mescolare, al massimo due volte (tre giri in tutto).",
+    "Giocare la cima del pozzo su una base è facoltativo: la pagina dice «se possibile e/o necessario».",
+    "Le carte già sulle basi non si spostano più.",
+    "La vittoria richiede che siano vuoti sia il tallone sia il pozzo."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Giocare la cima del pozzo su una base è facoltativo: la pagina dice «se possibile e/o necessario».",
+      "modifiche": [
+        [
+          "q",
+          "pozzo_base",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Giocare la cima del pozzo su una base è facoltativo: la pagina dice «se possibile e/o necessario».",
+          "Risposta «No»: una carta che può andare su una base ci va obbligatoriamente."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "I semi non contano, né per le carte di partenza né per costruire le basi: la pagina indica solo i valori.",
+    "La vittoria richiede che siano vuoti sia il tallone sia il pozzo.",
+    "Le carte già sulle basi non si spostano più."
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Nonna_del_Colonnello_wiz",
+    "titolo": "Nonna del Colonnello",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\nDue mazzi da 52 carte, uno per giocatore (104 carte in tutto).\n\n2. Preparazione del tavolo\n- I due giocatori siedono ai lati opposti del tavolo; ognuno mischia il proprio mazzo e lo fa tagliare al compagno.\n- Ognuno dispone davanti a sé uno schieramento di 4 colonne da 4 pacchetti (16 pacchetti da 3 carte coperte, 48 carte).\n- Le 4 carte rimaste di ciascuno formano il suo tallone.\n\n3. Mosse ammesse\n- Chi comincia scopre una a una le 16 carte in cima ai pacchetti del proprio schieramento.\n- Il secondo giocatore fa altrettanto; quando scopre una carta che ha una carta dello stesso valore nello schieramento dell'avversario la scarta subito, e l'avversario deve scartare la carta corrispondente nel proprio schieramento.\n- Terminata la scopertura, le carte rimaste coperte (sotto i pacchetti la cui carta in cima è stata eliminata) si scoprono a turno, cominciando dal primo giocatore.\n- Quando il gioco appare bloccato si ricorre al tallone.\n\n4. Condizione di vittoria\n- Scopo: eliminare da entrambi gli schieramenti tutte le carte appaiate, cioè a coppie dello stesso valore.\n- Vince chi è di turno quando si elimina l'ultima coppia.\n- Nella simulazione a un giocatore il risultato è il numero di carte rimaste (0 = vittoria).",
+    "giocatori": 2
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "schieramento_a",
+      "tipo": "colonne",
+      "etichetta": "Schieramento del primo giocatore",
+      "pile": 16,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.5,
+        "larghezza": 1.0,
+        "altezza": 0.5
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "schieramento_b",
+      "tipo": "colonne",
+      "etichetta": "Schieramento del secondo giocatore",
+      "pile": 16,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.45
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Talloni",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.45,
+        "larghezza": 0.1,
+        "altezza": 0.1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "schieramento_a",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "schieramento_b",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 8,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "elimina_coppie",
+      "da": "coppia(zona)",
+      "da_zona": "schieramento_a,schieramento_b",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "stesso_valore",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il gioco è per due giocatori; lo si approssima come solitario con i due schieramenti sul tavolo, in cui si può eliminare qualsiasi coppia dello stesso valore.",
+    "Ogni schieramento ha 16 pacchetti da 3 carte (48 carte) e 4 di tallone: il testo prevede 4 colonne da 4 pacchetti, con un avanzo di 4 carte, e 16×3+4 = 52.",
+    "Le carte in cima ai pacchetti sono distribuite scoperte, mentre il testo le fa scoprire a turno; non è un'informazione che cambi le mosse possibili.",
+    "I due talloni da 4 carte sono uniti in un'unica pila di 8 carte.",
+    "La pagina non dice come si usa il tallone (lo cita solo per il caso di stallo): nella simulazione le sue carte non entrano in gioco e contano come carte rimaste.",
+    "La pagina non definisce la sconfitta; si assume nessuna_mossa."
+  ],
+  "regole_non_esprimibili": [
+    "Gioco a due giocatori con turni alterni e scopertura a turno delle carte, con chi comincia deciso dalla sorte.",
+    "Le coppie vanno eliminate tra i due schieramenti (una carta per parte): l'avversario deve scartare subito la carta corrispondente nel proprio. Il formato permette solo coppie in qualsiasi punto delle zone.",
+    "Velocità di reazione («con prontezza») nello scartare la carta appaiata.",
+    "Vince chi è di turno quando si elimina l'ultima coppia.",
+    "Uso del tallone, che la pagina cita solo come ripiego in caso di stallo."
+  ]
+}

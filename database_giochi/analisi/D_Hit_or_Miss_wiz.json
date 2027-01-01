@@ -1,0 +1,149 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Hit_or_Miss_wiz",
+    "titolo": "Hit or Miss",
+    "fonte": "https://en.wikipedia.org/wiki/Hit_or_Miss_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Max ribaltamenti (99).\n\n2. Preparazione del tavolo\n- Tavolo: nessuna carta: si gioca solo con tallone e pozzo.\n- Carte coperte: tutte.\n- Tallone: 52 carte coperte.\n- Altre zone: pozzo e carte eliminate, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta appena girata.\n- Eliminazioni: la carta girata, se ha il valore detto in quel momento contando Asso, 2, 3 e così via fino al Re, e poi da capo.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata», contando un valore a ogni pescata.\n- Giri del tallone: finito il tallone si capovolge il pozzo, fino a «Max ribaltamenti» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: il conteggio continua da un giro all'altro senza ripartire dall'Asso.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: due giri di seguito senza eliminare niente, o ribaltamenti finiti.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Max ribaltamenti",
+      "tipo": "intero",
+      "min": 0,
+      "max": 99,
+      "default": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.35,
+        "larghezza": 0.14,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.43,
+        "y": 0.35,
+        "larghezza": 0.14,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "eliminate",
+      "tipo": "scarti",
+      "etichetta": "Carte colpite",
+      "posizione": {
+        "x": 0.71,
+        "y": 0.35,
+        "larghezza": 0.14,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "conteggio",
+      "tipo": "contatore",
+      "etichetta": "Detto a voce",
+      "conta": "mosse(gira)",
+      "posizione": {
+        "x": 0.43,
+        "y": 0.05,
+        "larghezza": 0.14,
+        "altezza": 0.15
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colpita",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "effetto": "obbligatoria",
+      "condizione": "sempre",
+      "parametro": "| contato:conteggio, volte:1"
+    },
+    {
+      "nome": "gira",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "| azzera:colpita, a_vuoto:colpita",
+      "effetto": "ricicla_illimitato"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "carte_rimaste",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Quando il tallone finisce, il pozzo si capovolge senza mescolare: la pagina dice solo che le carte si raccolgono e si ridistribuiscono. La pagina non pone limiti ai giri: il parametro «Max ribaltamenti» (predefinito 99) serve solo a non girare all'infinito; la partita finisce prima, con due giri di seguito senza colpi (servono al massimo 37 ribaltamenti). Con 3 ribaltamenti non si vince mai.",
+    "Ogni giro comprende tutte le carte non ancora eliminate. La sconfitta arriva dopo due giri consecutivi senza colpi: la pagina dice anche che si continua finché in un giro ci sono carte colpite, ma qui vale la regola più specifica dei due giri.",
+    "Il conteggio non riparte dall'Asso a ogni nuovo giro, come dice la pagina.",
+    "La variante «The Harvest» con 32 carte, che conta dal 7 all'Asso, non è inclusa.",
+    "La pagina dà 1 probabilità su 50 di vincere (Morehead e Mott-Smith, 1949); con queste regole la simulazione dà circa 2 su 1000, confermata da una simulazione indipendente delle sole regole."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Il conteggio non riparte dall'Asso a ogni nuovo giro, come dice la pagina.",
+    "La pagina dà 1 probabilità su 50 di vincere (Morehead e Mott-Smith, 1949); con queste regole la simulazione dà circa 2 su 1000, confermata da una simulazione indipendente delle sole regole.",
+    "La variante «The Harvest» con 32 carte, che conta dal 7 all'Asso, non è inclusa."
+  ]
+}

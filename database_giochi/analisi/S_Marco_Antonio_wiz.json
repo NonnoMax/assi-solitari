@@ -1,0 +1,246 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Marco_Antonio_wiz",
+    "titolo": "Marco Antonio",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: tre serie: 2, 3, 4 e Fante; 5, 6, 7 e Donna; 8, 9, 10 e Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: le 12 pile della M, con gli 8, i 5 e i 2 (12 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 40 carte coperte.\n- Altre zone: casella per gli Assi e le 9 caselle della A, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: la cima di ogni casella della A.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: dalle caselle della A alle pile della M, per seme: 9, 10 e Re sugli 8; 6, 7 e Donna sui 5; 3, 4 e Fante sui 2; gli Assi nella loro casella.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una casella vuota della A va la carta girata.\n- Uso del tallone: si gira una carta alla volta e si mette in cima a una casella qualsiasi della A.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 12 serie sono complete e gli Assi sono nella loro casella.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non sistemate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: le caselle della A sono 9 e tengono quante carte si vuole; fra loro non si spostano carte.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "assi",
+      "tipo": "pila",
+      "etichetta": "Assi",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "otto",
+      "tipo": "griglia",
+      "etichetta": "Sugli 8: 9, 10, K",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 0.33,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "cinque",
+      "tipo": "griglia",
+      "etichetta": "Sui 5: 6, 7, Q",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.34,
+        "y": 0.22,
+        "larghezza": 0.33,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "due",
+      "tipo": "griglia",
+      "etichetta": "Sui 2: 3, 4, J",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.68,
+        "y": 0.22,
+        "larghezza": 0.32,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "lettera_a",
+      "tipo": "griglia",
+      "etichetta": "Lettera A",
+      "pile": 9,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.58,
+        "larghezza": 1.0,
+        "altezza": 0.42
+      },
+      "forma": {
+        "colonne": 9,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "otto",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "8",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "cinque",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "5",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "due",
+      "schema": "scelte",
+      "carte": 4,
+      "scelte": "2",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 40,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "asso",
+      "da": "ogni_pila(zona)",
+      "da_zona": "lettera_a",
+      "a": "cima(zona)",
+      "a_zona": "assi",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su_otto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "lettera_a",
+      "a": "ogni_pila(zona)",
+      "a_zona": "otto",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "sale,stesso_seme,sequenza:8.9.10.K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su_cinque",
+      "da": "ogni_pila(zona)",
+      "da_zona": "lettera_a",
+      "a": "ogni_pila(zona)",
+      "a_zona": "cinque",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "sale,stesso_seme,sequenza:5.6.7.Q",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "su_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "lettera_a",
+      "a": "ogni_pila(zona)",
+      "a_zona": "due",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "sale,stesso_seme,sequenza:2.3.4.J",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "lettera_a",
+      "condizione": "sempre",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La lettera A: il disegno della pagina è illeggibile (testo OCR corrotto). Si assumono 9 caselle, ognuna capace di una pila di carte scoperte; il numero reale e la forma sono ignoti.",
+    "Le carte del tallone si posano una alla volta nelle caselle della A, a scelta del giocatore, e da una casella si prende solo la carta in cima. Gli spostamenti tra caselle della A non sono ammessi (la pagina non li menziona).",
+    "Le sequenze sulla M salgono per seme saltando valori: 8-9-10-K, 5-6-7-Q, 2-3-4-J. Si assume che la sintassi «sequenza:8.9.10.K» includa la carta di partenza.",
+    "Gli Assi vanno in un'unica casella senza distinzione di seme, in ordine qualsiasi; la pagina non dice se possano andarci direttamente dal tallone, quindi passano dalla A.",
+    "Una sola smazzata: il tallone si usa una volta. Sconfitta: nessuna mossa possibile (la pagina non la definisce).",
+    "Il risultato è il numero di carte non sistemate: le carte in M e le carte nella casella degli Assi contano come sistemate, quelle nel tallone e nella A no.",
+    "La forma esatta della lettera A (numero e disposizione delle caselle) non è ricavabile dalla pagina: si assumono nove caselle in griglia."
+  ],
+  "note": [
+    "Il risultato è il numero di carte non sistemate: le carte in M e le carte nella casella degli Assi contano come sistemate, quelle nel tallone e nella A no."
+  ]
+}

@@ -1,0 +1,38 @@
+# A ogni modifica controlla i giochi. Gira solo nel repository pubblico, non nell'officina.
+name: Controlli / Checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  giochi:
+    if: github.repository != 'NonnoMax/analizzatore_solitari'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Librerie
+        run: pip install -r requirements.txt
+      - name: Validator
+        # core.validator esce con 0 anche se trova errori: li si conta qui
+        run: |
+          python - <<'FINE'
+          import sys
+          from core import validator
+          errori = {f: e for f in validator.get_files_from_path("giochi/") for e, _ in [validator.validate_file(f)] if e}
+          for f, e in errori.items():
+              print(f, *e, sep="\n  ")
+          sys.exit(1 if errori else 0)
+          FINE
+      - name: Struttura comune
+        # D_Strappacamicia, scritto a mano, ha differenze note: si lascia fuori
+        run: |
+          python -m tools.verifica_struttura $(cd giochi && ls [DS]_*.py | sed 's/\.py$//' | grep -vx D_Strappacamicia)

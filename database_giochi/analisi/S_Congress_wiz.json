@@ -1,0 +1,428 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Congress_wiz",
+    "titolo": "Congress",
+    "fonte": "https://en.wikipedia.org/wiki/Congress_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 8 pile da una carta (8 in tutto), in due file da 4.\n- Carte coperte: nessuna.\n- Tallone: 96 carte coperte.\n- Altre zone: pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle pile in discesa, di qualsiasi seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila vuota va qualsiasi carta, dal pozzo o dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; riempire una pila vuota non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi1",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (primo mazzo)",
+      "posizione": {
+        "x": 0.22,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi2",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (secondo mazzo)",
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Tavolo",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.27,
+        "larghezza": 1.0,
+        "altezza": 0.73
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 96,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base1",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base2",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_spazio",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le due colonne da 4 carte sono 8 pile del tavolo con una carta scoperta ciascuna, su cui si costruisce separatamente.",
+    "Le basi sono 8, due per seme (la pagina non ne dice il numero, ma servono per le 104 carte). Gli Assi non sono distribuiti in partenza: quella è la variante Parliament.",
+    "Un posto vuoto si riempie solo con la cima del tallone o del pozzo, non con una carta di un'altra pila del tavolo.",
+    "Il riempimento di un posto vuoto non è obbligatorio né immediato: il giocatore sceglie quando farlo e da dove prendere la carta (la pagina non lo precisa).",
+    "La carta in cima al pozzo può andare sia sulle basi sia sulle pile del tavolo.",
+    "Si può girare una carta dal tallone anche se restano mosse sul tavolo: la pagina dice di farlo quando non se ne possono fare, qui è solo l'ultima per priorità.",
+    "«Si distribuisce una sola volta» significa che il pozzo non si ribalta mai per tornare tallone.",
+    "Le carte sulle basi non tornano sul tavolo.",
+    "Sul tavolo non si va dall'Asso al Re: su un Asso non si può mettere nulla.",
+    "Disposizione sullo schermo: le 8 pile del tavolo sono in un'unica riga sotto le basi, invece che in due colonne ai lati; le regole non cambiano."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano sul tavolo.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "riporta_basi1",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi1",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi1",
+          "riporta_basi2",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi2",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sul tavolo.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Un posto vuoto si riempie solo con la cima del tallone o del pozzo, non con una carta di un'altra pila del tavolo.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un posto vuoto si riempie solo con la cima del tallone o del pozzo, non con una carta di un'altra pila del tavolo.",
+          "Risposta «No»: un posto vuoto accetta anche la carta di un'altra pila."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il riempimento di un posto vuoto non è obbligatorio né immediato: il giocatore sceglie quando farlo e da dove prendere la carta (la pagina non lo precisa).",
+      "modifiche": [
+        [
+          "q",
+          "tallone_spazio",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento di un posto vuoto non è obbligatorio né immediato: il giocatore sceglie quando farlo e da dove prendere la carta (la pagina non lo precisa).",
+          "Risposta «No»: riempire un posto vuoto è obbligatorio."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si può girare una carta dal tallone anche se restano mosse sul tavolo: la pagina dice di farlo quando non se ne possono fare, qui è solo l'ultima per priorità.",
+      "modifiche": [
+        [
+          "q",
+          "pesca",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Si può girare una carta dal tallone anche se restano mosse sul tavolo: la pagina dice di farlo quando non se ne possono fare, qui è solo l'ultima per priorità.",
+          "Risposta «No»: si gira dal tallone solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Disposizione sullo schermo: le 8 pile del tavolo sono in un'unica riga sotto le basi, invece che in due colonne ai lati; le regole non cambiano.",
+      "modifiche": [
+        [
+          "z",
+          "colonne",
+          {
+            "tipo": "righe",
+            "disposizione": "specchio"
+          }
+        ],
+        [
+          "t",
+          "colonne",
+          {
+            "tipo": "colonna",
+            "x": 12,
+            "y": 12,
+            "w": 296,
+            "h": 330,
+            "props": {
+              "tipo_zona": "righe",
+              "disposizione": "specchio"
+            }
+          }
+        ],
+        [
+          "t",
+          "basi1",
+          {
+            "tipo": "colonna",
+            "x": 140,
+            "y": 14,
+            "w": 40,
+            "h": 160
+          }
+        ],
+        [
+          "t",
+          "basi2",
+          {
+            "tipo": "colonna",
+            "x": 140,
+            "y": 178,
+            "w": 40,
+            "h": 160
+          }
+        ],
+        [
+          "t",
+          "tallone",
+          {
+            "x": 12,
+            "y": 352
+          }
+        ],
+        [
+          "t",
+          "pozzo",
+          {
+            "x": 56,
+            "y": 352
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Disposizione sullo schermo: le 8 pile del tavolo sono in un'unica riga sotto le basi, invece che in due colonne ai lati; le regole non cambiano.",
+          "Risposta «No»: le 8 pile stanno in due colonne ai lati delle basi."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Sul tavolo non si va dall'Asso al Re: su un Asso non si può mettere nulla.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione": "scende_circolare"
+          }
+        ],
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione": "scende_circolare"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sul tavolo non si va dall'Asso al Re: su un Asso non si può mettere nulla.",
+          "Risposta «No»: sull'Asso si può posare il Re."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Disposizione sullo schermo: le 8 pile del tavolo sono in un'unica riga sotto le basi, invece che in due colonne ai lati; le regole non cambiano.",
+    "La carta in cima al pozzo può andare sia sulle basi sia sulle pile del tavolo.",
+    "Le basi sono 8, due per seme (la pagina non ne dice il numero, ma servono per le 104 carte). Gli Assi non sono distribuiti in partenza: quella è la variante Parliament.",
+    "Le due colonne da 4 carte sono 8 pile del tavolo con una carta scoperta ciascuna, su cui si costruisce separatamente.",
+    "«Si distribuisce una sola volta» significa che il pozzo non si ribalta mai per tornare tallone."
+  ]
+}

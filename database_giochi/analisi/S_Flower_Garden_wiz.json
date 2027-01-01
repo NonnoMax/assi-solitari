@@ -1,0 +1,305 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Flower_Garden_wiz",
+    "titolo": "Flower Garden",
+    "fonte": "https://en.wikipedia.org/wiki/Flower_Garden_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 6 colonne da 6 carte (36 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 16 carte di riserva, il mazzo di fiori; 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e tutte le carte della riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa, di qualsiasi seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna vuota va qualsiasi carta; la riserva non si riempie.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.56,
+        "y": 0.0,
+        "larghezza": 0.44,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Aiuole",
+      "pile": 6,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.24,
+        "larghezza": 1.0,
+        "altezza": 0.46
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Bouquet (riserva)",
+      "pile": 16,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.72,
+        "larghezza": 1.0,
+        "altezza": 0.28
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 6,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "a_giro",
+      "carte": 16,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le carte delle colonne sono tutte scoperte: la pagina non lo dice esplicitamente, è la regola classica del gioco.",
+    "Le basi partono vuote e gli Assi vi si portano durante il gioco: la pagina dice di liberare prima gli Assi.",
+    "«Built down regardless of suit» significa scendere esattamente di un valore, con qualsiasi seme; sull'Asso non va nessuna carta (niente giro dall'Asso al Re).",
+    "Le carte della riserva usate non vengono sostituite e nella riserva non si può mettere nessuna carta.",
+    "Le carte sulle basi non tornano sulle colonne: la pagina non prevede questa mossa.",
+    "Sconfitta quando non ci sono più mosse utili: la pagina non la definisce.",
+    "Si usa la versione principale (6 colonne da 6 e riserva di 16), non la variante più facile con 7 colonne da 5 e riserva di 17."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano sulle colonne: la pagina non prevede questa mossa.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sulle colonne: la pagina non prevede questa mossa.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte della riserva usate non vengono sostituite e nella riserva non si può mettere nessuna carta.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "colonna_colonna_in_riserva",
+          {
+            "a_zona": "riserva",
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte della riserva usate non vengono sostituite e nella riserva non si può mettere nessuna carta.",
+          "Risposta «No»: nei posti vuoti della riserva si può mettere una carta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si usa la versione principale (6 colonne da 6 e riserva di 16), non la variante più facile con 7 colonne da 5 e riserva di 17.",
+      "modifiche": [
+        [
+          "z",
+          "colonne",
+          {
+            "n": 7
+          }
+        ],
+        [
+          "d",
+          "colonne",
+          {
+            "carte": 5
+          }
+        ],
+        [
+          "z",
+          "riserva",
+          {
+            "n": 17
+          }
+        ],
+        [
+          "d",
+          "riserva",
+          {
+            "carte": 17
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si usa la versione principale (6 colonne da 6 e riserva di 16), non la variante più facile con 7 colonne da 5 e riserva di 17.",
+          "Risposta «No»: 7 colonne da 5 carte e una riserva di 17."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte delle colonne sono tutte scoperte: la pagina non lo dice esplicitamente, è la regola classica del gioco.",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "coperte": "tranne_ultima"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte delle colonne sono tutte scoperte: la pagina non lo dice esplicitamente, è la regola classica del gioco.",
+          "Risposta «No»: solo l'ultima carta di ogni pila è scoperta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "«Built down regardless of suit» significa scendere esattamente di un valore, con qualsiasi seme; sull'Asso non va nessuna carta (niente giro dall'Asso al Re).",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione": "costruzione",
+            "param": "scende,giro"
+          }
+        ],
+        [
+          "m",
+          "riserva_colonna",
+          {
+            "condizione": "costruzione",
+            "param": "scende,giro"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«Built down regardless of suit» significa scendere esattamente di un valore, con qualsiasi seme; sull'Asso non va nessuna carta (niente giro dall'Asso al Re).",
+          "Risposta «No»: fra Re e Asso si può girare."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta quando non ci sono più mosse utili: la pagina non la definisce."
+  ]
+}

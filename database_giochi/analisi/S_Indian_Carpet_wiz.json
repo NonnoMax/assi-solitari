@@ -1,0 +1,302 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Indian_Carpet_wiz",
+    "titolo": "Indian Carpet",
+    "fonte": "https://en.wikipedia.org/wiki/Crazy_Quilt_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: un tappeto di 8 file da 8 carte (64 in tutto), alternate in verticale e in orizzontale.\n- Carte coperte: nessuna.\n- Tallone: 32 carte coperte.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: quelle del tappeto con almeno un lato corto libero, e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: dal tappeto al pozzo, su una carta dello stesso seme che vale uno in più o in meno.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: Asso e Re non sono vicini; su un pozzo vuoto non va nessuna carta del tappeto.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 1,
+      "max": 3
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti",
+      "posizione": {
+        "x": 0,
+        "y": 0,
+        "larghezza": 0.38,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti",
+      "posizione": {
+        "x": 0.62,
+        "y": 0,
+        "larghezza": 0.38,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.4,
+        "y": 0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.51,
+        "y": 0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "quilt",
+      "tipo": "griglia",
+      "pile": 64,
+      "etichetta": "Quilt",
+      "posizione": {
+        "x": 0,
+        "y": 0.23,
+        "larghezza": 1,
+        "altezza": 0.77
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 8
+      },
+      "disposizione": "trapunta"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "re",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "quilt",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 32,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "quilt_base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "quilt",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| trapunta:8",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "quilt_base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "quilt",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| trapunta:8",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_su",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_giu",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "quilt_pozzo",
+      "da": "ogni_pila(zona)",
+      "da_zona": "quilt",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "stesso_seme",
+      "operatore": "e",
+      "condizione2": "adiacente_rango",
+      "parametro": "| trapunta:8",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Indian Carpet è la variante del Crazy Quilt con una ridistribuzione in più: due in tutto (tre passaggi del tallone). La pagina usa il nome «Indian Carpet» anche come sinonimo del gioco base, che ne ammette una sola; qui si segue la sezione «Variants».",
+    "Il quilt è approssimato con 16 pile da 4 carte scoperte, in cui è libera solo l'ultima: all'inizio le carte libere sono 16, come nel quilt vero, ma l'ordine in cui si liberano le altre è diverso.",
+    "La costruzione sul pozzo è per seme, di un valore in su o in giù, anche cambiando verso, senza passare tra Re e Asso (la pagina non lo dice).",
+    "Le carte non si spostano tra le basi né dalle basi al pozzo (la pagina non lo prevede).",
+    "Sconfitta: nessuna mossa possibile e ridistribuzioni esaurite (la pagina non la definisce).",
+    "Le carte sul bordo del quilt contano come libere; la prima in alto a sinistra è verticale."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte non si spostano tra le basi né dalle basi al pozzo (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "quilt_pozzo",
+          "quilt_pozzo_dalle_basi_su",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_su",
+            "param": ""
+          }
+        ],
+        [
+          "cp",
+          "quilt_pozzo",
+          "quilt_pozzo_dalle_basi_giu",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_giu",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non si spostano tra le basi né dalle basi al pozzo (la pagina non lo prevede).",
+          "Risposta «No»: le carte delle basi possono passare sul pozzo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Indian Carpet è la variante del Crazy Quilt con una ridistribuzione in più: due in tutto (tre passaggi del tallone). La pagina usa il nome «Indian Carpet» anche come sinonimo del gioco base, che ne ammette una sola; qui si segue la sezione «Variants».",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Indian Carpet è la variante del Crazy Quilt con una ridistribuzione in più: due in tutto (tre passaggi del tallone). La pagina usa il nome «Indian Carpet» anche come sinonimo del gioco base, che ne ammette una sola; qui si segue la sezione «Variants».",
+          "Risposta «No»: un solo ribaltamento (due passaggi in tutto)."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La costruzione sul pozzo è per seme, di un valore in su o in giù, anche cambiando verso, senza passare tra Re e Asso (la pagina non lo dice).",
+      "modifiche": [
+        [
+          "m",
+          "quilt_pozzo",
+          {
+            "condizione2": "adiacente_rango_circolare"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La costruzione sul pozzo è per seme, di un valore in su o in giù, anche cambiando verso, senza passare tra Re e Asso (la pagina non lo dice).",
+          "Risposta «No»: fra Re e Asso si può girare."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: nessuna mossa possibile e ridistribuzioni esaurite (la pagina non la definisce)."
+  ]
+}

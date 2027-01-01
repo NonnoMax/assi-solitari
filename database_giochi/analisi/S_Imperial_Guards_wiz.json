@@ -1,0 +1,283 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Imperial_Guards_wiz",
+    "titolo": "Imperial Guards",
+    "fonte": "https://en.wikipedia.org/wiki/Miss_Milligan",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 colonne da una carta (8 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 96 carte coperte.\n- Altre zone: posto di riserva e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la cima della riserva.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra e dalla riserva alle colonne.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza.\n- Uso del tallone: si dà una carta scoperta a ogni colonna, anche se è vuota.\n- Giri del tallone: uno solo.\n- Regole particolari: finito il tallone, nella riserva vuota si può mettere da parte una carta o una sequenza.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      },
+      "pile": 1
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.26,
+        "y": 0.0,
+        "larghezza": 0.74,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.26,
+        "larghezza": 1.0,
+        "altezza": 0.74
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 96,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota"
+    },
+    {
+      "nome": "da_riserva",
+      "da": "sequenza(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "effetto": "nessuno",
+      "parametro": "tutte",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "in_riserva",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "colore_alterno_scende",
+      "effetto": "nessuno",
+      "parametro": "tutte | vuote:tallone+riserva",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "metti_in_riserva",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "| restano:tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(tallone,riserva,colonne)",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice solo che Imperial Guards permette di riempire le colonne vuote con qualsiasi carta: tutte le altre regole, riserva compresa, sono quelle di Miss Milligan.",
+    "Su una colonna vuota va anche una sequenza che inizia con una carta qualsiasi.",
+    "Le basi sono 8, due per seme, e partono vuote: la pagina dice solo che gli Assi disponibili vanno sulle basi e si costruisce per seme (due mazzi).",
+    "Le carte sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+    "La riserva contiene una sola carta, come in alcune versioni delle regole; la regola prevalente secondo la pagina permette anche un'intera sequenza.",
+    "La riserva si usa finito il tallone, in qualsiasi momento.",
+    "La distribuzione dal tallone è permessa anche con colonne vuote, come dice la pagina («whether full or empty»)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Su una colonna vuota va anche una sequenza che inizia con una carta qualsiasi.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "re_su_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "da_riserva",
+          {
+            "condizione2": "re_su_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Su una colonna vuota va anche una sequenza che inizia con una carta qualsiasi.",
+          "Risposta «No»: su una colonna vuota va solo una sequenza che comincia con un Re."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La distribuzione dal tallone è permessa anche con colonne vuote, come dice la pagina («whether full or empty»).",
+      "modifiche": [
+        [
+          "m",
+          "distribuisci",
+          {
+            "condizione": "nessuna_pila_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La distribuzione dal tallone è permessa anche con colonne vuote, come dice la pagina («whether full or empty»).",
+          "Risposta «No»: non si distribuisce se ci sono colonne vuote."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le basi sono 8, due per seme, e partono vuote: la pagina dice solo che gli Assi disponibili vanno sulle basi e si costruisce per seme (due mazzi)."
+  ]
+}

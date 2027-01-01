@@ -1,0 +1,191 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Precedence_wiz",
+    "titolo": "Precedence",
+    "fonte": "https://en.wikipedia.org/wiki/Precedence_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: non applicabile.\n- Carte coperte: nessuna.\n- Tallone: 103 carte coperte.\n- Altre zone: 8 basi in fila, la prima con un Re e 7 vuote; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: 8, di qualsiasi seme, in discesa fino a 13 carte, con il Re sull'Asso; partono nell'ordine Re, Donna, Fante, 10, 9, 8, 7 e 6; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: una base si apre solo quando è aperta quella alla sua sinistra.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: portare una carta sulle basi non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.13,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "colonne",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "re_sulle_prime",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 103
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "base_in_sequenza",
+      "parametro": "scende,giro,massimo:13",
+      "operatore": "o",
+      "condizione2": "costruzione"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": "tallone,pozzo"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,pozzo)"
+  },
+  "assunzioni": [
+    "Approssimazione, diversa dal gioco vero: tutte le 8 basi iniziano con un Re e scendono fino all'Asso, con qualsiasi seme. Le basi vere iniziano con K, Q, J, 10, 9, 8, 7 e 6 in quest'ordine. La versione generata non va considerata Precedence e le sue percentuali di vittoria non valgono per il gioco originale.",
+    "Primo Re: la pagina dice che si toglie dal mazzo all'inizio, ma riporta anche che in alcune versioni si mette sulla prima base il primo Re che esce. Qui si usa la seconda, perché la distribuzione non permette di estrarre un solo Re.",
+    "La carta girata dal tallone passa nel pozzo e da lì può andare subito su una base: equivale a giocarla direttamente.",
+    "Giocare una carta sulle basi non è obbligatorio: la pagina dice che la carta si può giocare o mettere nel pozzo.",
+    "Le carte già sulle basi non si spostano (la pagina non prevede questa mossa).",
+    "«Il tallone si esaurisce la terza volta» significa tre passate in tutto, con due ribaltamenti; la carta in cima al pozzo si può ancora giocare prima della fine.",
+    "La vittoria si controlla con tallone e pozzo vuoti, perché le basi sono pile ordinarie e non basi per seme."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La carta girata dal tallone passa nel pozzo e da lì può andare subito su una base: equivale a giocarla direttamente.",
+    "La vittoria si controlla con tallone e pozzo vuoti, perché le basi sono pile ordinarie e non basi per seme."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Le carte già sulle basi non si spostano (la pagina non prevede questa mossa).",
+      "modifiche": [
+        [
+          "cp",
+          "pesca",
+          "pesca_riporta_basi",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non si spostano (la pagina non prevede questa mossa).",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "«Il tallone si esaurisce la terza volta» significa tre passate in tutto, con due ribaltamenti; la carta in cima al pozzo si può ancora giocare prima della fine.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«Il tallone si esaurisce la terza volta» significa tre passate in tutto, con due ribaltamenti; la carta in cima al pozzo si può ancora giocare prima della fine.",
+          "Risposta «No»: un solo ribaltamento (due passaggi in tutto)."
+        ]
+      ]
+    }
+  ]
+}

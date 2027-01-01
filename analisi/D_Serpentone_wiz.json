@@ -1,0 +1,107 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Serpentone_wiz",
+    "titolo": "Serpentone (versione wizard)",
+    "fonte": "giochi/D_Serpentone.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40 o 52, un mazzo.\n- Ordine dei valori: conta solo che valori o semi siano uguali.\n- Opzioni: Tipo mazzo (40 carte).\n\n2. Preparazione del tavolo\n- Tavolo: una fila, vuota all'inizio.\n- Carte coperte: tutto il mazzo.\n- Tallone: tutto il mazzo, in mano.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della fila.\n- Eliminazioni: una carta dello stesso seme o valore di quella due posti più a destra.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: la fila si stringe.\n- Uso del tallone: si aggiunge una carta alla volta in fondo alla fila.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: finito il mazzo, restano solo 2 carte.\n- Sconfitta: finito il mazzo, restano più di 2 carte.\n- Risultato: carte rimaste oltre le 2 (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: si elimina appena si può, a partire dalla sinistra della fila.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40|52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Mazzo in mano",
+      "pile": 1,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.15
+      }
+    },
+    {
+      "nome": "fila",
+      "tipo": "file_aperte",
+      "etichetta": "Fila",
+      "pile": 1,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.2,
+        "larghezza": 1.0,
+        "altezza": 0.562
+      },
+      "disposizione": "serpente"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 40,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "elimina",
+      "da": "ogni_carta(zona)",
+      "da_zona": "fila",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "seme_o_valore",
+      "parametro": "+2",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(fila,tallone) - 2"
+  },
+  "assunzioni": [
+    "La carta eliminata è quella a sinistra (posizione j-2), confrontata con quella due posti più a destra, come nell'originale; si sceglie sempre la prima da sinistra.",
+    "Si gira una carta alla volta e si elimina appena si può, come si gioca dal vero (indicazione dell'utente): l'originale invece stende tutto il mazzo e poi elimina, quindi su alcuni mazzi il risultato è diverso."
+  ],
+  "regole_non_esprimibili": []
+}

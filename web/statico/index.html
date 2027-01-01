@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analizzatore Solitari</title>
+<link rel="icon" href="icona.png">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="stile.css">
+<script src="lingua.js"></script>
+<script src="tema.js"></script>
+</head>
+<body>
+<header class="barra">
+  <button id="apri-elenco" class="solo-stretto" aria-expanded="false" aria-controls="elenco">☰ Giochi</button>
+  <img src="icona.png" alt="" width="24" height="24">
+  <strong id="titolo-app">Analizzatore Solitari</strong>
+  <div id="menu" role="menubar" aria-label="Menu"></div>
+  <span id="versione" class="spento a-destra"></span>
+  <button id="nuovo-gioco" title="Costruisci un solitario nuovo, o modificane uno">Wizard</button>
+  <button id="spegni" title="Chiude il programma che serve questa pagina">Spegni</button>
+</header>
+
+<div class="corpo">
+  <nav id="elenco" aria-label="Giochi">
+    <div class="ricerca">
+      <input id="cerca" type="search" placeholder="Cerca un gioco" aria-label="Cerca un gioco" autocomplete="off">
+      <button id="apri-filtri" type="button" aria-haspopup="dialog">Filtri</button>
+    </div>
+    <p id="conteggio" class="spento" role="status">Carico i giochi…</p>
+    <p id="miei-titolo" class="titolo-elenco" hidden>I tuoi giochi</p>
+    <ul id="miei-giochi" hidden></ul>
+    <ul id="giochi"></ul>
+  </nav>
+
+  <main id="principale">
+    <section id="benvenuto" class="vuoto">
+      <h1>Scegli un gioco dall'elenco</h1>
+      <p>Potrai leggerne le regole, simulare molte partite e rivedere quelle più interessanti sul tavolo.</p>
+    </section>
+
+    <div id="gioco" hidden>
+      <section id="scheda" aria-label="Regole e parametri">
+        <h1 id="nome-gioco"></h1>
+        <p id="in-prova" hidden>Gioco in prova, non installato. <button id="torna-wizard" type="button">Torna al Wizard</button></p>
+        <div id="e-mio" hidden>
+          <span>Un tuo gioco, conservato in questo browser.</span>
+          <button id="mio-modifica" type="button">Modifica</button>
+          <button id="mio-scarica" type="button" title="Un file da conservare: si riapre qui, nel wizard, o nell'applicazione">Scarica</button>
+          <button id="mio-elimina" type="button">Elimina</button>
+        </div>
+        <details id="regole" open><summary>Regole</summary><div id="descrizione"></div>
+          <label class="spunta-na"><input type="checkbox" class="chk-na"> <span>Mostra voci inapplicabili</span></label></details>
+        <p id="nota" hidden></p>
+        <form id="parametri">
+          <div id="campi"></div>
+          <div class="fondo">
+          <div class="azioni">
+            <button id="avvia" class="primario" type="submit">Avvia analisi</button>
+            <button id="ferma" type="button" hidden>Ferma</button>
+            <button id="gioca" type="button" title="Gioca tu una partita, con questi parametri">Gioca a mano</button>
+            <button id="modifica" type="button" title="Apre le regole del gioco nel wizard: l'originale resta com'è">Apri nel Wizard</button>
+          </div>
+          <p id="stato" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <section id="risultati" aria-label="Risultati">
+        <div class="schede" role="tablist">
+          <button role="tab" id="tab-log" aria-controls="log" aria-selected="true">Log</button>
+          <button role="tab" id="tab-statistiche" aria-controls="statistiche" aria-selected="false" tabindex="-1">Statistiche</button>
+          <button role="tab" id="tab-frequenze" aria-controls="frequenze" aria-selected="false" tabindex="-1">Frequenze</button>
+          <button role="tab" id="tab-partita" aria-controls="partita" aria-selected="false" tabindex="-1">Partita</button>
+          <button role="tab" id="tab-mano" aria-controls="mano" aria-selected="false" tabindex="-1">Gioca a mano</button>
+        </div>
+        <div id="notevoli" hidden>
+          <span class="spento">Rivedi la partita</span>
+          <button data-tipo="vinta">Vinta</button>
+          <button data-tipo="migliore">Migliore persa</button>
+          <button data-tipo="peggiore">Peggiore persa</button>
+        </div>
+        <div role="tabpanel" id="log" aria-labelledby="tab-log" tabindex="0"></div>
+        <div role="tabpanel" id="statistiche" aria-labelledby="tab-statistiche" hidden></div>
+        <div role="tabpanel" id="frequenze" aria-labelledby="tab-frequenze" hidden></div>
+        <div role="tabpanel" id="partita" aria-labelledby="tab-partita" hidden>
+          <p id="partita-vuota" class="vuoto">Dopo un'analisi, scegli qui sopra quale partita rivedere.</p>
+          <div id="replay" hidden>
+            <div class="comandi">
+              <button id="r-inizio" title="Inizio" aria-label="Inizio">⏮</button>
+              <button id="r-prima" title="Mossa precedente (←)" aria-label="Mossa precedente">◀</button>
+              <button id="r-gioca">Riproduci</button>
+              <button id="r-dopo" title="Mossa successiva (→)" aria-label="Mossa successiva">▶</button>
+              <button id="r-fine" title="Fine" aria-label="Fine">⏭</button>
+              <input id="r-posizione" type="range" min="1" value="1" aria-label="Mossa">
+              <span id="r-numero"></span>
+              <label>Velocità <select id="r-velocita"><option value="900">Lenta</option><option value="350" selected>Media</option><option value="90">Veloce</option></select></label>
+              <label>Carte <select id="r-mazzo"></select></label>
+              <button id="r-mano" title="Gioca tu questo mazzo">Gioca a mano</button>
+              <button id="r-copia" title="Copia le carte negli appunti">Copia mazzo</button>
+              <button id="r-salva" title="Lo ritrovi nell'applicazione, in File → File salvati…, da rigiocare">Salva mazzo</button>
+              <span id="r-esito" role="status" hidden></span>
+            </div>
+            <p id="mossa"></p>
+            <div id="tavolo"></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="mano" aria-labelledby="tab-mano" hidden>
+          <div id="m-vuota" class="vuoto"><p id="m-motivo">Gioca tu una partita: le regole le controlla il programma.</p>
+            <button id="m-inizia" class="primario">Nuova partita</button></div>
+          <div id="m-partita" hidden>
+            <div class="comandi">
+              <button id="m-nuova">Nuova partita</button>
+              <button id="m-rigioca" title="Lo stesso mazzo, dall'inizio">Rigioca</button>
+              <button id="m-annulla" title="Ctrl+Z">Annulla mossa</button>
+              <button id="m-suggerisci" title="Tasto H">Suggerisci</button>
+              <button id="m-mosse" title="Che cosa si può fare adesso, e che cosa succede (anche con il tasto destro sul tavolo)" aria-haspopup="menu">Mosse possibili</button>
+              <button id="m-finisci" title="Fa le ultime mosse di una partita già vinta; in stallo controlla se è persa (tasto F)">Finisci la partita</button>
+              <button id="m-salva" title="Il mazzo di partenza va nel Database Partite, da rigiocare">Salva partita</button>
+              <button id="m-tavolo" title="Tasto M" hidden></button>
+              <label id="m-riempi"><input type="checkbox">Auto: riempi i vuoti</label>
+              <label id="m-obbligate"><input type="checkbox">Auto: mosse obbligate</label>
+              <span id="m-conti" class="spento a-destra"></span>
+            </div>
+            <div id="m-elenco" class="tendina" role="menu" aria-label="Mosse possibili" hidden></div>
+            <p id="m-messaggio" role="status"></p>
+            <div id="m-feltro"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="wizard" aria-label="Wizard" hidden>
+      <div class="w-barra">
+        <h1 id="w-nome"></h1>
+        <button id="w-prova" class="primario" type="button" title="Lo apre come gli altri giochi, per simularlo o giocarlo a mano">Prova il gioco</button>
+        <button id="w-salva" type="button" title="Lo mette tra i tuoi giochi, in questo browser">Salva</button>
+        <button id="w-scarica" type="button" title="Un file da conservare: si riapre qui o nell'applicazione">Scarica</button>
+        <button id="w-carica" type="button" title="Un gioco scaricato da qui, o esportato dall'applicazione">Apri un file…</button>
+        <input id="w-file" type="file" accept=".json,application/json" hidden>
+        <button id="w-annulla" type="button" disabled>Annulla modifica</button>
+        <button id="w-ricomincia" type="button">Gioco nuovo</button>
+      </div>
+      <div class="w-corpo">
+        <div class="w-sinistra">
+          <div id="w-passi" class="schede" role="tablist" aria-label="Passi"></div>
+          <div id="w-colonna">
+            <p id="w-testo" class="spento"></p>
+            <div id="w-campi"></div>
+          </div>
+          <div class="w-piede"><button id="w-indietro" type="button">◀ Indietro</button><button id="w-avanti" type="button" class="a-destra"></button></div>
+        </div>
+        <div class="w-destra">
+          <div class="schede" role="tablist" aria-label="Risultato">
+            <button role="tab" id="w-tab-resta" aria-controls="w-resta">Cosa resta da fare</button>
+            <button role="tab" id="w-tab-tavolo" aria-controls="w-tavolo">Tavolo</button>
+            <button role="tab" id="w-tab-codice" aria-controls="w-codice">Codice</button>
+          </div>
+          <div id="w-resta" role="tabpanel" aria-labelledby="w-tab-resta"></div>
+          <div id="w-tavolo" role="tabpanel" aria-labelledby="w-tab-tavolo" hidden>
+            <div class="comandi">
+              <select id="d-allinea" aria-label="Allinea le zone scelte">
+                <option value="">Allinea…</option>
+                <option value="alto" data-servono="2" title="I bordi superiori all'altezza del più alto">In alto</option>
+                <option value="basso" data-servono="2" title="I bordi inferiori all'altezza del più basso">In basso</option>
+                <option value="sinistra" data-servono="2" title="I bordi sinistri su quello più a sinistra">A sinistra</option>
+                <option value="destra" data-servono="2" title="I bordi destri su quello più a destra">A destra</option>
+                <option value="centro_o" data-servono="2" title="Uno sopra l'altro, con i centri sulla stessa verticale">In colonna</option>
+                <option value="centro_v" data-servono="2" title="Uno accanto all'altro, con i centri alla stessa altezza">In riga</option>
+                <option value="distr_o" data-servono="3" title="Lo stesso spazio fra un oggetto e l'altro, in orizzontale (da 3 oggetti)">Spazi orizzontali</option>
+                <option value="distr_v" data-servono="3" title="Lo stesso spazio fra un oggetto e l'altro, in verticale (da 3 oggetti)">Spazi verticali</option>
+                <option value="larghezza" data-servono="2" title="Tutti larghi come il più largo">Stessa larghezza</option>
+                <option value="altezza" data-servono="2" title="Tutti alti come il più alto">Stessa altezza</option>
+              </select>
+              <button id="d-automatico" type="button" title="Toglie le posizioni scelte: le zone le dispone il programma">Disposizione automatica</button>
+            </div>
+            <div id="d-palette" role="group" aria-label="Widget da trascinare sul tavolo"></div>
+            <p id="d-avviso" role="status"></p>
+            <div id="d-feltro"></div>
+            <div id="d-misure"></div>
+          </div>
+          <pre id="w-codice" role="tabpanel" aria-labelledby="w-tab-codice" tabindex="0" hidden></pre>
+          <div id="w-spiega" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solitari" aria-label="Database Solitari" hidden>
+      <div class="w-barra">
+        <h1>Database Solitari</h1>
+        <button id="s-nuovo" type="button" title="Aggiunge un solitario con il link o il testo delle regole">Nuovo gioco…</button>
+        <button id="s-archivio" type="button" title="I giochi archiviati o eliminati, da riportare nell'elenco">Archivio…</button>
+        <button id="s-aggiorna" type="button" class="solo-server" title="Aggiunge i nomi nuovi della pagina di Wikipedia; può volerci un minuto">Aggiorna elenco</button>
+        <button id="s-fornito" type="button" class="solo-browser" title="Toglie le tue modifiche e riprende il database del sito">Torna a quello fornito…</button>
+      </div>
+      <div class="s-corpo">
+        <div class="s-elenco">
+          <div class="comandi">
+            <input id="s-cerca" type="search" placeholder="Cerca per nome" aria-label="Cerca un solitario" autocomplete="off">
+            <select id="s-filtro" aria-label="Stato"></select>
+            <select id="s-fonte" aria-label="Fonte"></select>
+            <span id="s-conteggio" class="spento" role="status"></span>
+          </div>
+          <div id="s-righe" tabindex="0" role="region" aria-label="Solitari"></div>
+          <div class="comandi">
+            <button id="s-archivia" type="button" title="Escono dall'elenco; si riportano da «Archivio…»">Archivia</button>
+            <button id="s-elimina" type="button">Elimina…</button>
+          </div>
+        </div>
+        <div id="s-scheda" tabindex="0" role="region" aria-label="Scheda del solitario"></div>
+      </div>
+    </section>
+
+    <section id="archivio" aria-label="Database Partite" hidden>
+      <div class="w-barra">
+        <h1>Database Partite</h1>
+        <label>Piano <select id="a-piano"></select></label>
+        <button id="a-ripeti" type="button" title="Gli stessi giochi, con un'altra etichetta e altre scelte">Ripeti il piano…</button>
+        <button id="a-nuovo-piano" type="button" title="Analizza più giochi con le stesse scelte">Nuovo piano…</button>
+      </div>
+      <p id="a-totali" class="spento" role="status"></p>
+      <div id="a-vuoto" class="vuoto" hidden><p>Qui compaiono le partite che giochi a mano, quelle che salvi e le analisi. Per ora non c'è nulla.</p></div>
+      <div id="a-dati" hidden>
+        <div id="a-giochi" tabindex="0" role="region" aria-label="Giochi"></div>
+        <div class="schede" role="tablist" aria-label="Record del gioco">
+          <button role="tab" id="a-tab-mano" aria-controls="a-record">Giocate a mano</button>
+          <button role="tab" id="a-tab-analisi" aria-controls="a-record">Analisi automatiche</button>
+          <button role="tab" id="a-tab-grafici" aria-controls="a-record">Frequenze</button>
+          <button role="tab" id="a-tab-salvata" aria-controls="a-record">Salvate</button>
+        </div>
+        <div id="a-record" role="tabpanel" tabindex="0"></div>
+      </div>
+      <div class="comandi">
+        <button id="a-rigioca" type="button" class="primario" hidden>Rigioca la partita</button>
+        <button id="a-apri" type="button">Apri il gioco</button>
+        <button id="a-record-elimina" type="button">Elimina selezionati</button>
+        <button id="a-gioco" type="button">Elimina i record del gioco…</button>
+        <button id="a-tutto" type="button">Elimina tutto…</button>
+        <button id="a-scarica" type="button" class="solo-browser a-destra" title="Una copia da conservare: si riapre qui, o nell'applicazione">Scarica il database</button>
+        <button id="a-aggiungi" type="button" class="solo-browser" title="Aggiunge i record di un partite.db scaricato da qui, o dell'applicazione">Aggiungi da un file…</button>
+        <input id="a-file" type="file" accept=".db" hidden>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="riga-piano" class="riga-stato" hidden>
+  <span id="piano-testo" role="status"></span>
+  <progress id="piano-avanzamento" max="1" aria-label="Avanzamento del piano"></progress>
+  <button id="piano-ferma" type="button">Ferma il piano</button>
+  <button id="piano-vedi" type="button">Apri Database Partite</button>
+  <button id="piano-chiudi" type="button" aria-label="Togli l'avviso del piano">✕</button>
+</div>
+<div id="riga-confronto" class="riga-stato" hidden>
+  <span id="confronto-testo" role="status"></span>
+  <progress id="confronto-avanzamento" max="1" aria-label="Avanzamento del confronto"></progress>
+  <button id="confronto-ferma" type="button">Ferma il confronto</button>
+  <button id="confronto-vedi" type="button">Apri report</button>
+  <button id="confronto-chiudi" type="button" aria-label="Togli l'avviso del confronto">✕</button>
+</div>
+<footer class="riga-stato">
+  <span id="attivita" role="status">Nessuna attività in background.</span>
+  <progress id="avanzamento" max="1" aria-label="Avanzamento" hidden></progress>
+</footer>
+
+<dialog id="piano" aria-labelledby="piano-titolo">
+  <h2 id="piano-titolo">Piano analisi partite</h2>
+  <form id="n-scelte">
+    <p class="spento">I giochi scelti si analizzano uno dopo l'altro, sugli stessi mazzi, e ogni analisi entra nel Database Partite con l'etichetta del piano. Gli altri parametri restano quelli predefiniti.</p>
+    <div class="campo"><label for="n-etichetta">Etichetta del piano</label><input id="n-etichetta" type="text" maxlength="120" required autocomplete="off"></div>
+    <div class="campo"><label for="n-partite">Partite per gioco</label><input id="n-partite" type="number" min="1" max="999999" required></div>
+    <div class="campo"><label for="n-motore">Motore</label><select id="n-motore"></select></div>
+    <div class="campo"><label for="n-lookahead">Look-ahead massimo</label><input id="n-lookahead" type="number" min="1" max="12" required></div>
+    <div class="campo" id="n-ribaltamenti" hidden><label><input id="n-ciclo" type="checkbox"><span id="n-ciclo-testo"></span></label>
+      <input id="n-da" type="number" min="0" max="99" aria-label="Ribaltamenti da" required> a <input id="n-a" type="number" min="0" max="99" aria-label="Ribaltamenti a" required></div>
+    <div class="ricerca"><input id="n-cerca" type="search" placeholder="Cerca per nome" aria-label="Cerca un gioco" autocomplete="off">
+      <button id="n-filtri" type="button">Filtri</button><button id="n-tutti" type="button">Tutti</button><button id="n-nessuno" type="button">Nessuno</button></div>
+    <ul id="n-giochi" aria-label="Giochi"></ul>
+    <p id="n-totale" role="status"></p>
+    <p class="spento solo-browser">Qui i giochi girano nel browser: tieni aperta questa scheda fino alla fine, e comincia con pochi giochi.</p>
+    <p id="n-errore" class="errore" role="alert"></p>
+    <div class="azioni"><button id="n-annulla" type="button" class="a-destra">Annulla</button><button id="n-avanti" type="submit" class="primario">Avvia…</button></div>
+  </form>
+  <div id="n-conferma" hidden>
+    <div id="n-tempi"></div>
+    <p id="n-sommario"></p>
+    <details id="n-dettagli"><summary>Mostra dettagli</summary><p id="n-dettaglio"></p></details>
+    <div class="azioni"><button id="n-indietro" type="button" class="a-destra">Indietro</button><button id="n-avvia" type="button" class="primario">Avvia il piano</button></div>
+  </div>
+</dialog>
+<dialog id="confronto" aria-labelledby="confronto-titolo">
+  <h2 id="confronto-titolo">Piano confronto motori BT</h2>
+  <form id="c-scelte">
+    <p class="spento">I motori scelti giocano gli stessi mazzi, un gioco dopo l'altro; alla fine c'è un solo report con i risultati di tutti. Si confrontano i giochi strategici del wizard.</p>
+    <div class="c-elenchi">
+      <div><div class="ricerca"><input id="c-cerca" type="search" placeholder="Cerca per nome" aria-label="Cerca un gioco" autocomplete="off">
+        <button id="c-tutti" type="button">Tutti</button><button id="c-nessuno" type="button">Nessuno</button></div>
+        <ul id="c-giochi" class="spunte" aria-label="Giochi"></ul></div>
+      <div><p>Motori</p><ul id="c-motori" class="spunte" aria-label="Motori"></ul></div>
+    </div>
+    <div class="campo"><label for="c-partite">Mazzi per gioco</label><input id="c-partite" type="number" min="1" max="100000" value="20" required></div>
+    <div class="campo"><label for="c-seme">Primo seme</label><input id="c-seme" type="number" min="0" max="10000000" value="0" required></div>
+    <div class="campo"><label for="c-da">Profondità da</label><input id="c-da" type="number" min="1" max="12" value="1" required> a <input id="c-a" type="number" min="1" max="12" value="2" aria-label="Profondità a" required></div>
+    <div class="campo"><label><input id="c-sbircia" type="checkbox">Sbircia il tallone</label><label><input id="c-scarti" type="checkbox">Sbircia gli scarti</label>
+      <label><input id="c-memoria" type="checkbox">Misura il picco di memoria (2–3 volte più lento)</label></div>
+    <p id="c-totale" role="status"></p>
+    <p id="c-errore" class="errore" role="alert"></p>
+    <div class="azioni"><button id="c-annulla" type="button" class="a-destra">Annulla</button><button id="c-avanti" type="submit" class="primario">Avvia…</button></div>
+  </form>
+  <div id="c-conferma" hidden>
+    <div id="c-tempi"></div>
+    <div class="azioni"><button id="c-indietro" type="button" class="a-destra">Indietro</button><button id="c-avvia" type="button" class="primario">Avvia il confronto</button></div>
+  </div>
+</dialog>
+<dialog id="report" aria-labelledby="report-titolo">
+  <h2 id="report-titolo">Report del piano di confronto</h2>
+  <div id="report-corpo" tabindex="0"></div>
+  <p id="report-dove" class="spento"></p>
+  <div class="azioni"><button id="report-md" type="button">Scarica il report</button><button id="report-csv" type="button">Scarica le partite (CSV)</button>
+    <button id="report-chiudi" type="button" class="primario a-destra">Chiudi</button></div>
+</dialog>
+<dialog id="s-modifica" aria-labelledby="s-modifica-titolo">
+  <form id="s-modulo">
+    <h2 id="s-modifica-titolo"></h2>
+    <div class="campo" id="s-riga-nome"><label for="s-f-nome">Nome</label><input id="s-f-nome" type="text" maxlength="100" autocomplete="off"></div>
+    <div class="campo"><label for="s-f-manuale">Fonte</label><select id="s-f-manuale"><option value="">Collegamento</option><option value="1">Testo scritto a mano</option></select></div>
+    <input id="s-f-link" type="text" autocomplete="off" aria-label="Collegamento" placeholder="https://… oppure il titolo di un articolo di Wikipedia">
+    <textarea id="s-f-testo" rows="6" aria-label="Regole del gioco" placeholder="Scrivi o incolla qui le regole del gioco"></textarea>
+    <div id="s-altri">
+      <div class="campo"><label for="s-f-codificabile">Codificabile</label><select id="s-f-codificabile"><option value="">non noto</option><option value="si">sì</option><option value="no">no</option></select></div>
+      <div class="campo"><label for="s-f-esistente">Coincide con</label><input id="s-f-esistente" type="text" list="s-installati" autocomplete="off"><datalist id="s-installati"></datalist></div>
+      <div class="campo"><label for="s-f-vedi">Nota in «Vedi»</label><input id="s-f-vedi" type="text" autocomplete="off"></div>
+      <div class="campo"><label for="s-f-analizzato_da">Analizzato da</label><input id="s-f-analizzato_da" type="text" autocomplete="off"></div>
+      <label for="s-f-motivo">Note</label><textarea id="s-f-motivo" rows="2"></textarea>
+      <label for="s-f-errore">Errore</label><textarea id="s-f-errore" rows="1"></textarea>
+      <label for="s-f-descrizione">Descrizione</label><textarea id="s-f-descrizione" rows="8"></textarea>
+    </div>
+    <p id="s-modifica-errore" class="errore" role="alert"></p>
+    <div class="azioni"><button id="s-modifica-annulla" type="button" class="a-destra">Annulla</button><button type="submit" class="primario" id="s-modifica-ok">Salva</button></div>
+  </form>
+</dialog>
+<dialog id="s-fuori" aria-labelledby="s-fuori-titolo">
+  <h2 id="s-fuori-titolo">Giochi fuori dall'elenco</h2>
+  <div class="campo"><label for="s-fuori-da">Quali</label><select id="s-fuori-da"><option value="archiviati">Archiviati</option><option value="eliminati">Eliminati</option></select></div>
+  <ul id="s-fuori-righe" class="spunte" aria-label="Giochi"></ul>
+  <p id="s-fuori-esito" role="status"></p>
+  <div class="azioni"><button id="s-fuori-chiudi" type="button" class="a-destra">Chiudi</button><button id="s-fuori-ok" type="button" class="primario">Riporta nell'elenco</button></div>
+</dialog>
+<dialog id="s-chat" aria-labelledby="s-chat-titolo">
+  <h2 id="s-chat-titolo"></h2>
+  <p id="s-chat-nota" class="spento"></p>
+  <div id="s-chat-regole" hidden><p id="s-chat-serve"></p>
+    <textarea id="s-chat-testo" rows="6" aria-label="Regole del gioco"></textarea>
+    <div class="azioni"><button id="s-chat-prepara" type="button" class="primario">Prepara la richiesta</button></div></div>
+  <div id="s-chat-passi" hidden>
+    <p><strong>1.</strong> Dai la richiesta alla chat di un'IA (Claude, Gemini, ChatGPT…): è lunga, conviene allegarla come file.</p>
+    <div class="azioni"><button id="s-chat-file" type="button">Scarica la richiesta</button><button id="s-chat-copia" type="button">Copia la richiesta</button></div>
+    <p><strong>2.</strong> Copia tutta la risposta e incollala qui.</p>
+    <textarea id="s-chat-risposta" rows="8" aria-label="Risposta della chat" spellcheck="false"></textarea>
+    <div class="campo"><label for="s-chat-ia">IA usata</label><input id="s-chat-ia" type="text" maxlength="60" autocomplete="off" placeholder="es. Claude"></div>
+  </div>
+  <p id="s-chat-errore" class="errore" role="alert"></p>
+  <div class="azioni"><button id="s-chat-annulla" type="button" class="a-destra">Annulla</button><button id="s-chat-ok" type="button" class="primario">Importa la risposta</button></div>
+</dialog>
+<dialog id="filtri" aria-labelledby="filtri-titolo">
+  <h2 id="filtri-titolo">Filtri giochi</h2>
+  <p class="spento">Senza spunte in un gruppo, quel gruppo non esclude nulla.</p>
+  <div id="filtri-voci"></div>
+  <p id="filtri-conteggio" role="status"></p>
+  <div class="azioni">
+    <button id="filtri-togli" type="button">Togli i filtri</button>
+    <button id="filtri-chiudi" type="button" class="primario a-destra">Chiudi</button>
+  </div>
+</dialog>
+<dialog id="pulsante" aria-labelledby="pulsante-titolo">
+  <form id="p-modulo">
+    <h2 id="pulsante-titolo">Configura il pulsante</h2>
+    <div class="campo-w"><label for="p-azione">Che cosa deve fare il pulsante?</label><select id="p-azione"></select></div>
+    <div id="p-riquadro"></div>
+    <div id="p-zone" class="campi-w"></div>
+    <label><input id="p-attesa" type="checkbox">Solo quando non ci sono altre mosse</label>
+    <div class="campo-w"><label for="p-param">Parametro</label><input id="p-param" type="text" autocomplete="off" spellcheck="false" aria-describedby="p-aiuto"><span id="p-aiuto" class="spento"></span></div>
+    <p id="p-errore" class="errore" role="alert"></p>
+    <div class="azioni">
+      <button id="p-annulla" type="button" class="a-destra">Annulla</button>
+      <button id="p-crea" type="submit" class="primario">Crea</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="tema" aria-labelledby="tema-titolo">
+  <h2 id="tema-titolo">Tema e colori</h2>
+  <p class="spento">La pagina cambia subito. La scelta vale in questo browser.</p>
+  <div class="campo"><label for="t-tema">Tema</label><select id="t-tema"></select><button id="t-azzera" type="button">Togli le modifiche ai colori</button></div>
+  <div id="t-colori"></div>
+  <p id="t-avvisi" role="status"></p>
+  <div class="azioni">
+    <button id="t-annulla" type="button" class="a-destra">Annulla</button>
+    <button id="t-ok" type="button" class="primario">OK</button>
+  </div>
+</dialog>
+<dialog id="abbandona" role="alertdialog" aria-labelledby="abbandona-titolo" aria-describedby="abbandona-testo">
+  <h2 id="abbandona-titolo">Abbandonare il Wizard?</h2>
+  <p id="abbandona-testo"></p>
+  <div class="azioni">
+    <button id="a-resta" type="button" class="a-destra">Resta nel Wizard</button>
+    <button id="a-esci" type="button" class="primario">Abbandona</button>
+  </div>
+</dialog>
+<dialog id="carte" aria-labelledby="carte-titolo">
+  <h2 id="carte-titolo">Mazzo di carte e semi</h2>
+  <div id="carte-voci"></div>
+  <div class="azioni"><button id="carte-chiudi" type="button" class="primario a-destra">Chiudi</button></div>
+</dialog>
+<dialog id="scrivi" aria-labelledby="scrivi-titolo">
+  <h2 id="scrivi-titolo">Scrivi all'autore</h2>
+  <p id="x-nota" class="spento"></p>
+  <div class="campo"><label for="x-tipo">Di che cosa si tratta</label><select id="x-tipo"></select></div>
+  <div id="x-voto" class="campo" role="group" aria-labelledby="x-voto-nome" hidden><span id="x-voto-nome">Il tuo voto:</span><span id="x-stelle"></span><span id="x-voto-detto" role="status"></span></div>
+  <textarea id="x-testo" rows="7" aria-label="Messaggio"></textarea>
+  <label class="x-spunta"><input id="x-con-dati" type="checkbox" checked> Aggiungi i dati tecnici (li puoi correggere)</label>
+  <textarea id="x-dati" rows="5" aria-label="Dati tecnici"></textarea>
+  <p id="x-esito" role="status"></p>
+  <div class="azioni"><button id="x-email" type="button" class="primario">Prepara l'email</button><button id="x-github" type="button" title="Serve un account, e la segnalazione è pubblica" hidden>Segnala su GitHub</button><button id="x-copia" type="button" title="Da incollare nella posta aperta nel browser">Copia il testo</button>
+    <button id="x-chiudi" type="button" class="a-destra">Chiudi</button></div>
+</dialog>
+<dialog id="testo" aria-labelledby="testo-titolo">
+  <h2 id="testo-titolo"></h2>
+  <div id="testo-corpo" tabindex="0"></div>
+  <div class="azioni"><button id="testo-chiudi" type="button" class="primario a-destra">Chiudi</button></div>
+</dialog>
+<div id="suggerimento" hidden></div>
+<script src="app.js"></script>
+<script src="mano.js"></script>
+<script src="wizard.js"></script>
+<script src="designer.js"></script>
+<script src="palette.js"></script>
+<script src="miei_giochi.js"></script>
+<script src="archivio.js"></script>
+<script src="piani.js"></script>
+<script src="confronto.js"></script>
+<script src="solitari.js"></script>
+<script src="scrivi.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

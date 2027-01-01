@@ -1,0 +1,174 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Fifteens_wiz",
+    "titolo": "Fifteens",
+    "fonte": "https://en.wikipedia.org/wiki/Elevens",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; 10, Fante, Donna e Re non entrano nelle somme.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 16 posti in quadrato 4×4, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 36 carte coperte.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo.\n- Eliminazioni: da due a sei carte, dall'Asso al 9, che insieme fanno 15; un 10, un Fante, una Donna e un Re insieme, di qualsiasi seme.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito dal tallone, finché ce n'è.\n- Uso del tallone: serve solo a riempire i posti vuoti.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 16,
+      "posizione": {
+        "x": 0.22,
+        "y": 0.02,
+        "larghezza": 0.56,
+        "altezza": 0.96
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.84,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 36,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "dieci_e_figure",
+      "da": "gruppo(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "parametro": "10,J,Q,K | di:4",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "somma_quindici",
+      "da": "gruppo(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "somma_target",
+      "parametro": "15 | di:2+3+4+5+6, solo:1+2+3+4+5+6+7+8+9",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice solo che Fifteens è simile a Elevens, usa una griglia 4×4 e fa eliminare carte con totale 15; tutti gli altri dettagli sono stati decisi qui.",
+    "La pagina parla di coppie che sommano 15, ma così Assi, 2, 3 e 4 potrebbero uscire solo con figure di valore alto, e con J = 11, Q = 12, K = 13 gli Assi non uscirebbero mai. Si è adottata la versione comune: due o più carte dall'Asso al 9 che sommano 15.",
+    "10, J, Q e K si eliminano insieme, uno per valore e di qualsiasi seme, per analogia con il terzetto J-Q-K di Elevens e secondo la versione comune di Fifteens.",
+    "Mazzo da 52 carte, come in Elevens.",
+    "I posti vuoti si riempiono subito dal tallone. La pagina dice per Elevens che le coppie vengono coperte con nuove carte; qui le carte eliminate escono dal gioco e il posto viene rioccupato.",
+    "Si vince eliminando tutte le carte; si perde quando non c'è più nessuna eliminazione possibile.",
+    "Le somme a 15 si cercano con al massimo sei carte."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "I posti vuoti si riempiono subito dal tallone. La pagina dice per Elevens che le coppie vengono coperte con nuove carte; qui le carte eliminate escono dal gioco e il posto viene rioccupato.",
+      "modifiche": [
+        [
+          "m",
+          "riempi",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "I posti vuoti si riempiono subito dal tallone. La pagina dice per Elevens che le coppie vengono coperte con nuove carte; qui le carte eliminate escono dal gioco e il posto viene rioccupato.",
+          "Risposta «No»: riempire i posti vuoti è facoltativo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina dice solo che Fifteens è simile a Elevens, usa una griglia 4×4 e fa eliminare carte con totale 15; tutti gli altri dettagli sono stati decisi qui.",
+    "Le somme a 15 si cercano con al massimo sei carte.",
+    "Mazzo da 52 carte, come in Elevens.",
+    "Si vince eliminando tutte le carte; si perde quando non c'è più nessuna eliminazione possibile."
+  ]
+}

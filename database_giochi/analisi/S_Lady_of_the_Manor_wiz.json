@@ -1,0 +1,240 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Lady_of_the_Manor_wiz",
+    "titolo": "Lady of the Manor (La Châtelaine)",
+    "fonte": "https://en.wikipedia.org/wiki/Archway_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 mazzetti da 12 carte (48 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 48 carte di riserva, ordinate per valore; 8 basi con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto e tutte le carte della riserva.\n- Eliminazioni: non applicabile.\n- Basi: 8 dall'Asso al Re, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un mazzetto vuoto va qualsiasi carta, da un altro mazzetto o dalla riserva; la riserva non si riempie.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: sui mazzetti non vuoti non si mette niente; le carte sotto la cima si vedono tutte.\n- Regole non applicate: tenere nascoste al giocatore le carte sotto la cima dei mazzetti.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 8,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 48,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.5
+      },
+      "forma": {
+        "colonne": 12,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "tableau",
+      "tipo": "griglia",
+      "etichetta": "Tableau",
+      "pile": 4,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.54,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.78,
+        "larghezza": 1.0,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tableau",
+      "schema": "per_pila",
+      "carte": 12,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tableau_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_posto_vuoto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tableau_posto_vuoto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tableau,riserva)"
+  },
+  "assunzioni": [
+    "La pagina descrive la variante solo per differenze da Archway: 8 Assi come basi che salgono fino al Re senza badare al seme, e tableau di 4 mazzi scoperti invece di 4 colonne tutte visibili. Il resto è preso da Archway.",
+    "I 4 mazzi del tableau hanno 12 carte ciascuno, come le colonne di Archway; le altre 48 carte vanno nella riserva.",
+    "La riserva è divisa per valore come in Archway e ogni sua carta si può giocare. Dato che il seme non conta, è resa con 48 posti da una carta, senza raggruppamento per valore. Il posto degli Assi resterebbe vuoto, perché sono tutti sulle basi.",
+    "In un posto vuoto del tableau si può mettere qualsiasi carta, presa dalla riserva o dalla cima di un altro mazzo (Archway dice «any card» senza indicare la provenienza).",
+    "Non si possono spostare carte dal tableau alla riserva: è la variante di «The Playing Card Kit» riferita ad Archway, non adottata.",
+    "Le carte sulle basi non si spostano più.",
+    "I semi sono ignorati: il mazzo è simulato con 8 serie di cuori.",
+    "La vittoria si ha quando tableau e riserva sono vuoti; le basi, che restano piene, non contano."
+  ],
+  "regole_non_esprimibili": [
+    "Le carte sotto la cima dei mazzi del tableau non dovrebbero essere note al giocatore: la strategia con look-ahead della simulazione potrebbe tenerne conto, sovrastimando le vittorie."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Non si possono spostare carte dal tableau alla riserva: è la variante di «The Playing Card Kit» riferita ad Archway, non adottata.",
+      "modifiche": [
+        [
+          "cp",
+          "tableau_posto_vuoto",
+          "tableau_posto_vuoto_in_riserva",
+          {
+            "a_zona": "riserva"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Non si possono spostare carte dal tableau alla riserva: è la variante di «The Playing Card Kit» riferita ad Archway, non adottata.",
+          "Risposta «No»: le carte del tableau possono andare nella riserva."
+        ]
+      ]
+    },
+    {
+      "assunzione": "In un posto vuoto del tableau si può mettere qualsiasi carta, presa dalla riserva o dalla cima di un altro mazzo (Archway dice «any card» senza indicare la provenienza).",
+      "modifiche": [
+        [
+          "-m",
+          "tableau_posto_vuoto"
+        ]
+      ],
+      "frasi": [
+        [
+          "In un posto vuoto del tableau si può mettere qualsiasi carta, presa dalla riserva o dalla cima di un altro mazzo (Archway dice «any card» senza indicare la provenienza).",
+          "Risposta «No»: un posto vuoto del tableau si riempie solo dalla riserva."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non si spostano più.",
+      "modifiche": [
+        [
+          "cp",
+          "tableau_posto_vuoto",
+          "tableau_posto_vuoto_riporta_basi",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non si spostano più.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "I semi sono ignorati: il mazzo è simulato con 8 serie di cuori.",
+    "La riserva è divisa per valore come in Archway e ogni sua carta si può giocare. Dato che il seme non conta, è resa con 48 posti da una carta, senza raggruppamento per valore. Il posto degli Assi resterebbe vuoto, perché sono tutti sulle basi.",
+    "La vittoria si ha quando tableau e riserva sono vuoti; le basi, che restano piene, non contano."
+  ]
+}

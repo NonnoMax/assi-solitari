@@ -1,0 +1,363 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Ventaglio_wiz",
+    "titolo": "Il Ventaglio",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo (2).\n\n2. Preparazione del tavolo\n- Tavolo: 4 basi provvisorie con una carta ciascuna.\n- Carte coperte: nessuna.\n- Tallone: 75 carte coperte.\n- Altre zone: riserva di 12 carte; arco di 12 carte; 8 basi, una con una carta che dà il valore di partenza a tutte; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima della riserva, la carta libera dell'arco, la cima delle basi provvisorie e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dal valore di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle basi provvisorie in salita o in discesa, di qualsiasi seme, dall'arco, dal pozzo o da un'altra base provvisoria.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una base provvisoria vuota va una carta dell'arco o del pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Ribaltamenti del pozzo» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: dell'arco è libera una carta sola; tolta quella, si libera la vicina.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la riserva dà carte solo alle basi; si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      },
+      "disposizione": "figura:4.83,4.30,0"
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      },
+      "disposizione": "figura:6.50,4.30,0"
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      },
+      "disposizione": "figura:-6.30,4.30,0"
+    },
+    {
+      "nome": "arco",
+      "tipo": "pila",
+      "etichetta": "Arco (seconda riserva)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      },
+      "disposizione": "figura:-6.28,-3.08,-29;-5.22,-3.55,-23;-4.12,-4.00,-18;-2.98,-4.33,-13;-1.80,-4.55,-8;-0.60,-4.65,-3;0.60,-4.65,3;1.77,-4.55,8;2.95,-4.35,13;4.10,-4.03,18;5.20,-3.58,23;6.30,-3.08,29"
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "disposizione": "figura:-5.20,-1.15,-29;-4.12,0.78,-29;-1.50,-2.35,-8;-1.15,-0.20,-8;1.50,-2.35,8;1.20,-0.17,8;5.25,-1.15,29;4.22,0.75,29"
+    },
+    {
+      "nome": "provvisorie",
+      "tipo": "colonne",
+      "etichetta": "Basi provvisorie",
+      "pile": 4,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "disposizione": "figura:-1.85,4.30,0;-0.60,4.30,0;0.68,4.30,0;1.98,4.30,0"
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.6,
+        "larghezza": 0.08,
+        "altezza": 0.06
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "arco",
+      "schema": "n_carte",
+      "carte": 12,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi",
+      "schema": "a_giro",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "provvisorie",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 12,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 75,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "valore_delle_basi",
+      "parametro": "sale,stesso_seme,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "arco_base",
+      "da": "cima(zona)",
+      "da_zona": "arco",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "valore_delle_basi",
+      "parametro": "sale,stesso_seme,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "provvisoria_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "provvisorie",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "valore_delle_basi",
+      "parametro": "sale,stesso_seme,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "valore_delle_basi",
+      "parametro": "sale,stesso_seme,giro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "arco_provvisoria",
+      "da": "cima(zona)",
+      "da_zona": "arco",
+      "a": "ogni_pila(zona)",
+      "a_zona": "provvisorie",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "su_o_giu",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_provvisoria",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "provvisorie",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "su_o_giu",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tra_provvisorie",
+      "da": "ogni_pila(zona)",
+      "da_zona": "provvisorie",
+      "a": "ogni_pila(zona)",
+      "a_zona": "provvisorie",
+      "condizione": "costruzione",
+      "parametro": "su_o_giu",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le basi sono 8 (due per seme): la pagina parla di «sette caselle» per le basi rimanenti oltre alla prima e di sequenze per seme; con due mazzi le basi uguali alla prima sono otto, due per seme.",
+    "Le basi si aprono con una carta dello stesso valore della prima base (qualsiasi seme), poi salgono per seme a cerchio chiuso (dopo il Re l'Asso).",
+    "L'arco di 12 carte è reso come una pila con la sola cima libera: la pagina dice che è libera solo la prima carta a sinistra, sistemata la quale si libera la seconda.",
+    "La pagina non dice se una base provvisoria vuota si riempie: si assume che accetti la carta libera dell'arco o la cima del pozzo.",
+    "Sulle basi provvisorie si sposta una carta alla volta, in pura successione numerica ascendente o discendente, senza badare al seme e senza passare dal Re all'Asso: la pagina dice «pura successione numerica» e non parla di giro.",
+    "Le carte della riserva vanno solo sulle basi (come dice la pagina); le basi provvisorie le sfruttano solo la carta libera dell'arco e il pozzo.",
+    "La pagina non dice se le carte in cima alle basi provvisorie possano andare sulle basi: si assume di sì, perché per le provvisorie la pagina prevede che un'altra carta di base trovata lì vada in una casella.",
+    "Le tre smazzate corrispondono a due ribaltamenti del pozzo senza rimescolare (parametro n_round, predefinito 2).",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce).",
+    "Posizione di tallone, pozzo, riserve e basi sul tavolo scelta a piacere: la figura 82 della pagina non è leggibile nel testo incollato."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La pagina non dice se una base provvisoria vuota si riempie: si assume che accetti la carta libera dell'arco o la cima del pozzo.",
+      "modifiche": [
+        [
+          "m",
+          "arco_provvisoria",
+          {
+            "condizione": "costruzione",
+            "op": "",
+            "condizione2": ""
+          }
+        ],
+        [
+          "m",
+          "pozzo_provvisoria",
+          {
+            "condizione": "costruzione",
+            "op": "",
+            "condizione2": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina non dice se una base provvisoria vuota si riempie: si assume che accetti la carta libera dell'arco o la cima del pozzo.",
+          "Risposta «No»: una base provvisoria vuota non si riempie."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina non dice se le carte in cima alle basi provvisorie possano andare sulle basi: si assume di sì, perché per le provvisorie la pagina prevede che un'altra carta di base trovata lì vada in una casella.",
+      "modifiche": [
+        [
+          "-m",
+          "provvisoria_base"
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina non dice se le carte in cima alle basi provvisorie possano andare sulle basi: si assume di sì, perché per le provvisorie la pagina prevede che un'altra carta di base trovata lì vada in una casella.",
+          "Risposta «No»: le carte delle basi provvisorie non possono andare sulle basi."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le tre smazzate corrispondono a due ribaltamenti del pozzo senza rimescolare (parametro n_round, predefinito 2).",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le tre smazzate corrispondono a due ribaltamenti del pozzo senza rimescolare (parametro n_round, predefinito 2).",
+          "Risposta «No»: un solo ribaltamento (due passaggi in tutto)."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ]
+}

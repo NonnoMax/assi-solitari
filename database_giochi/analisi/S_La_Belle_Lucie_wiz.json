@@ -1,0 +1,204 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_La_Belle_Lucie_wiz",
+    "titolo": "La Belle Lucie",
+    "fonte": "https://en.wikipedia.org/wiki/La_Belle_Lucie",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 18 ventagli, 17 da 3 carte e uno da una (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni ventaglio.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui ventagli in discesa per seme.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono più mosse, le carte dei ventagli si mescolano e si ridistribuiscono in ventagli da 3, fino a «Ridistribuzioni» volte.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "ventagli",
+      "tipo": "colonne",
+      "etichetta": "Ventagli",
+      "pile": 18,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 3
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "ventagli",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "ventaglio_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "ventagli",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ventaglio_ventaglio",
+      "da": "ogni_pila(zona)",
+      "da_zona": "ventagli",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ventagli",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "ventagli",
+      "a": "ogni_pila(zona)",
+      "a_zona": "ventagli",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "per:3",
+      "effetto": "ridistribuisci"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si seguono le regole principali della pagina; le varianti (Trefoil, The Fan, Three Shuffles and a Draw con il «merci», La belle Benedikte, Shamrocks) non sono incluse.",
+    "Gli Assi vanno sulle basi quando sono in cima a un ventaglio; non si estraggono subito da sotto le altre carte (quella è la variante Trefoil).",
+    "La distribuzione di 3 carte per pila su 18 pile lascia all'ultima pila la sola carta rimasta.",
+    "La ridistribuzione si fa solo quando non ci sono altre mosse.",
+    "La carta in cima a una base non torna sui ventagli (la pagina non lo prevede).",
+    "Approssimazione: la ridistribuzione dà le carte una per pila a giro su tutte le 18 pile, anziché formare ventagli da 3."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Gli Assi vanno sulle basi quando sono in cima a un ventaglio; non si estraggono subito da sotto le altre carte (quella è la variante Trefoil).",
+      "modifiche": [
+        [
+          "cp",
+          "ventaglio_base",
+          "ventaglio_base_asso_sepolto",
+          {
+            "da": "ogni_carta(zona)",
+            "condizione": "asso_su_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Gli Assi vanno sulle basi quando sono in cima a un ventaglio; non si estraggono subito da sotto le altre carte (quella è la variante Trefoil).",
+          "Risposta «No»: un Asso si può estrarre anche da sotto le altre carte del ventaglio."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La ridistribuzione si fa solo quando non ci sono altre mosse.",
+      "modifiche": [
+        [
+          "m",
+          "ridistribuisci",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La ridistribuzione si fa solo quando non ci sono altre mosse.",
+          "Risposta «No»: si può ridistribuire in qualsiasi momento."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La carta in cima a una base non torna sui ventagli (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "ventaglio_ventaglio",
+          "ventaglio_ventaglio_riporta",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta in cima a una base non torna sui ventagli (la pagina non lo prevede).",
+          "Risposta «No»: la cima di una base può tornare sui ventagli."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La distribuzione di 3 carte per pila su 18 pile lascia all'ultima pila la sola carta rimasta.",
+    "Si seguono le regole principali della pagina; le varianti (Trefoil, The Fan, Three Shuffles and a Draw con il «merci», La belle Benedikte, Shamrocks) non sono incluse."
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Persian_Patience_wiz",
+    "titolo": "Persian Patience (Solitario persiano)",
+    "fonte": "https://en.wikipedia.org/wiki/Persian_Patience",
+    "descrizione": "1. Tipo mazzo\n- Carte: 64, due mazzi da 52 senza le carte dal 2 al 6.\n- Ordine dei valori: Asso, 7, 8, 9, 10, Fante, Donna, Re.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 8 colonne da 8 carte (64 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 8 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna vuota va qualsiasi carta.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono più mosse, o quelle rimaste girano solo in tondo, le carte delle colonne si mescolano e si ridistribuiscono a giro, fino a «Ridistribuzioni» volte.\n\n4. Condizione di vittoria\n- Vittoria: le 64 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false,
+    "senza": "2,3,4,5,6"
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi_a",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (prima serie)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.45,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_b",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (seconda serie)",
+      "posizione": {
+        "x": 0.55,
+        "y": 0.0,
+        "larghezza": 0.45,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 8,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "|in_tondo",
+      "effetto": "ridistribuisci"
+    }
+  ],
+  "pulsanti": [
+    {
+      "azione": "ridistribuisci",
+      "etichetta": "Ridistribuisci",
+      "posizione": {
+        "x": 0.46,
+        "y": 0.04,
+        "larghezza": 0.08,
+        "altezza": 0.1
+      }
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il mazzo da picchetto non è disponibile: come approssimazione si usano due mazzi da 40 carte (Asso–7, J, Q, K; 80 carte) in 8 colonne da 10 invece di 64 carte in 8 colonne da 8. Il gioco generato non è quindi Persian Patience e le sue statistiche non valgono per l'originale.",
+    "Le carte sono distribuite tutte scoperte: la pagina non lo dice, ma il gioco è classificato tra quelli a carte scoperte.",
+    "Le 8 basi sono due serie da 4, una base per seme in ciascuna: la pagina dice solo di costruire gli otto Assi per seme.",
+    "Le carte già sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+    "Nella ridistribuzione le carte rimaste si danno una per colonna a giro: la pagina dice solo «in otto pile».",
+    "La ridistribuzione avviene solo quando non ci sono altre mosse. Anche lo spostamento di una carta in una colonna vuota conta come mossa, mentre nel gioco vero il giocatore può decidere di fermarsi prima.",
+    "La pagina dice che la partita finisce «molto dopo» la terza distribuzione: si intende quando non restano più mosse utili.",
+    "Anche una distribuzione dopo la quale non si fa nessuna mossa conta fra le tre."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte già sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "riporta_basi_a",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_a",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi_a",
+          "riporta_basi_b",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_b",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non tornano sulle colonne: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sono distribuite tutte scoperte: la pagina non lo dice, ma il gioco è classificato tra quelli a carte scoperte.",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "coperte": "tranne_ultima"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sono distribuite tutte scoperte: la pagina non lo dice, ma il gioco è classificato tra quelli a carte scoperte.",
+          "Risposta «No»: solo l'ultima carta di ogni pila è scoperta."
+        ]
+      ]
+    }
+  ]
+}

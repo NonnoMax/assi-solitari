@@ -1,0 +1,52 @@
+name: Qualcosa non funziona (italiano)
+description: Un errore, un risultato sbagliato, una finestra che non si apre, una frase sbagliata.
+title: '[Errore] '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: 'La segnalazione è pubblica: non scrivere dati personali. Per scrivere in privato: **Aiuto → Scrivi all''autore…**
+      nel programma.'
+- type: textarea
+  id: cosa
+  attributes:
+    label: Che cosa è successo
+    description: Che cosa hai fatto, che cosa è successo e che cosa ti aspettavi.
+  validations:
+    required: true
+- type: dropdown
+  id: versione
+  attributes:
+    label: Quale versione usi?
+    options:
+    - Pagina web
+    - Portatile per Windows
+    - Portatile per Linux
+    - AppImage
+    - Dal codice sorgente
+  validations:
+    required: true
+- type: input
+  id: numero
+  attributes:
+    label: Numero di versione e sistema
+    description: Il numero è in Aiuto → Autore e versione…
+    placeholder: 0.1, Windows 11
+  validations:
+    required: false
+- type: textarea
+  id: partita
+  attributes:
+    label: Gioco, parametri e seme dei mazzi
+    description: 'Se riguarda un gioco: con il seme si rifà la stessa partita.'
+    placeholder: S_Klondike_wiz, look-ahead massimo 2, 100 partite, seme 1
+  validations:
+    required: false
+- type: textarea
+  id: file
+  attributes:
+    label: Schermate o messaggi
+    description: Trascina qui le immagini, o incolla il messaggio di errore.
+  validations:
+    required: false

@@ -1,0 +1,254 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Big_Ben_wiz",
+    "titolo": "Big Ben",
+    "fonte": "https://en.wikipedia.org/wiki/Big_Ben_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 12 pile da 3 carte (36 in tutto), in cerchio attorno all'orologio.\n- Carte coperte: nessuna.\n- Tallone: 56 carte coperte.\n- Altre zone: 12 basi in cerchio come le ore, dal 2 di fiori alle 9 al Re di quadri alle 8; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: 12, in salita per seme fino al valore dell'ora in cui si trovano; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle pile in discesa per seme, con il Re sull'Asso, solo se la pila ha almeno 3 carte.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: le pile con meno di 3 carte si riempiono dal tallone, fino ad averne 3.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata», oppure si riempiono le pile con meno di 3 carte.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: ogni base mostra il valore della sua ora: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; le carte del pozzo non servono a riempire le pile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "colonne",
+      "tipo": "circolare",
+      "etichetta": "Cerchio esterno",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.8446,
+        "altezza": 0.7022
+      },
+      "disposizione": "ore"
+    },
+    {
+      "nome": "basi",
+      "tipo": "circolare",
+      "etichetta": "Orologio (basi)",
+      "pile": 12,
+      "posizione": {
+        "x": 0.1182,
+        "y": 0.0983,
+        "larghezza": 0.6081,
+        "altezza": 0.5056
+      },
+      "sistemate": true,
+      "disposizione": "ore"
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.4392,
+        "y": 0.2809,
+        "larghezza": 0.1351,
+        "altezza": 0.1376
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.2703,
+        "y": 0.2809,
+        "larghezza": 0.1351,
+        "altezza": 0.1376
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "6:f,7:c,8:p,9:q,10:f,J:c,Q:p,K:q,2:f,3:c,4:p,5:q"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 56,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,fino_posto"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,fino_posto"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro | min:3"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro | min:3"
+    },
+    {
+      "nome": "riempi_vuota",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "sempre",
+      "parametro": "| max:3"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "risultato": "carte_in(tallone,pozzo,colonne)",
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La carta in cima al pozzo resta giocabile sulle basi e sulle pile esterne: la pagina dice solo che le carte non giocabili vanno nel pozzo e che il pozzo non può colmare i vuoti.",
+    "La carta girata dal tallone passa sempre dal pozzo, da cui può essere giocata subito.",
+    "Si sposta una sola carta alla volta: la pagina parla solo delle carte in cima alle pile.",
+    "Il tallone si può girare in qualsiasi momento: la pagina lo presenta come rimedio quando non ci sono mosse.",
+    "La continuità («Aces placed over Kings in the inner circle and vice versa in the outer circle») è intesa così: sulle basi l'Asso va sul Re, sulle pile esterne il Re va sull'Asso.",
+    "Approssimazione: sulle basi si usa la salita per seme senza il passaggio dal Re all'Asso, e sulle pile esterne la discesa per seme senza il passaggio dall'Asso al Re.",
+    "Approssimazione: dal tallone si riempie solo una pila completamente vuota, con una carta.",
+    "Approssimazione: le basi ricevono una carta casuale ciascuna invece delle 12 carte prescritte."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si sposta una sola carta alla volta: la pagina parla solo delle carte in cima alle pile.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "da": "sequenza(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si sposta una sola carta alla volta: la pagina parla solo delle carte in cima alle pile.",
+          "Risposta «No»: si spostano anche intere sequenze ordinate."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La carta in cima al pozzo resta giocabile sulle basi e sulle pile esterne: la pagina dice solo che le carte non giocabili vanno nel pozzo e che il pozzo non può colmare i vuoti.",
+      "modifiche": [
+        [
+          "cp",
+          "pozzo_colonna",
+          "pozzo_colonna_vuota",
+          {
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta in cima al pozzo resta giocabile sulle basi e sulle pile esterne: la pagina dice solo che le carte non giocabili vanno nel pozzo e che il pozzo non può colmare i vuoti.",
+          "Risposta «No»: il pozzo può colmare i vuoti."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il tallone si può girare in qualsiasi momento: la pagina lo presenta come rimedio quando non ci sono mosse.",
+      "modifiche": [
+        [
+          "q",
+          "pesca",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tallone si può girare in qualsiasi momento: la pagina lo presenta come rimedio quando non ci sono mosse.",
+          "Risposta «No»: il tallone si gira solo quando non ci sono altre mosse."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La carta girata dal tallone passa sempre dal pozzo, da cui può essere giocata subito.",
+    "La continuità («Aces placed over Kings in the inner circle and vice versa in the outer circle») è intesa così: sulle basi l'Asso va sul Re, sulle pile esterne il Re va sull'Asso."
+  ]
+}

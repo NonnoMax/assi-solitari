@@ -1,0 +1,313 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Spina_di_Pesce_wiz",
+    "titolo": "Spina di Pesce",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti, da 0 a 2 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 6 pacchetti da una carta.\n- Carte coperte: nessuna.\n- Tallone: 98 carte coperte.\n- Altre zone: 8 basi, 8 posti per le Donne e 8 per i Re, vuoti; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pacchetto e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: 8, dall'Asso al Fante dello stesso seme.\n- Spostamenti: sui pacchetti in discesa, dello stesso seme.\n- Gruppi di carte: sequenze in discesa dello stesso seme, intere o in parte.\n- Posti vuoti: in un pacchetto vuoto va la cima del pozzo o una sequenza di un altro pacchetto.\n- Uso del tallone: si gira una carta alla volta sul pozzo.\n- Giri del tallone: due: il pozzo si ribalta una volta, senza mescolarlo.\n- Regole particolari: una Donna o un Re va nel suo posto solo accanto a una base cominciata con l'Asso del suo seme.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi e nei posti di Donne e Re.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non ancora sistemate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la carta del tallone passa sempre dal pozzo; il pozzo si ribalta una volta, ma con l'opzione si può fare anche due volte.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti",
+      "tipo": "intero",
+      "default": 1,
+      "min": 0,
+      "max": 2
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pacchetti",
+      "tipo": "colonne",
+      "etichetta": "Sei pile",
+      "pile": 6,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.4,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi (Assi)",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.55,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 8
+      }
+    },
+    {
+      "nome": "donne",
+      "tipo": "griglia",
+      "etichetta": "Donne",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.43,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 8
+      }
+    },
+    {
+      "nome": "re",
+      "tipo": "griglia",
+      "etichetta": "Re",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.67,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 8
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.25,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "pacchetti",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 98,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "base_da_pile",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pacchetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "sale,stesso_seme,fino:J",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "donne_da_pile",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pacchetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "donne",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "Q | legata:basi=seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_da_pile",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pacchetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "re",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "K | legata:basi=seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_da_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "sale,stesso_seme,fino:J",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "donne_da_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "donne",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "Q | legata:basi=seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_da_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "re",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "K | legata:basi=seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza_tra_pile",
+      "da": "sequenza(zona)",
+      "da_zona": "pacchetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pacchetti",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su_pile",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pacchetti",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La carta del tallone passa sempre dal pozzo.",
+    "Il pozzo si ribalta una volta, ma con l'opzione si può fare anche due volte."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il pozzo si ribalta una volta, ma con l'opzione si può fare anche due volte.",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 2
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il pozzo si ribalta una volta, ma con l'opzione si può fare anche due volte.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La carta del tallone passa sempre dal pozzo."
+  ]
+}

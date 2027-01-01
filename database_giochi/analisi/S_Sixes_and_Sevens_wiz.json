@@ -1,0 +1,385 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Sixes_and_Sevens_wiz",
+    "titolo": "Sixes and Sevens",
+    "fonte": "https://en.wikipedia.org/wiki/Contradance_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dal 7 in salita fino al Re e dal 6 in discesa fino all'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 9 posti di riserva in quadrato 3×3, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 79 carte coperte.\n- Altre zone: 16 basi, con gli otto 6 e gli otto 7; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della riserva e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme dal 6 all'Asso e due per seme dal 7 al Re; le carte non tornano indietro.\n- Spostamenti: sulla riserva non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un posto vuoto va una carta del pozzo o del tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: riempire un posto vuoto non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_sei_a",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei 6 (prima serie)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.28,
+        "larghezza": 0.3,
+        "altezza": 0.32
+      }
+    },
+    {
+      "nome": "basi_sei_b",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei 6 (seconda serie)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.66,
+        "larghezza": 0.3,
+        "altezza": 0.32
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 9,
+      "posizione": {
+        "x": 0.35,
+        "y": 0.28,
+        "larghezza": 0.3,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 3
+      }
+    },
+    {
+      "nome": "basi_sette_a",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei 7 (prima serie)",
+      "posizione": {
+        "x": 0.7,
+        "y": 0.28,
+        "larghezza": 0.3,
+        "altezza": 0.32
+      }
+    },
+    {
+      "nome": "basi_sette_b",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dei 7 (seconda serie)",
+      "posizione": {
+        "x": 0.7,
+        "y": 0.66,
+        "larghezza": 0.3,
+        "altezza": 0.32
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_sei_a",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "6:c,6:q,6:f,6:p"
+    },
+    {
+      "zona": "basi_sei_b",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "6:c,6:q,6:f,6:p"
+    },
+    {
+      "zona": "basi_sette_a",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "7:c,7:q,7:f,7:p"
+    },
+    {
+      "zona": "basi_sette_b",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "7:c,7:q,7:f,7:p"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 79,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base_sei_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sei_a",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_sei_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sei_b",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_sette_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sette_a",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_sette_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sette_b",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_sei_a",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sei_a",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_sei_b",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sei_b",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_sette_a",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sette_a",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_sette_b",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_sette_b",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_riserva",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_riserva",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive la variante in una sola frase: riserva di 9 carte in griglia 3×3 e basi che partono dai 6 (a scendere) e dai 7 (a salire). Il resto è ripreso da Contradance.",
+    "Due mazzi e 16 basi (due per seme per i 6, due per seme per i 7), come in Contradance, con tutti i 6 e i 7 tolti dal mazzo prima di giocare.",
+    "Le basi dei 6 scendono fino all'Asso e quelle dei 7 salgono fino al Re, per seme: la pagina non indica dove finiscono. In Contradance le basi dei 5 proseguono dall'Asso al Re, ma qui così ogni coppia di basi copre le 13 carte del seme.",
+    "Le 9 carte della riserva si distribuiscono scoperte, una per posto, all'inizio. Ogni posto vuoto si riempie con la cima del pozzo o, se il pozzo è vuoto, del tallone. La pagina non dice come si riempie la riserva.",
+    "Si gira una carta alla volta e si può ridistribuire una sola volta, come nelle regole prevalenti di Contradance.",
+    "Sulla riserva non si costruisce e le carte non tornano dalle basi: la pagina non prevede queste mosse.",
+    "Approssimazione per il limite del formato: le 16 basi partono vuote, accettano un 6 o un 7 dalla riserva o dal pozzo, e nella distribuzione restano 95 carte nel tallone invece di 79."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si gira una carta alla volta e si può ridistribuire una sola volta, come nelle regole prevalenti di Contradance.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si gira una carta alla volta e si può ridistribuire una sola volta, come nelle regole prevalenti di Contradance.",
+          "Risposta «No»: il pozzo non si ribalta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Sulla riserva non si costruisce e le carte non tornano dalle basi: la pagina non prevede queste mosse.",
+      "modifiche": [
+        [
+          "cp",
+          "pozzo_riserva",
+          "pozzo_riserva_riporta_basi_sei_a",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_sei_a",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ],
+        [
+          "cp",
+          "pozzo_riserva",
+          "pozzo_riserva_riporta_basi_sei_b",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_sei_b",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ],
+        [
+          "cp",
+          "pozzo_riserva",
+          "pozzo_riserva_riporta_basi_sette_a",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_sette_a",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ],
+        [
+          "cp",
+          "pozzo_riserva",
+          "pozzo_riserva_riporta_basi_sette_b",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_sette_b",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Sulla riserva non si costruisce e le carte non tornano dalle basi: la pagina non prevede queste mosse.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Due mazzi e 16 basi (due per seme per i 6, due per seme per i 7), come in Contradance, con tutti i 6 e i 7 tolti dal mazzo prima di giocare."
+  ]
+}

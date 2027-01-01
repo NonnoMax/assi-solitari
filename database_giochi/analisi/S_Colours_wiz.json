@@ -1,0 +1,357 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Colours_wiz",
+    "titolo": "Colours",
+    "fonte": "https://en.wikipedia.org/wiki/Colours_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 6 pile di scarto, vuote.\n- Carte coperte: nessuna.\n- Tallone: 52 carte coperte.\n- Altre zone: posto per la carta girata e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata e l'ultima di ogni pila di scarto.\n- Eliminazioni: non applicabile.\n- Basi: 4, che partono da un 2, un 3, un 4 e un 5, in salita per colore fino a 13 carte; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a una pila di scarto qualsiasi; le pile di scarto danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila vuota va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: non applicabile.\n- Regole particolari: le basi del 2 e del 4 sono di un colore, quelle del 3 e del 5 dell'altro: decide la prima che si apre.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: conta solo il colore, quindi il programma usa carte di cuori per il rosso e di picche per il nero.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pescata",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "base2",
+      "tipo": "scarti",
+      "etichetta": "Base dal 2",
+      "posizione": {
+        "x": 0.4,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "base3",
+      "tipo": "scarti",
+      "etichetta": "Base dal 3",
+      "posizione": {
+        "x": 0.55,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "base4",
+      "tipo": "scarti",
+      "etichetta": "Base dal 4",
+      "posizione": {
+        "x": 0.7,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "base5",
+      "tipo": "scarti",
+      "etichetta": "Base dal 5",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "mazzetti",
+      "tipo": "colonne",
+      "etichetta": "Pile di scarto",
+      "pile": 6,
+      "posizione": {
+        "x": 0.05,
+        "y": 0.3,
+        "larghezza": 0.9,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pescata_avvia2",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "base2",
+      "effetto": "nessuno",
+      "condizione": "apre_a_colori",
+      "parametro": "base2:2,base3:3,base4:4,base5:5"
+    },
+    {
+      "nome": "pescata_avvia3",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "base3",
+      "effetto": "nessuno",
+      "condizione": "apre_a_colori",
+      "parametro": "base2:2,base3:3,base4:4,base5:5"
+    },
+    {
+      "nome": "pescata_avvia4",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "base4",
+      "effetto": "nessuno",
+      "condizione": "apre_a_colori",
+      "parametro": "base2:2,base3:3,base4:4,base5:5"
+    },
+    {
+      "nome": "pescata_avvia5",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "base5",
+      "effetto": "nessuno",
+      "condizione": "apre_a_colori",
+      "parametro": "base2:2,base3:3,base4:4,base5:5"
+    },
+    {
+      "nome": "pescata_sale2",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "base2",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore,giro,massimo:13"
+    },
+    {
+      "nome": "pescata_sale3",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "base3",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore,giro,massimo:13"
+    },
+    {
+      "nome": "pescata_sale4",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "base4",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore,giro,massimo:13"
+    },
+    {
+      "nome": "pescata_sale5",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "base5",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore,giro,massimo:13"
+    },
+    {
+      "nome": "scarto_avvia2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "base2",
+      "effetto": "nessuno",
+      "condizione": "apre_a_colori",
+      "parametro": "base2:2,base3:3,base4:4,base5:5"
+    },
+    {
+      "nome": "scarto_avvia3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "base3",
+      "effetto": "nessuno",
+      "condizione": "apre_a_colori",
+      "parametro": "base2:2,base3:3,base4:4,base5:5"
+    },
+    {
+      "nome": "scarto_avvia4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "base4",
+      "effetto": "nessuno",
+      "condizione": "apre_a_colori",
+      "parametro": "base2:2,base3:3,base4:4,base5:5"
+    },
+    {
+      "nome": "scarto_avvia5",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "base5",
+      "effetto": "nessuno",
+      "condizione": "apre_a_colori",
+      "parametro": "base2:2,base3:3,base4:4,base5:5"
+    },
+    {
+      "nome": "scarto_sale2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "base2",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore,giro,massimo:13"
+    },
+    {
+      "nome": "scarto_sale3",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "base3",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore,giro,massimo:13"
+    },
+    {
+      "nome": "scarto_sale4",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "base4",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore,giro,massimo:13"
+    },
+    {
+      "nome": "scarto_sale5",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "base5",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_colore,giro,massimo:13"
+    },
+    {
+      "nome": "metti_da_parte",
+      "da": "cima(zona)",
+      "da_zona": "pescata",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "pescata",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,pescata,mazzetti)"
+  },
+  "assunzioni": [
+    "La pagina dice che le basi si costruiscono per colore salendo: si intende di un valore alla volta, con l'Asso dopo il Re, come richiedono le carte finali indicate (Asso, 2, 3, 4).",
+    "Poiché conta solo il colore, il mazzo è simulato con due serie di cuori (rosse) e due di picche (nere).",
+    "Il tallone si percorre una volta sola (la pagina dice di distribuire finché il tallone finisce, senza ridistribuzioni).",
+    "Le carte si spostano solo dalla carta girata e dalle cime delle pile di scarto verso le basi, mai tra pile di scarto né dalle basi.",
+    "La carta girata va sistemata prima di girare la successiva.",
+    "La carta di base si può mettere sulla sua base in qualsiasi momento, anche prendendola da una pila di scarto."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La carta girata va sistemata prima di girare la successiva.",
+      "modifiche": [
+        [
+          "m",
+          "gira",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta girata va sistemata prima di girare la successiva.",
+          "Risposta «No»: si può girare la carta successiva senza aver sistemato la precedente."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina dice che le basi si costruiscono per colore salendo: si intende di un valore alla volta, con l'Asso dopo il Re, come richiedono le carte finali indicate (Asso, 2, 3, 4).",
+    "Poiché conta solo il colore, il mazzo è simulato con due serie di cuori (rosse) e due di picche (nere)."
+  ]
+}

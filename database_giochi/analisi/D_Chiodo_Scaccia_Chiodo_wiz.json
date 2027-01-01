@@ -1,0 +1,198 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Chiodo_Scaccia_Chiodo_wiz",
+    "titolo": "Chiodo Scaccia Chiodo",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dal 2 all'Asso, che è la carta più alta.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 posti in quadrato, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 48 carte coperte.\n- Altre zone: scarti, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni posto.\n- Eliminazioni: una carta, quando in un altro posto ce n'è una più alta dello stesso seme.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: ricevono una carta alla distribuzione successiva.\n- Uso del tallone: quando non c'è più niente da eliminare si dà una carta a ogni posto, vuoto o no.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: restano solo i quattro Assi.\n- Sconfitta: il tallone è finito, non si elimina più niente e restano altre carte.\n- Risultato: carte rimaste oltre ai quattro Assi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie; le carte non passano da un posto all'altro.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.0,
+        "larghezza": 0.15,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Banco",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.3,
+        "larghezza": 0.6,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 48,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scaccia",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "superata_stesso_seme",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_altra_mossa",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "risultato": "carte_rimaste - 4",
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste oltre i 4 Assi",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Asso carta più alta: la pagina lo dice solo implicitamente (scopo: restano in banco solo gli Assi, che quindi non vengono mai scacciati).",
+    "Con tre carte dello stesso seme se ne elimina una, con quattro se ne eliminano due: si intende che la regola «la più alta scaccia l'altra» si applica finché resta una carta superata, quindi alla fine resta solo la più alta di ogni seme. Letto alla lettera (una sola carta cacciata con tre, due con quattro per ogni controllo) il formato non può dirlo.",
+    "Le quattro carte dal tallone vanno una per posto (ognuna sulla pila del suo posto, vuota o no), non in ordine libero: la pagina le posa sulle carte restate o nei posti liberati dalle eliminazioni.",
+    "La distribuzione dal tallone avviene solo quando non ci sono più carte da scacciare; l'ordine degli scarti non cambia l'esito, quindi il gioco è deterministico (D_).",
+    "Le carte non si spostano tra i posti: la pagina non prevede spostamenti in un posto vuoto, che si riempie solo con la distribuzione successiva.",
+    "Sconfitta: nessuna mossa possibile e carte rimaste oltre i 4 Assi (la pagina non la definisce).",
+    "Il tallone si usa una volta sola: 48 carte, 12 distribuzioni da 4."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La distribuzione dal tallone avviene solo quando non ci sono più carte da scacciare; l'ordine degli scarti non cambia l'esito, quindi il gioco è deterministico (D_).",
+      "modifiche": [
+        [
+          "m",
+          "distribuisci",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La distribuzione dal tallone avviene solo quando non ci sono più carte da scacciare; l'ordine degli scarti non cambia l'esito, quindi il gioco è deterministico (D_).",
+          "Risposta «No»: si può distribuire anche con carte ancora da scacciare."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte non si spostano tra i posti: la pagina non prevede spostamenti in un posto vuoto, che si riempie solo con la distribuzione successiva.",
+      "modifiche": [
+        [
+          "cp",
+          "scaccia",
+          "scaccia_vuoto",
+          {
+            "a": "ogni_pila(zona)",
+            "a_zona": "colonne",
+            "condizione": "zona_vuota",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non si spostano tra i posti: la pagina non prevede spostamenti in un posto vuoto, che si riempie solo con la distribuzione successiva.",
+          "Risposta «No»: in un posto vuoto si può spostare la carta di un altro posto."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: nessuna mossa possibile e carte rimaste oltre i 4 Assi (la pagina non la definisce)."
+  ]
+}

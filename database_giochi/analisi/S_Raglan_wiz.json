@@ -1,0 +1,200 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Raglan_wiz",
+    "titolo": "Raglan",
+    "fonte": "https://en.wikipedia.org/wiki/King_Albert_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 9 colonne, da 1 a 9 carte (45 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 3 carte di riserva; 4 basi con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna, tutte le carte della riserva e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna vuota va qualsiasi carta; la riserva non si riempie.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; una carta può tornare dalle basi alle colonne.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.75,
+        "y": 0.0,
+        "larghezza": 0.25,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 9,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 9,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 3,
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.3,
+        "altezza": 0.18
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_colonna",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La variante Raglan è descritta soltanto come King Albert con i quattro Assi già sulle basi. Si assume che le altre regole del gioco principale rimangano invariate.",
+    "Tolti i quattro Assi dal mazzo e collocati sulle basi, le 48 carte rimanenti vengono distribuite nelle nove colonne secondo lo schema classico 9,8,7,6,5,4,3,2,1, lasciando tre carte nella riserva anziché sette.",
+    "Lo schema scala del wizard distribuisce le colonne da 1 a 9. L'ordine fisico viene considerato equivalente a quello da 9 a 1, invertendo la disposizione delle colonne.",
+    "La riserva viene rappresentata come una griglia di tre celle, perché tutte le sue carte sono disponibili contemporaneamente.",
+    "Si assume che la carta superiore delle basi possa essere riportata sulle colonne, come indicato dalle regole di King Albert.",
+    "La sconfitta viene identificata con l'assenza di mosse legali, non essendo specificata una diversa condizione di sconfitta."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si assume che la carta superiore delle basi possa essere riportata sulle colonne, come indicato dalle regole di King Albert.",
+      "modifiche": [
+        [
+          "-m",
+          "base_colonna"
+        ]
+      ],
+      "frasi": [
+        [
+          "Si assume che la carta superiore delle basi possa essere riportata sulle colonne, come indicato dalle regole di King Albert.",
+          "Risposta «No»: le carte delle basi non tornano sulle colonne."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La riserva viene rappresentata come una griglia di tre celle, perché tutte le sue carte sono disponibili contemporaneamente.",
+    "Lo schema scala del wizard distribuisce le colonne da 1 a 9. L'ordine fisico viene considerato equivalente a quello da 9 a 1, invertendo la disposizione delle colonne."
+  ]
+}

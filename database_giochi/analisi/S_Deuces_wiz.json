@@ -1,0 +1,341 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Deuces_wiz",
+    "titolo": "Deuces (I Due)",
+    "fonte": "https://en.wikipedia.org/wiki/Deuces_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dal 2 al Re e poi l'Asso; nel programma ogni valore è scalato di uno: l'Asso sta per il 2, il Re per l'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 10 pile da una carta (10 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 86 carte coperte.\n- Altre zone: 8 basi con i 2, che il programma mostra come Assi; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dal 2 all'Asso, che il programma mostra dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle pile in discesa per seme.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una pila all'altra.\n- Posti vuoti: in una pila vuota va qualsiasi carta, solo dal pozzo o dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi_a",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (prima fila)",
+      "posizione": {
+        "x": 0.35,
+        "y": 0.0,
+        "larghezza": 0.45,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_b",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (seconda fila)",
+      "posizione": {
+        "x": 0.35,
+        "y": 0.2,
+        "larghezza": 0.45,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Tavolo",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.42,
+        "larghezza": 1.0,
+        "altezza": 0.58
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.86,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_a",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_b",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 86,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base_a",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base_b",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_a",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_a",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base_b",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_b",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_vuota",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "I valori sono scalati di un posto perché il formato può preparare le basi con gli Assi ma non con i Due: sullo schermo Asso = 2, 2 = 3, …, Donna = Re, Re = Asso. Il gioco è equivalente: i Due stanno tutti sulle basi, quindi sul tavolo non serve alcun passaggio circolare in più, e il Re sull'Asso diventa la Donna sul Re.",
+    "Nessuna ridistribuzione, come nella sezione delle regole (Morehead e Mott-Smith); la storia del gioco riporta fonti che ne ammettono una o due.",
+    "Si possono spostare sequenze dello stesso seme, intere o in parte, come nella maggior parte delle regole recenti; le fonti più antiche muovono una carta alla volta.",
+    "Un posto vuoto si può riempire con la cima del pozzo o con la prima carta del tallone, e non è obbligatorio riempirlo subito: la pagina non lo precisa.",
+    "Le carte sulle basi non tornano sul tavolo: la pagina non lo prevede.",
+    "Le 10 pile sono disegnate in un'unica fila sotto le basi, per vedere le sequenze, anziché quattro sopra e tre per lato."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si possono spostare sequenze dello stesso seme, intere o in parte, come nella maggior parte delle regole recenti; le fonti più antiche muovono una carta alla volta.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si possono spostare sequenze dello stesso seme, intere o in parte, come nella maggior parte delle regole recenti; le fonti più antiche muovono una carta alla volta.",
+          "Risposta «No»: si sposta una carta alla volta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non tornano sul tavolo: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi_a",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_a",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi_a",
+          "riporta_basi_b",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_b",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sul tavolo: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Un posto vuoto si può riempire con la cima del pozzo o con la prima carta del tallone, e non è obbligatorio riempirlo subito: la pagina non lo precisa.",
+      "modifiche": [
+        [
+          "q",
+          "tallone_vuota",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Un posto vuoto si può riempire con la cima del pozzo o con la prima carta del tallone, e non è obbligatorio riempirlo subito: la pagina non lo precisa.",
+          "Risposta «No»: riempire un posto vuoto è obbligatorio."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Nessuna ridistribuzione, come nella sezione delle regole (Morehead e Mott-Smith); la storia del gioco riporta fonti che ne ammettono una o due.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Nessuna ridistribuzione, come nella sezione delle regole (Morehead e Mott-Smith); la storia del gioco riporta fonti che ne ammettono una o due.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "I valori sono scalati di un posto perché il formato può preparare le basi con gli Assi ma non con i Due: sullo schermo Asso = 2, 2 = 3, …, Donna = Re, Re = Asso. Il gioco è equivalente: i Due stanno tutti sulle basi, quindi sul tavolo non serve alcun passaggio circolare in più, e il Re sull'Asso diventa la Donna sul Re.",
+    "Le 10 pile sono disegnate in un'unica fila sotto le basi, per vedere le sequenze, anziché quattro sopra e tre per lato."
+  ]
+}

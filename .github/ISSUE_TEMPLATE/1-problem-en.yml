@@ -1,0 +1,52 @@
+name: Something does not work
+description: An error, a wrong result, a window that does not open, a wrong sentence.
+title: '[Error] '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: 'This report is public: leave out personal data. To write in private: **Help → Write to the author…**
+      in the program.'
+- type: textarea
+  id: what
+  attributes:
+    label: What happened
+    description: What you did, what happened and what you expected.
+  validations:
+    required: true
+- type: dropdown
+  id: version
+  attributes:
+    label: Which version do you use?
+    options:
+    - Web page
+    - Portable for Windows
+    - Portable for Linux
+    - AppImage
+    - From the source code
+  validations:
+    required: true
+- type: input
+  id: number
+  attributes:
+    label: Version number and system
+    description: The number is in Help → Author and version…
+    placeholder: 0.1, Windows 11
+  validations:
+    required: false
+- type: textarea
+  id: deal
+  attributes:
+    label: Game, parameters and deck seed
+    description: 'If it concerns a game: with the seed the same deal can be played again.'
+    placeholder: S_Klondike_wiz, max look-ahead 2, 100 deals, seed 1
+  validations:
+    required: false
+- type: textarea
+  id: files
+  attributes:
+    label: Screenshots or messages
+    description: Drag the images here, or paste the error message.
+  validations:
+    required: false

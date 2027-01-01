@@ -1,0 +1,382 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Raggi_di_Sole_wiz",
+    "titolo": "Raggi di Sole",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Max ribaltamenti (2).\n\n2. Preparazione del tavolo\n- Tavolo: 12 raggi da 3 carte (36 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 68 carte coperte.\n- Altre zone: pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni raggio e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sui raggi per seme, in salita o in discesa.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un raggio vuoto va qualsiasi carta, solo dal pozzo o dal tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Max ribaltamenti» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: un giro in più del tallone quando nel pozzo restano 5 carte o meno.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Max ribaltamenti",
+      "tipo": "intero",
+      "default": 2,
+      "min": 2,
+      "max": 3
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "griglia",
+      "etichetta": "Basi crescenti (dall'Asso)",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.2,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "griglia",
+      "etichetta": "Basi decrescenti (dal Re)",
+      "pile": 4,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.52,
+        "y": 0.0,
+        "larghezza": 0.2,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "raggi",
+      "tipo": "colonne",
+      "etichetta": "Raggi",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 12,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "raggi",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 68,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "raggio_apre_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "raggi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "asso_su_vuota",
+      "operatore": "e",
+      "condizione2": "base_unica",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raggio_apre_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "raggi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "re_su_vuota",
+      "operatore": "e",
+      "condizione2": "base_unica",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raggio_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "raggi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raggio_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "raggi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "scende,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_apre_su",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "asso_su_vuota",
+      "operatore": "e",
+      "condizione2": "base_unica",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_apre_giu",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "re_su_vuota",
+      "operatore": "e",
+      "condizione2": "base_unica",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_giu",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "scende,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raggio_su_raggio",
+      "da": "ogni_pila(zona)",
+      "da_zona": "raggi",
+      "a": "ogni_pila(zona)",
+      "a_zona": "raggi",
+      "condizione": "costruzione",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "su_o_giu,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su_raggio",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "raggi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "su_o_giu,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_su_vuoto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "raggi",
+      "condizione": "zona_vuota",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "1",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le 8 basi sono due gruppi di 4: crescenti dall'Asso e decrescenti dal Re. Ogni gruppo ha un seme per base (base_unica); le due serie di 104 carte portano a 8 serie da 13.",
+    "Raggi: 12 colonne da 3 carte, tutte scoperte; libera è la sola carta di coda, e togliendola si libera quella sotto. Il disegno a raggiera non è riprodotto.",
+    "La pagina dice che si sposta una carta alla volta (le sequenze si spostano rovesciandole): le mosse tra raggi sono singole carte, per seme, in su o in giù.",
+    "Le carte del tallone che si possono sistemare vanno direttamente al loro posto; la pagina non vieta di passare dal pozzo. Qui la pesca porta sempre la carta nel pozzo e da lì si gioca, il che è equivalente.",
+    "Un raggio vuoto (un posto liberato nel cerchio interno) si riempie solo con una carta del tallone o del pozzo, mai con carte del tavolo: è la lettura più coerente di ciò che la pagina dice sui posti vuoti del cerchio interno.",
+    "Il testo indica tre smazzate e poi parla di tre ripetizioni: si interpretano come 3 passate del tallone, cioè 2 ribaltamenti del pozzo (n_round = 2, regolabile fino a 3).",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [
+    "Quarto giro del tallone concesso solo se dopo la terza passata nel pozzo restano 5 carte o meno: il formato non sa condizionare il ribaltamento al numero di carte. Si approssima con n_round = 2 (3 passate), modificabile a 3."
+  ],
+  "alternative": [
+    {
+      "assunzione": "La pagina dice che si sposta una carta alla volta (le sequenze si spostano rovesciandole): le mosse tra raggi sono singole carte, per seme, in su o in giù.",
+      "modifiche": [
+        [
+          "m",
+          "raggio_su_raggio",
+          {
+            "da": "sequenza(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice che si sposta una carta alla volta (le sequenze si spostano rovesciandole): le mosse tra raggi sono singole carte, per seme, in su o in giù.",
+          "Risposta «No»: si spostano anche intere sequenze ordinate."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Un raggio vuoto (un posto liberato nel cerchio interno) si riempie solo con una carta del tallone o del pozzo, mai con carte del tavolo: è la lettura più coerente di ciò che la pagina dice sui posti vuoti del cerchio interno.",
+      "modifiche": [
+        [
+          "cp",
+          "raggio_su_raggio",
+          "raggio_su_raggio_vuoto",
+          {
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un raggio vuoto (un posto liberato nel cerchio interno) si riempie solo con una carta del tallone o del pozzo, mai con carte del tavolo: è la lettura più coerente di ciò che la pagina dice sui posti vuoti del cerchio interno.",
+          "Risposta «No»: un raggio vuoto accetta anche carte degli altri raggi."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il testo indica tre smazzate e poi parla di tre ripetizioni: si interpretano come 3 passate del tallone, cioè 2 ribaltamenti del pozzo (n_round = 2, regolabile fino a 3).",
+      "modifiche": [
+        [
+          "p",
+          "n_round",
+          {
+            "default": 1
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il testo indica tre smazzate e poi parla di tre ripetizioni: si interpretano come 3 passate del tallone, cioè 2 ribaltamenti del pozzo (n_round = 2, regolabile fino a 3).",
+          "Risposta «No»: un solo ribaltamento (due passaggi in tutto)."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le 8 basi sono due gruppi di 4: crescenti dall'Asso e decrescenti dal Re. Ogni gruppo ha un seme per base (base_unica); le due serie di 104 carte portano a 8 serie da 13.",
+    "Le carte del tallone che si possono sistemare vanno direttamente al loro posto; la pagina non vieta di passare dal pozzo. Qui la pesca porta sempre la carta nel pozzo e da lì si gioca, il che è equivalente.",
+    "Raggi: 12 colonne da 3 carte, tutte scoperte; libera è la sola carta di coda, e togliendola si libera quella sotto. Il disegno a raggiera non è riprodotto.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ]
+}

@@ -1,0 +1,25 @@
+La guida (docs/source)
+======================
+
+Si genera con «cd docs && make html» (risultato in docs/build/html, non in git); le versioni
+portatili la includono (tools/crea_portatile.py, genera_guida).
+
+Usare il programma      primi_passi, versioni, finestra_principale, statistiche, confronto_motori,
+                        partita_a_mano, database_partite, menu, file_salvati, versione_web, problemi (.rst)
+Costruire un solitario  wizard.rst, wizard_formato.md (include docs/formato_analisi_gioco.md),
+                        database.rst
+Per chi sviluppa        architettura.rst, nuovo_gioco.md,
+                        meccanismi_bt.md (include docs/meccanismi_BT.md), wizard_sviluppo.md
+                        (include docs/sviluppo/), modules.rst con core, giochi, main e ui (autodoc)
+
+- In inglese (docs/build/html/en) ci sono solo le prime due parti. Le traduzioni stanno in
+  lingue/guida_en.json («testo italiano → testo inglese», un pezzo per paragrafo): dopo aver
+  cambiato una pagina, «python -m tools.traduzioni aggiorna» aggiunge le voci nuove.
+- Le schermate inglesi (nome.en.png) le rifà «python -m tools.schermate en».
+- Le fonti esterne (siti, libri, studi) stanno solo in per_approfondire.rst, con il mese dell'ultimo
+  controllo degli indirizzi: va aggiornato quando si riprovano.
+- Installazione e differenze fra applicazione, sito locale e sito stanno solo in versioni.rst.
+- Una voce di menu, un'opzione o una scorciatoia nuova va in menu.rst.
+- Le schermate sono in _static/schermate: tema Scuro, 256 colori, senza dati personali.
+- _static/disposizioni e disposizioni.inc li scrive ui/immagini_disposizioni.py.
+- Un dato numerico (vittorie, tempi) viene da una prova vera, ripetibile con il seme indicato.

@@ -1,0 +1,168 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Herz_zu_Herz_wiz",
+    "titolo": "Herz zu Herz",
+    "fonte": "https://en.wikipedia.org/wiki/Hope_Deferred",
+    "descrizione": "1. Tipo mazzo\n- Carte: 32, un mazzo da 52 senza le carte dal 2 al 6.\n- Ordine dei valori: contano solo i semi.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 3 posti in fila, vuoti.\n- Carte coperte: nessuna.\n- Tallone: 32 carte coperte.\n- Altre zone: pila dei cuori, vuota.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle scoperte nella fila.\n- Eliminazioni: ogni carta di cuori, che va nella sua pila.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si danno tre carte alla volta sulla fila, cinque volte per giro.\n- Giri del tallone: tre: alla fine del primo e del secondo giro si mescolano tutte le carte tranne i cuori già tolti.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: gli 8 cuori sono tutti nella loro pila.\n- Sconfitta: il terzo giro è finito e manca qualche cuore.\n- Risultato: cuori non trovati (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie; le altre carte restano nella fila e le nuove si posano sopra.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "senza": "2,3,4,5,6"
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.05,
+        "larghezza": 0.15,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "cuori",
+      "tipo": "scarti",
+      "etichetta": "Cuori",
+      "posizione": {
+        "x": 0.8,
+        "y": 0.05,
+        "larghezza": 0.15,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "fila",
+      "tipo": "griglia",
+      "etichetta": "Fila",
+      "pile": 3,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.45,
+        "larghezza": 0.6,
+        "altezza": 0.45
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 32,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "togli_cuore",
+      "da": "ogni_carta(zona)",
+      "da_zona": "fila",
+      "a": "cima(zona)",
+      "a_zona": "cuori",
+      "condizione": "sempre",
+      "effetto": "obbligatoria",
+      "parametro": "| semi:c"
+    },
+    {
+      "nome": "pesca",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fila",
+      "condizione": "a_turno",
+      "effetto": "nessuno",
+      "parametro": "| volte:15"
+    },
+    {
+      "nome": "rimescola",
+      "da": "tutta(zona)",
+      "da_zona": "fila,tallone",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "nessuna_altra_mossa",
+      "effetto": "mescola",
+      "parametro": "| volte:2, azzera:pesca"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno"
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Cuori rimasti",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_rimaste - 24"
+  },
+  "assunzioni": [
+    "«Repeated four times» è inteso come quattro ripetizioni dopo la prima pescata, quindi cinque pescate di tre carte per giro, come nel secondo giro e nella versione originale (Hope).",
+    "Il terzo giro ha anch'esso cinque pescate: la pagina dice solo che si rimescola, si pescano tre carte e si tolgono i cuori.",
+    "Le carte che non sono di cuori restano scoperte nella fila, e le pescate successive vi si posano sopra, fino al rimescolamento: la pagina non dice dove vanno.",
+    "I posti lasciati liberi dai cuori non si riempiono subito: il riempimento è descritto per Hope Deferred, non per Herz zu Herz.",
+    "I cuori si mettono da parte in qualsiasi ordine di valore."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "I posti lasciati liberi dai cuori non si riempiono subito: il riempimento è descritto per Hope Deferred, non per Herz zu Herz.",
+      "modifiche": [
+        [
+          "cp",
+          "pesca",
+          "pesca_riempi",
+          {
+            "condizione": "zona_vuota",
+            "param": "",
+            "effetto": "obbligatoria"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "I posti lasciati liberi dai cuori non si riempiono subito: il riempimento è descritto per Hope Deferred, non per Herz zu Herz.",
+          "Risposta «No»: i posti liberati dai cuori si riempiono subito dal tallone."
+        ]
+      ]
+    }
+  ]
+}

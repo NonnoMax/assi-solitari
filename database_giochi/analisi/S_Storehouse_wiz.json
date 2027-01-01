@@ -1,0 +1,326 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Storehouse_wiz",
+    "titolo": "Storehouse (Reserve, Thirteen Up)",
+    "fonte": "https://en.wikipedia.org/wiki/Canfield_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dal 2 al Re e poi l'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 4 colonne da una carta (4 in tutto).\n- Carte coperte: quelle della riserva, tranne la cima.\n- Tallone: 31 carte coperte.\n- Altre zone: riserva di 13 carte; 4 basi con i 2; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima della riserva, l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dal 2 al Re e poi l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa per seme, con il Re sull'Asso.\n- Gruppi di carte: solo la sequenza ordinata intera, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va subito la cima della riserva; finita la riserva, la cima del pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.4,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 4,
+      "posizione": {
+        "x": 0.4,
+        "y": 0.3,
+        "larghezza": 0.6,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "2:c,2:q,2:f,2:p"
+    },
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 31,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "effetto": "obbligatoria",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,massimo:13"
+    },
+    {
+      "nome": "riserva_vuota",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,massimo:13"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,massimo:13"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive Storehouse solo per differenze: per tutto il resto valgono le regole di Canfield della stessa pagina.",
+    "«Il tallone si può usare solo due volte» è inteso come due passate in tutto, cioè un solo ribaltamento del pozzo.",
+    "La pagina dice che si costruisce «per seme»: sulle colonne si intende in ordine decrescente e dello stesso seme, girando l'angolo dall'Asso al Re come in Canfield.",
+    "La pagina dice che la carta della riserva «deve» essere usata appena possibile per riempire i vuoti o salire sulle basi: entrambe le mosse sono obbligatorie (in altre versioni di Canfield è obbligatorio solo riempire i vuoti).",
+    "Finita la riserva, una colonna vuota si riempie solo dal pozzo, non con carte di altre colonne.",
+    "Le carte sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+    "La sequenza spostata tra colonne è l'intera colonna. Lo spostamento della sola carta in cima non ha una regola a parte: costruendo per seme esiste un solo possibile appoggio, quindi non aggiunge mosse utili.",
+    "Approssimazione: non potendo mettere i 2 sulle basi, si usa la distribuzione di Canfield (una carta a caso su una base, il cui valore è quello di partenza delle quattro basi). Il tallone ha così 34 carte invece di 31."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sulle colonne (la pagina non lo prevede).",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina dice che la carta della riserva «deve» essere usata appena possibile per riempire i vuoti o salire sulle basi: entrambe le mosse sono obbligatorie (in altre versioni di Canfield è obbligatorio solo riempire i vuoti).",
+      "modifiche": [
+        [
+          "m",
+          "riserva_base",
+          {
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "m",
+          "riserva_vuota",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice che la carta della riserva «deve» essere usata appena possibile per riempire i vuoti o salire sulle basi: entrambe le mosse sono obbligatorie (in altre versioni di Canfield è obbligatorio solo riempire i vuoti).",
+          "Risposta «No»: usare la riserva è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Finita la riserva, una colonna vuota si riempie solo dal pozzo, non con carte di altre colonne.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Finita la riserva, una colonna vuota si riempie solo dal pozzo, non con carte di altre colonne.",
+          "Risposta «No»: a riserva finita una colonna vuota accetta anche carte di altre colonne."
+        ]
+      ]
+    },
+    {
+      "assunzione": "«Il tallone si può usare solo due volte» è inteso come due passate in tutto, cioè un solo ribaltamento del pozzo.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "«Il tallone si può usare solo due volte» è inteso come due passate in tutto, cioè un solo ribaltamento del pozzo.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina descrive Storehouse solo per differenze: per tutto il resto valgono le regole di Canfield della stessa pagina."
+  ]
+}

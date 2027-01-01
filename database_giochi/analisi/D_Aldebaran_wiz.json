@@ -1,0 +1,271 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Aldebaran_wiz",
+    "titolo": "Aldebaran",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: non conta, conta solo che i valori siano uguali.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: due cerchi da 8 posti, uno interno e uno esterno, con una carta per posto (16 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 36 carte coperte.\n- Altre zone: il posto della carta pescata e gli scarti, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta pescata e tutte quelle dei due cerchi.\n- Eliminazioni: la carta pescata con una carta dei cerchi dello stesso valore.\n- Basi: non applicabile.\n- Spostamenti: solo per riempire i posti vuoti.\n- Gruppi di carte: no, una carta alla volta.\n- Posti vuoti: quelli interni si riempiono subito con una carta del cerchio esterno; quelli esterni con la carta pescata che non trova una compagna.\n- Uso del tallone: si girano tante carte quante ne indica «Carte per pescata», solo quando la precedente è stata sistemata.\n- Giri del tallone: uno solo.\n- Regole particolari: due carte uguali già sul tavolo si eliminano fra loro solo a tallone finito.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: la carta pescata non ha una compagna e non c'è un posto vuoto.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: se le carte adatte sono più di una si prende la prima, cominciando dal cerchio interno; un posto interno si riempie con una carta esterna qualsiasi, non per forza quella dello stesso raggio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.06,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Carta pescata",
+      "posizione": {
+        "x": 0.08,
+        "y": 0.0,
+        "larghezza": 0.06,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "interno",
+      "tipo": "circolare",
+      "etichetta": "Cerchio interno (a stella)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.28,
+        "y": 0.3875,
+        "larghezza": 0.44,
+        "altezza": 0.365
+      },
+      "disposizione": "cerchio"
+    },
+    {
+      "nome": "esterno",
+      "tipo": "circolare",
+      "etichetta": "Cerchio esterno (sui raggi)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0777,
+        "y": 0.22,
+        "larghezza": 0.845,
+        "altezza": 0.7
+      },
+      "disposizione": "cerchio"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "interno",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "esterno",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 36,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_interno",
+      "da": "ogni_pila(zona)",
+      "da_zona": "esterno",
+      "a": "ogni_pila(zona)",
+      "a_zona": "interno",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "elimina_interno",
+      "da": "ogni_pila(zona)",
+      "da_zona": "interno",
+      "a": "cima(zona)",
+      "a_zona": "pozzo",
+      "condizione": "stesso_valore",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "elimina_coppia"
+    },
+    {
+      "nome": "elimina_esterno",
+      "da": "ogni_pila(zona)",
+      "da_zona": "esterno",
+      "a": "cima(zona)",
+      "a_zona": "pozzo",
+      "condizione": "stesso_valore",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "elimina_coppia"
+    },
+    {
+      "nome": "riempi_esterno",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "esterno",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "1 | vuote:pozzo",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppie_finali",
+      "da": "coppia(zona)",
+      "da_zona": "interno,esterno",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "stesso_valore",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "| vuote:tallone+pozzo",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina non dice dove va la carta pescata che non ha compagna mentre c'è un posto vuoto nel cerchio esterno: si assume che vi vada, e che prima si controlli la corrispondenza con le carte dello schieramento (regola classica).",
+    "Il pozzo funge da posto d'appoggio per la carta appena presa dal tallone: si pesca solo a pozzo vuoto, quindi una carta alla volta.",
+    "Quando c'è un posto vuoto nel cerchio interno, lo si riempie prima di ogni altra mossa, dal cerchio esterno.",
+    "Il riempimento del cerchio interno dal cerchio esterno non rispetta il raggio: va in un posto interno vuoto una carta esterna qualsiasi. Il formato non sa dire la corrispondenza fra raggi, e le coppie eliminabili dipendono solo dai valori.",
+    "Se lo schieramento iniziale contiene due carte dello stesso valore, la pagina non dice quale usare con la carta pescata; si usa la prima mossa legale, per questo il gioco è D_.",
+    "Il divieto di eliminare due carte dello stesso valore dentro lo schieramento è rispettato non prevedendo coppie fra carte del tavolo finché il tallone non è esaurito.",
+    "A tallone e pozzo vuoti, le carte rimaste si eliminano a coppie dello stesso valore; la pagina dice che sono tutte eliminabili.",
+    "Sconfitta: nessuna mossa possibile (nessun posto vuoto e carta pescata senza compagna), come dice la pagina."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il pozzo funge da posto d'appoggio per la carta appena presa dal tallone: si pesca solo a pozzo vuoto, quindi una carta alla volta.",
+      "modifiche": [
+        [
+          "-v",
+          "pesca",
+          "vuote"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il pozzo funge da posto d'appoggio per la carta appena presa dal tallone: si pesca solo a pozzo vuoto, quindi una carta alla volta.",
+          "Risposta «No»: si può pescare anche col pozzo occupato."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Quando c'è un posto vuoto nel cerchio interno, lo si riempie prima di ogni altra mossa, dal cerchio esterno.",
+      "modifiche": [
+        [
+          "q",
+          "riempi_interno",
+          "scelta"
+        ]
+      ],
+      "frasi": [
+        [
+          "Quando c'è un posto vuoto nel cerchio interno, lo si riempie prima di ogni altra mossa, dal cerchio esterno.",
+          "Risposta «No»: riempire il cerchio interno è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il divieto di eliminare due carte dello stesso valore dentro lo schieramento è rispettato non prevedendo coppie fra carte del tavolo finché il tallone non è esaurito.",
+      "modifiche": [
+        [
+          "-v",
+          "coppie_finali",
+          "vuote"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il divieto di eliminare due carte dello stesso valore dentro lo schieramento è rispettato non prevedendo coppie fra carte del tavolo finché il tallone non è esaurito.",
+          "Risposta «No»: le coppie dentro lo schieramento si eliminano sempre."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "A tallone e pozzo vuoti, le carte rimaste si eliminano a coppie dello stesso valore; la pagina dice che sono tutte eliminabili.",
+    "Sconfitta: nessuna mossa possibile (nessun posto vuoto e carta pescata senza compagna), come dice la pagina.",
+    "Se lo schieramento iniziale contiene due carte dello stesso valore, la pagina non dice quale usare con la carta pescata; si usa la prima mossa legale, per questo il gioco è D_."
+  ]
+}

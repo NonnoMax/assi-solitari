@@ -1,0 +1,190 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Contradance_wiz",
+    "titolo": "Contradance (Cotillion)",
+    "fonte": "https://en.wikipedia.org/wiki/Contradance_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; sulle basi in discesa, dopo l'Asso viene il Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 16 basi già aperte: gli otto 5 e gli otto 6.\n- Carte coperte: nessuna.\n- Tallone: 88 carte coperte.\n- Altre zone: pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: due per seme dal 5 in discesa, 4, 3, 2, Asso, Re; due per seme dal 6 in salita fino alla Donna; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tallone e pozzo sono vuoti: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa possibile.\n- Risultato: carte rimaste nel tallone e nel pozzo (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: ogni carta ha un solo posto dove andare.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi_cinque",
+      "tipo": "griglia",
+      "etichetta": "Basi dei 5 (scendono)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "basi_sei",
+      "tipo": "griglia",
+      "etichetta": "Basi dei 6 (salgono)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.34,
+        "larghezza": 1.0,
+        "altezza": 0.3
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.72,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.55,
+        "y": 0.72,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_cinque",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "5"
+    },
+    {
+      "zona": "basi_sei",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "6"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 88,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scendi_base_cinque",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_cinque",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro,fino:K"
+    },
+    {
+      "nome": "sali_base_sei",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_sei",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,fino:Q"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno"
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(tallone,pozzo)",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Un solo ridistribuzione del pozzo: la pagina dice che è la regola prevalente.",
+    "La carta girata passa sempre dal pozzo e da lì va sulle basi: equivale a giocarla direttamente dal tallone.",
+    "Le carte sulle basi non si spostano più: la pagina non prevede mosse tra le basi.",
+    "Gioco senza scelte: ogni valore va solo sulle basi dei 5 o solo su quelle dei 6, e le due basi uguali dello stesso seme sono intercambiabili.",
+    "Approssimazione: i 5 e i 6 non sono disposti all'inizio, ma aprono una base vuota quando compaiono in cima al pozzo."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Un solo ridistribuzione del pozzo: la pagina dice che è la regola prevalente.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un solo ridistribuzione del pozzo: la pagina dice che è la regola prevalente.",
+          "Risposta «No»: il pozzo non si ridistribuisce."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Gioco senza scelte: ogni valore va solo sulle basi dei 5 o solo su quelle dei 6, e le due basi uguali dello stesso seme sono intercambiabili.",
+    "La carta girata passa sempre dal pozzo e da lì va sulle basi: equivale a giocarla direttamente dal tallone.",
+    "Le carte sulle basi non si spostano più: la pagina non prevede mosse tra le basi."
+  ]
+}

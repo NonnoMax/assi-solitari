@@ -1,0 +1,120 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Accordion_wiz",
+    "titolo": "Accordion (Fisarmonica)",
+    "fonte": "https://en.wikipedia.org/wiki/Accordion_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo che valori o semi siano uguali.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 52 carte in un'unica fila, ognuna è una pila.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: la cima di ogni pila della fila.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: una pila va sopra quella subito a sinistra, o su quella tre posti a sinistra, se le due cime hanno lo stesso seme o valore.\n- Gruppi di carte: si muove sempre la pila intera.\n- Posti vuoti: la fila si stringe.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: resta una sola pila.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: pile rimaste oltre la prima (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: nessuna mossa è obbligatoria.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "fila",
+      "tipo": "file_aperte",
+      "etichetta": "Fila",
+      "pile": 1,
+      "disposizione": "serpente",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.15,
+        "larghezza": 1.0,
+        "altezza": 0.85
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte in fila",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "fila",
+      "schema": "in_fila",
+      "carte": 52,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sul_terzo",
+      "da": "ogni_carta(zona)",
+      "da_zona": "fila",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "seme_o_valore",
+      "parametro": "+3",
+      "effetto": "porta_al_posto"
+    },
+    {
+      "nome": "sul_vicino",
+      "da": "ogni_carta(zona)",
+      "da_zona": "fila",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "seme_o_valore",
+      "parametro": "+1",
+      "effetto": "porta_al_posto"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "1"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Pile rimaste oltre la prima",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_rimaste - 1"
+  },
+  "assunzioni": [
+    "Si usa la versione moderna descritta nella sezione delle regole: tutte le carte sono distribuite subito e le mosse sono facoltative. La versione storica distribuisce una carta alla volta e, secondo alcuni autori, obbliga a muovere.",
+    "La pagina cita come possibile criterio di vittoria anche il finire con cinque pile o meno (Sheinwold): si mantiene la regola principale, una sola pila.",
+    "Di ogni pila conta solo la carta in cima: la carta coperta è trattata come uscita dal gioco e la carta mossa prende il suo posto nella fila.",
+    "Nella partita a mano la mossa si indica sulla carta da coprire (quella più a sinistra)."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Di ogni pila conta solo la carta in cima: la carta coperta è trattata come uscita dal gioco e la carta mossa prende il suo posto nella fila.",
+    "Nella partita a mano la mossa si indica sulla carta da coprire (quella più a sinistra)."
+  ]
+}

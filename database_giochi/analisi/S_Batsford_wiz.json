@@ -1,0 +1,393 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Batsford_wiz",
+    "titolo": "Batsford",
+    "fonte": "https://en.wikipedia.org/wiki/Batsford_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne, da 1 a 10 carte (55 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 49 carte coperte.\n- Altre zone: pozzo, un posto di riserva e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna, la cima del pozzo e la carta in riserva.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va solo un Re, o una sequenza che comincia con un Re; nella riserva solo un Re, dalle colonne o dal pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la riserva tiene un solo Re alla volta, ma si può riusare.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva (un Re)",
+      "posizione": {
+        "x": 0.21,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi1",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.34,
+        "y": 0.0,
+        "larghezza": 0.32,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi2",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.68,
+        "y": 0.0,
+        "larghezza": 0.32,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 49,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base1",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base2",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base1",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base2",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "tutte",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "re_su_vuota",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_riserva",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "cima(zona)",
+      "a_zona": "riserva",
+      "condizione": "re_su_vuota",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_riserva",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "cima(zona)",
+      "a_zona": "riserva",
+      "condizione": "re_su_vuota",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Nelle colonne solo l'ultima carta è scoperta, come nel Klondike: il testo della pagina non lo dice.",
+    "Le colonne ricevono da 1 a 10 carte in ordine da sinistra a destra; le 49 rimanenti formano il tallone.",
+    "Si possono spostare sequenze a colori alterni, intere o in parte, come nel Klondike: la pagina parla solo di spostare carte su un'altra colonna.",
+    "Su una colonna vuota va un Re, anche con la sequenza che lo segue.",
+    "La riserva ospita un solo Re alla volta e si può riusare dopo averla liberata.",
+    "Il Re può entrare in riserva dal fondo di una colonna o dalla cima del pozzo, e uscirne verso una colonna vuota o una base: la pagina dice solo che vi si può tenere un Re.",
+    "Le carte sulle basi non tornano sulle colonne: la pagina non prevede questa mossa.",
+    "Le otto basi sono rese come due gruppi di quattro, uno per seme in ciascun gruppo.",
+    "Sconfitta quando non ci sono più mosse utili e il tallone è esaurito, dopo l'unico passaggio."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si possono spostare sequenze a colori alterni, intere o in parte, come nel Klondike: la pagina parla solo di spostare carte su un'altra colonna.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si possono spostare sequenze a colori alterni, intere o in parte, come nel Klondike: la pagina parla solo di spostare carte su un'altra colonna.",
+          "Risposta «No»: si sposta una carta alla volta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non tornano sulle colonne: la pagina non prevede questa mossa.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza",
+          "riporta_basi1",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi1",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi1",
+          "riporta_basi2",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi2",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sulle colonne: la pagina non prevede questa mossa.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Nelle colonne solo l'ultima carta è scoperta, come nel Klondike: il testo della pagina non lo dice.",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "coperte": "nessuna"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Nelle colonne solo l'ultima carta è scoperta, come nel Klondike: il testo della pagina non lo dice.",
+          "Risposta «No»: le colonne sono tutte scoperte."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il Re può entrare in riserva dal fondo di una colonna o dalla cima del pozzo, e uscirne verso una colonna vuota o una base: la pagina dice solo che vi si può tenere un Re.",
+      "modifiche": [
+        [
+          "-m",
+          "pozzo_riserva"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il Re può entrare in riserva dal fondo di una colonna o dalla cima del pozzo, e uscirne verso una colonna vuota o una base: la pagina dice solo che vi si può tenere un Re.",
+          "Risposta «No»: nella riserva entra solo un Re delle colonne, non del pozzo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le colonne ricevono da 1 a 10 carte in ordine da sinistra a destra; le 49 rimanenti formano il tallone.",
+    "Le otto basi sono rese come due gruppi di quattro, uno per seme in ciascun gruppo.",
+    "Sconfitta quando non ci sono più mosse utili e il tallone è esaurito, dopo l'unico passaggio."
+  ]
+}

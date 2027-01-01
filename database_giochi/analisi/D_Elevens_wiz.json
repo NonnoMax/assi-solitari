@@ -1,0 +1,168 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Elevens_wiz",
+    "titolo": "Elevens",
+    "fonte": "https://en.wikipedia.org/wiki/Elevens",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante, Donna e Re non hanno un numero.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 9 posti in quadrato 3×3, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 43 carte coperte.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo.\n- Eliminazioni: due carte che insieme fanno 11; un Fante, una Donna e un Re insieme, di qualsiasi seme.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito dal tallone, finché ce n'è.\n- Uso del tallone: serve solo a riempire i posti vuoti.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: sul tavolo non c'è più niente da eliminare.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: si elimina la prima combinazione trovata.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 9,
+      "posizione": {
+        "x": 0.28,
+        "y": 0.05,
+        "larghezza": 0.45,
+        "altezza": 0.9
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 3
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.82,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "griglia",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 43,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "automatica"
+    },
+    {
+      "nome": "coppia_undici",
+      "da": "coppia(zona)",
+      "da_zona": "griglia",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "somma_target",
+      "parametro": "11",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "figure",
+      "da": "terna(zona)",
+      "da_zona": "griglia",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "parametro": "J,Q,K",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno"
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice che le carte vengono «coperte»: si intende che sopra ogni carta della coppia o della terna si mette una nuova carta del tallone. Qui le carte usate escono dal gioco e il posto si riempie dal tallone, il che equivale ai fini delle mosse.",
+    "Finito il tallone, le coppie e le terne rimaste si eliminano senza rimpiazzo e i posti restano vuoti. Si vince quando non restano carte (la pagina dice «quando tutte le carte sono coperte»).",
+    "I posti vuoti si riempiono subito, prima di eliminare altre carte: la pagina non precisa l'ordine.",
+    "Il gioco è trattato come deterministico: la scelta di quale coppia o terna eliminare per prima non cambia in sostanza l'esito, perché i semi non contano e un'eliminazione non impedisce quelle di altri valori. La pagina lo descrive come gioco di pura fortuna.",
+    "La variante strategica citata dalla pagina, raccogliere le carte in ordine senza mescolarle tra una partita e l'altra, non è considerata: ogni partita parte da un mazzo mescolato."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "I posti vuoti si riempiono subito, prima di eliminare altre carte: la pagina non precisa l'ordine.",
+      "modifiche": [
+        [
+          "m",
+          "riempi",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "I posti vuoti si riempiono subito, prima di eliminare altre carte: la pagina non precisa l'ordine.",
+          "Risposta «No»: i posti vuoti si riempiono quando si vuole."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il gioco è trattato come deterministico: la scelta di quale coppia o terna eliminare per prima non cambia in sostanza l'esito, perché i semi non contano e un'eliminazione non impedisce quelle di altri valori. La pagina lo descrive come gioco di pura fortuna.",
+    "La pagina dice che le carte vengono «coperte»: si intende che sopra ogni carta della coppia o della terna si mette una nuova carta del tallone. Qui le carte usate escono dal gioco e il posto si riempie dal tallone, il che equivale ai fini delle mosse.",
+    "La variante strategica citata dalla pagina, raccogliere le carte in ordine senza mescolarle tra una partita e l'altra, non è considerata: ogni partita parte da un mazzo mescolato."
+  ]
+}

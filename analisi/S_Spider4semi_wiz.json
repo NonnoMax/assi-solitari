@@ -1,0 +1,151 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Spider4semi_wiz",
+    "titolo": "Spider a 4 semi",
+    "fonte": "https://www.solitalian.it/spider-4semi",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne, le prime 4 da 6 carte e le altre 6 da 5 (54 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 50 carte coperte.\n- Altre zone: 8 posti vuoti per le serie completate.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: una serie dal Re all'Asso dello stesso seme, in fondo a una colonna, esce da sola dal gioco.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne in discesa, con qualsiasi seme.\n- Gruppi di carte: sequenze in discesa dello stesso seme, intere o in parte, senza limite di carte.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza dello stesso seme.\n- Uso del tallone: si dà una carta scoperta a ogni colonna, solo se nessuna colonna è vuota.\n- Giri del tallone: uno solo, cioè 5 distribuzioni da 10 carte.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 8 serie sono complete, 2 per seme.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nelle colonne e nel tallone (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si può distribuire dal tallone anche quando ci sono altre mosse, ma il programma le preferisce.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "completate",
+      "tipo": "scarti",
+      "etichetta": "Basi (serie completate)",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.0,
+        "larghezza": 0.13,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 54,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 50,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_seq_stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "rimuovi_sequenza"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_pila_vuota",
+      "parametro": "",
+      "effetto": "rimuovi_sequenza"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "L'obiettivo della pagina dice «dall'asso al re», il resto «dal re all'asso»: vale il secondo.",
+    "Le carte date dal tallone sono scoperte (la pagina del 4 semi non lo dice, quella del 2 semi sì).",
+    "Colonne da 6, 6, 6, 6, 5, 5, 5, 5, 5, 5 carte: la pagina dice solo 54 carte in 10 colonne; è la distribuzione classica, una carta per colonna a giro.",
+    "Dal tallone si distribuisce solo se nessuna colonna è vuota (regola classica dello Spider; la pagina dice solo di usarlo quando non ci sono altre mosse). Con la priorità delle regole la distribuzione viene comunque dopo gli spostamenti.",
+    "Sconfitta: nessuna mossa possibile e tallone non distribuibile (la pagina non la definisce).",
+    "Nessun limite al numero di carte spostate insieme (la pagina non ne indica).",
+    "Le serie completate escono dal gioco nella zona «completate» (le 8 basi); tallone in alto a sinistra, basi in alto a destra (la pagina non dice dove stanno)."
+  ],
+  "regole_non_esprimibili": []
+}

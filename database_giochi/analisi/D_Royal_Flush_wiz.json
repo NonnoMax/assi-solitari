@@ -1,0 +1,107 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Royal_Flush_wiz",
+    "titolo": "Royal Flush",
+    "fonte": "https://en.wikipedia.org/wiki/Royal_Flush_%28game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: contano solo le carte del poker reale: Asso, 10, Fante, Donna e Re di un seme.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 5 pile, due da 11 e tre da 10 carte (52 in tutto).\n- Carte coperte: tutte.\n- Tallone: non applicabile.\n- Altre zone: carte messe da parte, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: si guardano le pile dalla cima, una dopo l'altra.\n- Eliminazioni: le carte sopra la prima del poker reale trovata in una pila; se in una pila non ce n'è, tutta la pila.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la prima carta del poker reale trovata decide il seme; poi le pile si raccolgono in ordine inverso e si ridistribuiscono senza mescolare in 4 pile, poi 3, 2 e infine 1, ripetendo ogni volta la ricerca.\n\n4. Condizione di vittoria\n- Vittoria: nell'ultima pila restano solo le 5 carte del poker reale.\n- Sconfitta: nell'ultima pila restano altre carte.\n- Risultato: carte rimaste oltre le 5 del poker reale (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "pile",
+      "tipo": "colonne",
+      "etichetta": "Pile",
+      "pile": 5,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "scartate",
+      "tipo": "scarti",
+      "etichetta": "Carte messe da parte"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "pile",
+      "schema": "a_giro",
+      "carte": 52,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "cerca",
+      "da": "tutta(zona)",
+      "da_zona": "pile",
+      "a": "fuori_gioco",
+      "a_zona": "scartate",
+      "condizione": "sempre",
+      "effetto": "cerca_reale",
+      "parametro": "1+10+J+Q+K"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(pile) - 5",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La prima distribuzione (5 pile: 11, 11, 10, 10, 10) è codificata con lo schema «a_giro», che dà esattamente questi conteggi.",
+    "Risultato «carte rimaste - 5»: la pagina non dice che cosa misura il risultato; si usa il numero di carte oltre le 5 del poker reale.",
+    "La pila girata ha in cima la prima carta che vi è stata data; dopo la ricerca si rigira coperta.",
+    "Raccolte le pile, l'ultima finisce sopra le altre e si ridistribuisce dall'alto, una carta per pila."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La pila girata ha in cima la prima carta che vi è stata data; dopo la ricerca si rigira coperta.",
+    "La prima distribuzione (5 pile: 11, 11, 10, 10, 10) è codificata con lo schema «a_giro», che dà esattamente questi conteggi.",
+    "Risultato «carte rimaste - 5»: la pagina non dice che cosa misura il risultato; si usa il numero di carte oltre le 5 del poker reale."
+  ]
+}

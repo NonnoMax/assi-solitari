@@ -1,0 +1,384 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Emperor_wiz",
+    "titolo": "Emperor (L'Imperatore)",
+    "fonte": "https://en.wikipedia.org/wiki/Emperor_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne da 4 carte (40 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 64 carte coperte.\n- Altre zone: pozzo e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna, la cima del pozzo e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: due per seme, dall'Asso al Re.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza, dalle colonne e dal pozzo.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi1",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (prima serie)",
+      "posizione": {
+        "x": 0.22,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi2",
+      "tipo": "basi_seme",
+      "etichetta": "Basi (seconda serie)",
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 64,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base1",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base2",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base1",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi1",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base2",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi2",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base1_colonna",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi1",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base2_colonna",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi2",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si possono spostare sequenze intere o parti di esse: è la regola moderna, diventata la norma; le versioni più antiche (Tarbart, 1901) permettono solo carte singole.",
+    "Worrying back: la pagina lo indica come caratteristica distintiva del gioco ma non lo descrive nelle regole; si intende che la carta in cima a una base può tornare su una colonna, a colori alterni e in ordine decrescente.",
+    "Una colonna vuota accetta qualsiasi carta o sequenza: la pagina non lo dice, è la regola usuale della famiglia Napoleone a Sant'Elena.",
+    "Il tallone si gira una sola volta, senza ridistribuzioni: la pagina dice che la partita finisce poco dopo l'esaurimento del tallone.",
+    "La carta in cima al pozzo è sempre giocabile. Non si usa la riserva di tre carte che alcune versioni concedono a tallone esaurito.",
+    "La carta girata dal tallone passa sempre dal pozzo, da cui può essere giocata subito; si può pescare anche se restano altre mosse possibili, ma la pesca ha la priorità più bassa.",
+    "Gli Assi non vanno obbligatoriamente sulle basi appena disponibili: la mossa ha la priorità più alta ma resta una scelta.",
+    "Le otto basi sono divise in due gruppi di quattro, uno per seme in ciascuno."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si possono spostare sequenze intere o parti di esse: è la regola moderna, diventata la norma; le versioni più antiche (Tarbart, 1901) permettono solo carte singole.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si possono spostare sequenze intere o parti di esse: è la regola moderna, diventata la norma; le versioni più antiche (Tarbart, 1901) permettono solo carte singole.",
+          "Risposta «No»: si sposta una carta alla volta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Worrying back: la pagina lo indica come caratteristica distintiva del gioco ma non lo descrive nelle regole; si intende che la carta in cima a una base può tornare su una colonna, a colori alterni e in ordine decrescente.",
+      "modifiche": [
+        [
+          "-m",
+          "base1_colonna"
+        ],
+        [
+          "-m",
+          "base2_colonna"
+        ]
+      ],
+      "frasi": [
+        [
+          "Worrying back: la pagina lo indica come caratteristica distintiva del gioco ma non lo descrive nelle regole; si intende che la carta in cima a una base può tornare su una colonna, a colori alterni e in ordine decrescente.",
+          "Risposta «No»: le carte delle basi non tornano sulle colonne."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Una colonna vuota accetta qualsiasi carta o sequenza: la pagina non lo dice, è la regola usuale della famiglia Napoleone a Sant'Elena.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "re_su_vuota",
+            "op": "o"
+          }
+        ],
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione2": "re_su_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota accetta qualsiasi carta o sequenza: la pagina non lo dice, è la regola usuale della famiglia Napoleone a Sant'Elena.",
+          "Risposta «No»: una colonna vuota accetta solo un Re."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Gli Assi non vanno obbligatoriamente sulle basi appena disponibili: la mossa ha la priorità più alta ma resta una scelta.",
+      "modifiche": [
+        [
+          "q",
+          "colonna_base1",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "colonna_base2",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "pozzo_base1",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "pozzo_base2",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Gli Assi non vanno obbligatoriamente sulle basi appena disponibili: la mossa ha la priorità più alta ma resta una scelta.",
+          "Risposta «No»: gli Assi vanno obbligatoriamente sulle basi."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La carta girata dal tallone passa sempre dal pozzo, da cui può essere giocata subito; si può pescare anche se restano altre mosse possibili, ma la pesca ha la priorità più bassa.",
+      "modifiche": [
+        [
+          "q",
+          "pesca",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "La carta girata dal tallone passa sempre dal pozzo, da cui può essere giocata subito; si può pescare anche se restano altre mosse possibili, ma la pesca ha la priorità più bassa.",
+          "Risposta «No»: si pesca solo quando non ci sono altre mosse."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il tallone si gira una sola volta, senza ridistribuzioni: la pagina dice che la partita finisce poco dopo l'esaurimento del tallone.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tallone si gira una sola volta, senza ridistribuzioni: la pagina dice che la partita finisce poco dopo l'esaurimento del tallone.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le otto basi sono divise in due gruppi di quattro, uno per seme in ciascuno."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Quadrato_Magico_wiz",
+    "titolo": "Quadrato Magico",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n9 carte di uno stesso seme, dall'Asso al 9 (dal mazzo da 52 si usa un solo seme senza 10, J, Q, K).\n\n2. Preparazione del tavolo\n- Le nove carte si dispongono scoperte in una griglia 3×3, tre righe da tre carte.\n- Non ci sono tallone, pozzo né basi.\n\n3. Mosse ammesse\n- La pagina non descrive le mosse: si dispongono le carte in modo da formare il quadrato.\n- Nella simulazione si possono scambiare tra loro due carte della griglia.\n\n4. Condizione di vittoria\n- Si vince quando la somma dei valori è 15 in ognuna delle tre righe, delle tre colonne e delle due diagonali principali (Asso = 1). La soluzione è una sola, a meno di rotazioni e riflessioni: 2 7 6 / 9 5 1 / 4 3 8.\n- Risultato: 0 = vittoria.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "senza": "10,J,Q,K"
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "quadrato",
+      "tipo": "griglia",
+      "etichetta": "Quadrato",
+      "pile": 9,
+      "posizione": {
+        "x": 0.25,
+        "y": 0.1,
+        "larghezza": 0.5,
+        "altezza": 0.8
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 3
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "quadrato",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scambia",
+      "da": "ogni_pila(zona)",
+      "da_zona": "quadrato",
+      "a": "ogni_pila(zona)",
+      "a_zona": "quadrato",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "scambia_cima"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina non descrive nessuna mossa: dice solo di disporre le nove carte in quadrato. Si assume che l'unica mossa sia lo scambio di due carte della griglia.",
+    "Il mazzo è ridotto a un solo seme (cuori) dall'Asso al 9, perché la pagina usa 9 carte di un solo seme e la soluzione usa i valori da 1 a 9.",
+    "La distribuzione mette una carta per posto, scoperta, in ordine casuale; la pagina non indica la disposizione di partenza."
+  ],
+  "regole_non_esprimibili": [
+    "Condizione di vittoria: la somma dei valori deve essere 15 in ognuna delle 3 righe, delle 3 colonne e delle 2 diagonali principali. Il formato non ha un risultato o una fine che calcoli somme di righe, colonne e diagonali di una griglia 3×3.",
+    "Lo scambio di due carte della griglia è un'approssimazione della mossa."
+  ]
+}

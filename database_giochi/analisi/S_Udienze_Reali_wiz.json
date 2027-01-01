@@ -1,0 +1,289 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Udienze_Reali_wiz",
+    "titolo": "Udienze Reali",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Fante; il Re va sulla Donna.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 16 posti in quadrato, l'anticamera, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 36 carte coperte.\n- Altre zone: 8 basi, 4 per gli Assi e 4 per le Donne, vuote; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle dell'anticamera e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Fante e una per seme con la Donna e poi il Re; le carte non tornano indietro.\n- Spostamenti: nell'anticamera non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un posto vuoto va una carta del tallone.\n- Uso del tallone: si gira una carta alla volta sul pozzo, solo quando non ci sono altre mosse.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: i posti vuoti si riempiono solo dal tallone, non dal pozzo.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo (prigione)",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.8,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Anticamera",
+      "pile": 16,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.73,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 4
+      },
+      "disposizione": "figura:-2.24,-3.78,0;-0.75,-3.78,0;0.75,-3.78,0;2.24,-3.78,0;3.79,-2.22,90;3.79,-0.73,90;3.79,0.76,90;3.79,2.22,90;2.27,3.81,0;0.78,3.81,0;-0.71,3.81,0;-2.21,3.81,0;-3.78,2.22,90;-3.78,0.76,90;-3.78,-0.73,90;-3.78,-2.22,90"
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi degli Assi",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.73,
+        "altezza": 1.0
+      },
+      "disposizione": "figura:1.46,-1.43,45;1.48,1.43,-45;-1.44,1.43,45;-1.44,-1.43,-45"
+    },
+    {
+      "nome": "regine",
+      "tipo": "basi_seme",
+      "etichetta": "Basi delle Donne",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.73,
+        "altezza": 1.0
+      },
+      "disposizione": "figura:0.00,-2.03,0;2.08,0.00,90;0.03,2.03,0;-2.03,-0.02,90"
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.86,
+        "larghezza": 0.06,
+        "altezza": 0.1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 36,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "asso_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "sale,stesso_seme,fino:J",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "asso_base_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "sale,stesso_seme,fino:J",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "regina",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "regine",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "Q",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "regina_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "regine",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "Q",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "regine",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "stesso_seme",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "re_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "regine",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "stesso_seme",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi_riserva",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "al_pozzo",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Nel testo «fino al I» è inteso come Fante (J): le basi degli Assi vanno da Asso a Fante (11 carte), così Donne e Re (8 carte) portano il totale a 52.",
+    "Il testo non dice se le Donne si posano su basi fisse per seme: si usano 4 basi libere, su cui si posa una Donna su base vuota e il Re solo sulla Donna dello stesso seme.",
+    "Le caselle vuote del quadrato si riempiono solo dal tallone (la pagina non dice se anche dal pozzo); finito il tallone restano vuote.",
+    "Il tallone si usa una sola volta e la carta pescata va nel pozzo solo se non c'è altra mossa; la pesca diretta su una base si rende con pesca al pozzo e poi mossa dal pozzo.",
+    "Il pozzo è una pila unica in cui è giocabile solo la carta in cima; la pagina dice che si prende una carta per volta quando necessario.",
+    "Il limite delle basi degli Assi a Fante si esprime con costruzione «sale,stesso_seme,fino:J».",
+    "La pagina non definisce la sconfitta: è quando non ci sono più mosse. La posizione delle zone sul tavolo è scelta liberamente."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le caselle vuote del quadrato si riempiono solo dal tallone (la pagina non dice se anche dal pozzo); finito il tallone restano vuote.",
+      "modifiche": [
+        [
+          "cp",
+          "riempi_riserva",
+          "riempi_riserva_dal_pozzo",
+          {
+            "da": "pozzo(zona)",
+            "da_zona": "pozzo"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le caselle vuote del quadrato si riempiono solo dal tallone (la pagina non dice se anche dal pozzo); finito il tallone restano vuote.",
+          "Risposta «No»: le caselle vuote si riempiono anche dal pozzo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il tallone si usa una sola volta e la carta pescata va nel pozzo solo se non c'è altra mossa; la pesca diretta su una base si rende con pesca al pozzo e poi mossa dal pozzo.",
+      "modifiche": [
+        [
+          "m",
+          "al_pozzo",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tallone si usa una sola volta e la carta pescata va nel pozzo solo se non c'è altra mossa; la pesca diretta su una base si rende con pesca al pozzo e poi mossa dal pozzo.",
+          "Risposta «No»: la carta si può mandare al pozzo anche se ci sono altre mosse."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il limite delle basi degli Assi a Fante si esprime con costruzione «sale,stesso_seme,fino:J»."
+  ]
+}

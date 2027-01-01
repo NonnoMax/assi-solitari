@@ -1,0 +1,258 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Capricieuse_wiz",
+    "titolo": "Capricieuse",
+    "fonte": "https://en.wikipedia.org/wiki/Capricieuse",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 12 mazzetti, su cui si dà tutto il mazzo a giro (96 carte).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sui mazzetti per seme, in salita o in discesa, a distribuzione finita.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un mazzetto vuoto va qualsiasi carta.\n- Uso del tallone: si dà una carta alla volta a ogni mazzetto; quella che può andare su una base ci va subito e non lascia mazzetti saltati.\n- Giri del tallone: due ridistribuzioni: finite le mosse, i mazzetti si raccolgono in ordine inverso senza mescolare.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nei mazzetti (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; l'Asso non va sul Re né il Re sull'Asso.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Mazzo"
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.46,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "griglia",
+      "etichetta": "Basi decrescenti",
+      "pile": 4,
+      "posizione": {
+        "x": 0.54,
+        "y": 0.0,
+        "larghezza": 0.46,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "mazzetti",
+      "tipo": "griglia",
+      "etichetta": "Mazzetti",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "assi",
+      "carte": 1
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:c,K:q,K:f,K:p"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 96
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "su_base_crescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "|in_alternativa,restano:tallone",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "su_base_decrescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| restano:tallone",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "base_crescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| vuote:tallone",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_decrescente",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| vuote:tallone",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "dai_carta",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "a_turno",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "tra_mazzetti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "su_o_giu,stesso_seme",
+      "operatore": "e",
+      "condizione2": "tallone_vuoto"
+    },
+    {
+      "nome": "in_mazzetto_vuoto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "effetto": "nessuno",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "tallone_vuoto"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "mazzetti",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "effetto": "capovolgi",
+      "condizione": "tallone_vuoto",
+      "parametro": "giri:2,inverso",
+      "operatore": "e",
+      "condizione2": "nessuna_altra_mossa"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,mazzetti)"
+  },
+  "assunzioni": [
+    "Gli 8 Assi e Re di partenza si tolgono prima di distribuire, e le 96 carte restanti vanno una per mazzetto a giro (8 per mazzetto).",
+    "La pagina dice sia che durante la distribuzione le carte adatte vanno obbligatoriamente sulle basi, sia che non si costruisce finché tutte le carte non sono distribuite. Si intende che durante la distribuzione sono ammesse solo le mosse dirette sulle basi, e che i mazzetti si usano dopo.",
+    "La ridistribuzione è approssimata mescolando le carte dei mazzetti, invece di raccoglierli in ordine inverso senza mescolare.",
+    "Il giocatore può ridistribuire quando vuole, entro le 2 volte: la pagina dice di farlo dopo tutte le mosse possibili, ma gli spostamenti reversibili tra mazzetti possono non finire mai.",
+    "Le carte già sulle basi non si spostano più, né sui mazzetti né tra una base e l'altra (la pagina non lo prevede)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte già sulle basi non si spostano più, né sui mazzetti né tra una base e l'altra (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "tra_mazzetti",
+          "riporta_basi_su",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_su",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi_su",
+          "riporta_basi_giu",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_giu",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non si spostano più, né sui mazzetti né tra una base e l'altra (la pagina non lo prevede).",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Gli 8 Assi e Re di partenza si tolgono prima di distribuire, e le 96 carte restanti vanno una per mazzetto a giro (8 per mazzetto)."
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Undici_wiz",
+    "titolo": "Undici",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante, Donna e Re non hanno un numero.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 posti in due file da 4, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 44 carte coperte.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo.\n- Eliminazioni: due carte che insieme fanno 11; un Fante, una Donna e un Re insieme, di qualsiasi seme.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono dal tallone, finché ce n'è.\n- Uso del tallone: serve solo a riempire i posti vuoti.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: sul tavolo non c'è più niente da eliminare.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: si elimina la prima combinazione trovata.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 8,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.8,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 44,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "coppia_undici",
+      "da": "coppia(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "somma_target",
+      "parametro": "11",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "terna_figure",
+      "da": "terna(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "parametro": "J,Q,K | diversi",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il giocatore non ha scelte rilevanti: le eliminazioni hanno priorità sul riempimento dei posti e, tra più eliminazioni possibili, si esegue la prima legale (gioco D_, come Elevens).",
+    "La terna di figure richiede un J, una Q e un K distinti (vincolo «diversi»); la pagina chiede solo che le tre figure escano insieme.",
+    "I posti vuoti si riempiono dal tallone dopo le eliminazioni; la pagina dice solo di rimpiazzare le carte eliminate.",
+    "La variante «Tredici» (10 carte, somma 13, Re singoli) non è simulata: si implementa solo il gioco principale.",
+    "Sconfitta: nessuna eliminazione possibile con il tallone esaurito o con le otto carte in banco bloccate; coincide con «nessuna_mossa»."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La terna di figure richiede un J, una Q e un K distinti (vincolo «diversi»); la pagina chiede solo che le tre figure escano insieme.",
+      "modifiche": [
+        [
+          "-v",
+          "terna_figure",
+          "diversi"
+        ]
+      ],
+      "frasi": [
+        [
+          "La terna di figure richiede un J, una Q e un K distinti (vincolo «diversi»); la pagina chiede solo che le tre figure escano insieme.",
+          "Risposta «No»: la terna di figure può ripetere lo stesso valore."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il giocatore non ha scelte rilevanti: le eliminazioni hanno priorità sul riempimento dei posti e, tra più eliminazioni possibili, si esegue la prima legale (gioco D_, come Elevens).",
+    "La variante «Tredici» (10 carte, somma 13, Re singoli) non è simulata: si implementa solo il gioco principale.",
+    "Sconfitta: nessuna eliminazione possibile con il tallone esaurito o con le otto carte in banco bloccate; coincide con «nessuna_mossa»."
+  ]
+}

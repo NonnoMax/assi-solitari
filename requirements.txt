@@ -1,0 +1,8 @@
+# Librerie dell'applicazione (Python 3.14), alle versioni con cui è provata.
+# Sono le stesse di LIBRERIE in tools/crea_portatile.py; le dipendenze le aggiunge pip.
+PyQt6==6.12.1
+PyQt6-Qt6==6.12.1
+PyQt6-sip==13.13.1
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0

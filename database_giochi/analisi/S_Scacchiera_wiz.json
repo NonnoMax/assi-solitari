@@ -1,0 +1,169 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Scacchiera_wiz",
+    "titolo": "Scacchiera (la)",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 18 pacchetti, 17 da 3 carte e uno da una (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pacchetto.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui pacchetti per seme, in salita o in discesa.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; Asso e Re non sono vicini.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pacchetti",
+      "tipo": "colonne",
+      "etichetta": "Pacchetti",
+      "pile": 18,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 3
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "pacchetti",
+      "schema": "quante",
+      "carte": 52,
+      "coperte": "nessuna",
+      "scelte": "3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pacchetto_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pacchetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pacchetto_pacchetto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pacchetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pacchetti",
+      "condizione": "costruzione",
+      "parametro": "su_o_giu,stesso_seme",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Gioco base (non le varianti): nessuna ridistribuzione, sequenze solo di carte singole, pacchetti vuoti mai riempiti. La prima variante (sequenze spostabili, ridistribuzione) e le altre due (Assi tolti, 16 pacchetti, 40 carte) non sono codificate.",
+    "I 18 pacchetti sono 17 da 3 carte e uno da 1, tutti scoperti; la pagina li dà come 17 gruppi da tre più una carta isolata, disposti a scacchiera, e la posizione sul tavolo è scelta liberamente.",
+    "Gli Assi liberi vanno sulle basi con la priorità più alta; la pagina dice di metterli al loro posto se liberi, e nessuna carta si posa su un Asso.",
+    "Costruzione sui pacchetti: stesso seme, un valore in più o in meno, senza passare tra Re e Asso (la pagina non parla di giro).",
+    "Le carte sulle basi non tornano sul tavolo (la pagina non lo prevede).",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano sul tavolo (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "pacchetto_pacchetto",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sul tavolo (la pagina non lo prevede).",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Gioco base (non le varianti): nessuna ridistribuzione, sequenze solo di carte singole, pacchetti vuoti mai riempiti. La prima variante (sequenze spostabili, ridistribuzione) e le altre due (Assi tolti, 16 pacchetti, 40 carte) non sono codificate.",
+      "modifiche": [
+        [
+          "cp",
+          "pacchetto_pacchetto",
+          "pacchetto_pacchetto_vuoto",
+          {
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Gioco base (non le varianti): nessuna ridistribuzione, sequenze solo di carte singole, pacchetti vuoti mai riempiti. La prima variante (sequenze spostabili, ridistribuzione) e le altre due (Assi tolti, 16 pacchetti, 40 carte) non sono codificate.",
+          "Risposta «No»: un pacchetto vuoto accetta qualsiasi carta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "I 18 pacchetti sono 17 da 3 carte e uno da 1, tutti scoperti; la pagina li dà come 17 gruppi da tre più una carta isolata, disposti a scacchiera, e la posizione sul tavolo è scelta liberamente.",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ]
+}

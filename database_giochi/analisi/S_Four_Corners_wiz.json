@@ -1,0 +1,188 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Four_Corners_wiz",
+    "titolo": "Four Corners (I quattro angoli)",
+    "fonte": "https://en.wikipedia.org/wiki/Four_Corners_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 pile in due colonne da 6, su cui si dà tutto il mazzo a giro; le 4 alle estremità sono gli angoli.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 8 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; la cima può passare sull'altra base dello stesso seme, tranne la carta di partenza.\n- Spostamenti: sulle pile su una carta che vale uno in più o in meno, di qualsiasi seme; Asso e Re sono vicini.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: durante la distribuzione una carta può andare subito sulle basi: dagli angoli su tutte, dalle altre pile solo su quelle della sua riga; la pila riceve allora la carta successiva.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; la riga di un seme è decisa dalla sua prima carta che va su una base.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "pile",
+      "tipo": "griglia",
+      "pile": 12,
+      "etichetta": "Pile",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.72,
+        "altezza": 1.0
+      },
+      "disposizione": "due_colonne"
+    },
+    {
+      "nome": "basi_asso",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dagli Assi",
+      "posizione": {
+        "x": 0.33,
+        "y": 0.17,
+        "larghezza": 0.12,
+        "altezza": 0.66
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "basi_re",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dai Re",
+      "posizione": {
+        "x": 0.55,
+        "y": 0.17,
+        "larghezza": 0.12,
+        "altezza": 0.66
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "pile",
+      "schema": "con_basi",
+      "carte": 104,
+      "scelte": "basi_asso,basi_re"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pila_base_asso",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asso",
+      "condizione": "stesso_seme_sale",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota"
+    },
+    {
+      "nome": "pila_base_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "re_su_vuota"
+    },
+    {
+      "nome": "pila_pila",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "adiacente_rango_circolare",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_re_a_base_asso",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_re",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asso",
+      "condizione": "stesso_seme_sale",
+      "effetto": "nessuno",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza"
+    },
+    {
+      "nome": "base_asso_a_base_re",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_asso",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "effetto": "nessuno",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si distribuisce una carta per pila a giro: la colonna destra dall'alto, poi la sinistra dall'alto.",
+    "La riga di un seme è decisa dalla prima sua carta che va sulle basi; se è di un angolo, prende la prima riga libera.",
+    "Le pile vuote non si riempiono.",
+    "Versione principale, senza ridistribuzioni."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le pile vuote non si riempiono.",
+      "modifiche": [
+        [
+          "m",
+          "pila_pila",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le pile vuote non si riempiono.",
+          "Risposta «No»: le pile vuote accettano qualsiasi carta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Si distribuisce una carta per pila a giro: la colonna destra dall'alto, poi la sinistra dall'alto."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Tower_of_Hanoy_wiz",
+    "titolo": "Tower of Hanoy (Torre di Pisa)",
+    "fonte": "https://en.wikipedia.org/wiki/Tower_of_Hanoy",
+    "descrizione": "1. Tipo mazzo\n- Carte: 9 di un solo seme, prese da un mazzo da 40: dal 2 al 7, Fante, Donna e Re.\n- Ordine dei valori: dal 2 (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 3 colonne da 3 carte (9 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: sulle colonne, su una carta di valore più alto, anche non consecutivo.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna vuota va qualsiasi carta.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 9 carte sono in una sola colonna, dal Re al 2.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: 0 se la torre è completa (vittoria), altrimenti le carte fuori posto.\n\n5. Assunzioni\n- Scelte fatte: Fante, Donna e Re fanno da 8, 9 e 10; il seme non conta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "senza": "1,J,Q,K"
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 3,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.25,
+        "larghezza": 0.7,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 3
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sposta_carta",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "minore",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 4,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "fuori_torre(colonne)"
+  },
+  "assunzioni": [
+    "Per avere esattamente 9 carte di ranghi consecutivi si usa un seme del mazzo da 40 e si mette da parte l'Asso: restano 2, 3, 4, 5, 6, 7, J, Q, K, dove J, Q e K valgono 8, 9 e 10.",
+    "La pagina ammette le carte dal 2 al 10 oppure dall'Asso al 9: si è scelta la prima versione, quella delle regole principali.",
+    "La pagina non parla di semi: si usa un solo seme, perché i semi non influiscono sulle mosse.",
+    "La pagina chiede il 10 «at the top» e poi parla di nove «at the bottom» e Asso «at the top». Si intende, coerentemente con la regola di mossa, che la carta più alta è la base della torre (in cima alla colonna a video) e la più bassa è la carta libera.",
+    "«Bottom of a column» indica la carta libera, cioè l'ultima della pila nel gioco.",
+    "Una colonna vuota accetta qualsiasi carta libera: la pagina non pone limiti di valore.",
+    "Il commento nascosto della pagina, segnalato come non documentato, non è stato considerato una fonte di regole.",
+    "La pagina non definisce la sconfitta: la partita termina quando non c'è una mossa che porti a una posizione nuova."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Una colonna vuota accetta qualsiasi carta libera: la pagina non pone limiti di valore.",
+      "modifiche": [
+        [
+          "m",
+          "sposta_carta",
+          {
+            "condizione": "minore",
+            "op": "o",
+            "condizione2": "re_su_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota accetta qualsiasi carta libera: la pagina non pone limiti di valore.",
+          "Risposta «No»: una colonna vuota accetta solo il 10."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il commento nascosto della pagina, segnalato come non documentato, non è stato considerato una fonte di regole.",
+    "La pagina non parla di semi: si usa un solo seme, perché i semi non influiscono sulle mosse.",
+    "Per avere esattamente 9 carte di ranghi consecutivi si usa un seme del mazzo da 40 e si mette da parte l'Asso: restano 2, 3, 4, 5, 6, 7, J, Q, K, dove J, Q e K valgono 8, 9 e 10.",
+    "«Bottom of a column» indica la carta libera, cioè l'ultima della pila nel gioco."
+  ]
+}

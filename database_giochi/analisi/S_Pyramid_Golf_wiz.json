@@ -1,0 +1,181 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Pyramid_Golf_wiz",
+    "titolo": "Pyramid Golf (Escalator)",
+    "fonte": "https://en.wikipedia.org/wiki/Golf_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: una piramide di 7 file, da 1 a 7 carte (28 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 23 carte coperte.\n- Altre zone: pila degli scarti, con una carta.\n\n3. Mosse ammesse\n- Carte giocabili: quelle della piramide non coperte da carte della fila sotto.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: sugli scarti, su una carta che vale uno in più o in meno, di qualsiasi seme; sul Re non va niente.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si gira una carta alla volta sugli scarti, solo quando non ci sono altre mosse.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: la piramide è vuota.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nella piramide (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: Asso e Re non sono vicini.\n- Regole non applicate: il punteggio su nove buche e quello negativo per le carte rimaste nel tallone; rimescolare quando la distribuzione è senza speranza.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "piramide",
+      "tipo": "piramide",
+      "etichetta": "Piramide",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.0,
+        "larghezza": 0.8,
+        "altezza": 0.65
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.75,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.75,
+        "larghezza": 0.1,
+        "altezza": 0.22
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "piramide",
+      "schema": "piramide",
+      "carte": 7,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "pozzo",
+      "schema": "n_carte",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 23,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "gioca",
+      "da": "esposta(zona)",
+      "da_zona": "piramide",
+      "a": "cima(zona)",
+      "a_zona": "pozzo",
+      "condizione": "costruzione",
+      "parametro": "su_o_giu,non_su:K",
+      "effetto": "segna_vuoto"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "piramide"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "carte_in(piramide)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina cita Pyramid Golf (o Escalator) solo nella sezione «Variations», come variante con lo stesso tipo di gioco del Golf e una disposizione iniziale diversa, senza descriverla. Si è scelta la piramide classica di 7 file (28 carte).",
+    "Tutte le carte della piramide sono scoperte, come nel tableau del Golf; la pagina non lo dice per questa variante.",
+    "Come nel Golf, una carta avvia gli scarti: restano 23 carte nel tallone (la pagina non dà i numeri per questa variante).",
+    "Una carta si libera quando sono state tolte entrambe le carte che la coprono (regola usuale delle disposizioni a piramide).",
+    "Valgono le regole base del Golf, senza le varianti facilitanti: niente giro tra Re e Asso, nessun jolly, scarti non vuoti all'inizio e un solo passaggio del tallone.",
+    "Si pesca solo quando nessuna carta della piramide è giocabile, come dice la pagina per il Golf.",
+    "Il risultato conta solo le carte rimaste nella piramide."
+  ],
+  "regole_non_esprimibili": [
+    "Punteggio negativo per le carte avanzate nel tallone quando la piramide è svuotata.",
+    "Partita su nove distribuzioni («buche») con par di 45 punti.",
+    "Facoltà di rimescolare e ridistribuire se la disposizione iniziale rende impossibile la vittoria."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Si pesca solo quando nessuna carta della piramide è giocabile, come dice la pagina per il Golf.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si pesca solo quando nessuna carta della piramide è giocabile, come dice la pagina per il Golf.",
+          "Risposta «No»: si può pescare in qualsiasi momento."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Valgono le regole base del Golf, senza le varianti facilitanti: niente giro tra Re e Asso, nessun jolly, scarti non vuoti all'inizio e un solo passaggio del tallone.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Valgono le regole base del Golf, senza le varianti facilitanti: niente giro tra Re e Asso, nessun jolly, scarti non vuoti all'inizio e un solo passaggio del tallone.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    }
+  ]
+}

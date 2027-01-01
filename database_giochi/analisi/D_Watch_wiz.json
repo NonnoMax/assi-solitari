@@ -1,0 +1,122 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Watch_wiz",
+    "titolo": "Watch (variante del Clock)",
+    "fonte": "https://en.wikipedia.org/wiki/Clock_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (ore 1) al Fante (ore 11) e alla Donna (ore 12); i Re stanno al centro.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 mazzetti da 4 carte, in cerchio come le ore (48 in tutto).\n- Carte coperte: tutte.\n- Tallone: 4 carte coperte, al centro.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: la carta scoperta.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: la carta scoperta va sotto il mazzetto del suo valore e si gira la cima di quel mazzetto.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si gira la cima del centro all'inizio e dopo ogni Re.\n- Giri del tallone: non applicabile.\n- Regole particolari: il quarto Re si scambia, una volta sola, con una carta ancora coperta, e si continua con quella.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono scoperte e al loro posto.\n- Sconfitta: ricompare il quarto Re e ci sono ancora carte coperte.\n- Risultato: mazzetti delle ore non a posto (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie; il quarto Re si scambia con la cima del primo mazzetto, dalle ore 1, che ha ancora carte coperte.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "ore",
+      "tipo": "circolare",
+      "etichetta": "Ore",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      },
+      "disposizione": "ore"
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Centro",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.4,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "ore",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 4,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "fuori_gioco",
+      "a_zona": "ore",
+      "condizione": "valori_elenco",
+      "effetto": "scambia_re",
+      "parametro": "K"
+    },
+    {
+      "nome": "al_posto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "ore",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "scambia_cima"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Mazzetti non risolti",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "coperte_o_fuori_posto(ore)"
+  },
+  "assunzioni": [
+    "La pagina non dice quale carta coperta scambiare con il quarto Re: si prende quella in cima al primo mazzetto, in senso orario da ore 1, che ha ancora carte coperte. La scelta è alla cieca e il gioco è trattato come deterministico (D_).",
+    "Il Re messo al posto della carta scambiata resta coperto. La pagina dice solo di sostituirlo con una carta ancora coperta.",
+    "Lo scambio avviene una sola volta: la partita termina quando quel Re ricompare.",
+    "La pagina non ridefinisce la vittoria per la variante: si applica quella del Clock, cioè tutte le carte scoperte quando la partita termina.",
+    "Se il quarto Re è l'ultima carta coperta, non serve alcuno scambio e la partita è vinta.",
+    "La numerazione delle ore segue la pagina (J = 11, Q = 12, Re al centro). La pagina non cita il 2–10 uno per uno: ognuno va all'ora del suo valore.",
+    "Il risultato conta i mazzetti delle ore con carte mai scoperte o fuori posto."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Il risultato conta i mazzetti delle ore con carte mai scoperte o fuori posto.",
+    "La numerazione delle ore segue la pagina (J = 11, Q = 12, Re al centro). La pagina non cita il 2–10 uno per uno: ognuno va all'ora del suo valore.",
+    "La pagina non ridefinisce la vittoria per la variante: si applica quella del Clock, cioè tutte le carte scoperte quando la partita termina."
+  ]
+}

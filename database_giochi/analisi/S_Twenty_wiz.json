@@ -1,0 +1,181 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Twenty_wiz",
+    "titolo": "Twenty",
+    "fonte": "https://online-solitaire.com/twenty-solitaire",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 20 pile da una carta (20 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 76 carte coperte.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sulle pile non si costruisce.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila vuota va l'ultima carta di un'altra pila.\n- Uso del tallone: si dà una carta scoperta a ogni pila, anche se è vuota.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si può distribuire in qualsiasi momento.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.05,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi in salita",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.2,
+        "y": 0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Basi in discesa",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.62,
+        "y": 0,
+        "larghezza": 0.38,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tableau",
+      "tipo": "colonne",
+      "etichetta": "Tableau",
+      "pile": 20,
+      "posizione": {
+        "x": 0.05,
+        "y": 0.3,
+        "larghezza": 0.9,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "1:c,1:q,1:f,1:p"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "K:c,K:q,K:f,K:p"
+    },
+    {
+      "zona": "tableau",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 76
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tableau_basi_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme"
+    },
+    {
+      "nome": "tableau_basi_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,stesso_seme"
+    },
+    {
+      "nome": "tableau_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca_tallone",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "sempre",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Gli Assi e i Re di un seme ciascuno sono sulle basi dall'inizio."
+  ],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": []
+}

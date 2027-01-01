@@ -1,0 +1,9 @@
+{
+  "nome": "Classico",
+  "autore": "Byron Knoll",
+  "fonte": "https://github.com/notpeter/vector-playing-cards",
+  "licenza": "Pubblico dominio (WTFPL dove il pubblico dominio non è riconosciuto)",
+  "note": "Il primo mazzo usato dal programma.",
+  "proporzione": 1.453,
+  "dorso": null
+}

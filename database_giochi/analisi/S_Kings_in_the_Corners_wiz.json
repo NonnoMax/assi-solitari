@@ -1,0 +1,278 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Kings_in_the_Corners_wiz",
+    "titolo": "Kings in the Corners",
+    "fonte": "https://en.wikipedia.org/wiki/Elevens",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante, Donna e Re non hanno un numero.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 16 posti in quadrato 4×4, vuoti.\n- Carte coperte: tutto il mazzo.\n- Tallone: tutto il mazzo.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata; a quadrato pieno, le carte dall'Asso al 10.\n- Eliminazioni: a quadrato pieno, i 10 da soli e due carte che insieme fanno 10.\n- Basi: non applicabile.\n- Spostamenti: la carta girata va in un posto vuoto; poi non si muove più.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: i Re vanno solo negli angoli, le Donne solo nei due posti centrali della prima e dell'ultima fila, i Fanti solo nei due posti centrali dei lati; le altre carte dove si vuole.\n- Uso del tallone: si gira una carta alla volta, solo se c'è un posto adatto.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: il tallone è finito, quindi tutte le figure sono al loro posto.\n- Sconfitta: la carta girata non ha un posto adatto, oppure il quadrato è pieno e non si elimina niente.\n- Risultato: carte rimaste nel tallone (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: riempito il quadrato si può eliminare più di una volta prima di riprendere a girare.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "angoli",
+      "tipo": "griglia",
+      "etichetta": "Angoli (Re)",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.35,
+        "altezza": 0.48
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "regine",
+      "tipo": "griglia",
+      "etichetta": "Alto e basso (Donne)",
+      "pile": 4,
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.35,
+        "altezza": 0.48
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "fanti",
+      "tipo": "griglia",
+      "etichetta": "Lati (Fanti)",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.52,
+        "larghezza": 0.35,
+        "altezza": 0.48
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "centro",
+      "tipo": "griglia",
+      "etichetta": "Centro",
+      "pile": 4,
+      "posizione": {
+        "x": 0.62,
+        "y": 0.52,
+        "larghezza": 0.35,
+        "altezza": 0.48
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re_angolo",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "angoli",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "donna_posto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "regine",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "Q",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "fante_posto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fanti",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "J",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "numero_centro",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "centro",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "1,2,3,4,5,6,7,8,9,10",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "numero_angoli",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "angoli",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "1,2,3,4,5,6,7,8,9,10",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "numero_regine",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "regine",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "1,2,3,4,5,6,7,8,9,10",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "numero_fanti",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "fanti",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "zona_vuota",
+      "parametro": "1,2,3,4,5,6,7,8,9,10",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "dieci_centro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "centro",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "parametro": "10 | in_serie:angoli+regine+fanti+centro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "dieci_angoli",
+      "da": "ogni_pila(zona)",
+      "da_zona": "angoli",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "parametro": "10 | in_serie:angoli+regine+fanti+centro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "dieci_regine",
+      "da": "ogni_pila(zona)",
+      "da_zona": "regine",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "parametro": "10 | in_serie:angoli+regine+fanti+centro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "dieci_fanti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "fanti",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "parametro": "10 | in_serie:angoli+regine+fanti+centro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia_dieci",
+      "da": "coppia(zona)",
+      "da_zona": "angoli,regine,fanti,centro",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "somma_target",
+      "parametro": "10 | in_serie:angoli+regine+fanti+centro",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "tallone"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste nel tallone",
+    "asse_y": "Frequenza",
+    "risultato": "carte_in(tallone)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si eliminano coppie e 10 solo a griglia piena, e di seguito finché ce ne sono.",
+    "La vittoria (tutte le figure al loro posto) è approssimata con l'esaurimento del tallone."
+  ],
+  "regole_non_esprimibili": []
+}

@@ -1,0 +1,266 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Bristol_wiz",
+    "titolo": "Bristol",
+    "fonte": "https://en.wikipedia.org/wiki/Bristol_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 ventagli da 3 carte (24 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 25 carte coperte.\n- Altre zone: 3 pile di riserva da una carta; 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni ventaglio e l'ultima di ogni pila di riserva.\n- Eliminazioni: non applicabile.\n- Basi: 4 dall'Asso al Re, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: sui ventagli in discesa, di qualsiasi seme, dagli altri ventagli e dalla riserva.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: i ventagli vuoti non si riempiono; le pile di riserva ricevono carte solo dal tallone.\n- Uso del tallone: si dà una carta scoperta a ogni pila di riserva, anche se è vuoto.\n- Giri del tallone: uno solo.\n- Regole particolari: prima di cominciare, i Re vanno in fondo al loro ventaglio.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; i semi non contano, quindi il programma usa solo carte di cuori.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 4,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riserve",
+      "tipo": "colonne",
+      "etichetta": "Riserve",
+      "pile": 3,
+      "posizione": {
+        "x": 0.13,
+        "y": 0.0,
+        "larghezza": 0.3,
+        "altezza": 0.38
+      },
+      "forma": {
+        "colonne": 3,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 4,
+      "posizione": {
+        "x": 0.52,
+        "y": 0.0,
+        "larghezza": 0.48,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Ventagli",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.42,
+        "larghezza": 1.0,
+        "altezza": 0.58
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "in_fondo",
+      "carte": 1,
+      "scelte": "K"
+    },
+    {
+      "zona": "riserve",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 25,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserve",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserve",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserve",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(colonne,riserve,tallone)"
+  },
+  "assunzioni": [
+    "Il mazzo è reso con 4 serie di cuori perché il seme non conta in nessuna mossa: così «stesso_seme_sale» equivale a salire di un valore.",
+    "Le 3 carte che la pagina dice di mettere «sotto i ventagli» sono le prime carte delle 3 pile di riserva, scoperte.",
+    "Tutte le carte dei ventagli sono scoperte: la pagina non lo dice, è la norma dei giochi a ventaglio.",
+    "Il tallone si distribuisce in qualsiasi momento e una volta sola: la pagina non prevede ridistribuzioni. L'ultima distribuzione ha una sola carta, che va sulla prima pila di riserva.",
+    "Le carte sulle basi non tornano in gioco e sulle pile di riserva non si possono spostare carte.",
+    "La vittoria richiede vuoti ventagli, riserve e tallone; le basi non sono considerate parte del tableau.",
+    "La variante Belvedere (un Asso già sulla base all'inizio) non è inclusa."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non tornano in gioco e sulle pile di riserva non si possono spostare carte.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_colonna",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano in gioco e sulle pile di riserva non si possono spostare carte.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Tutte le carte dei ventagli sono scoperte: la pagina non lo dice, è la norma dei giochi a ventaglio.",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "coperte": "tranne_ultima"
+          }
+        ],
+        [
+          "m",
+          "colonna_base",
+          {
+            "effetto": "scopri_sotto"
+          }
+        ],
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "effetto": "scopri_sotto"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Tutte le carte dei ventagli sono scoperte: la pagina non lo dice, è la norma dei giochi a ventaglio.",
+          "Risposta «No»: di ogni ventaglio è scoperta solo la carta in cima."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Il mazzo è reso con 4 serie di cuori perché il seme non conta in nessuna mossa: così «stesso_seme_sale» equivale a salire di un valore.",
+    "La variante Belvedere (un Asso già sulla base all'inizio) non è inclusa.",
+    "La vittoria richiede vuoti ventagli, riserve e tallone; le basi non sono considerate parte del tableau.",
+    "Le 3 carte che la pagina dice di mettere «sotto i ventagli» sono le prime carte delle 3 pile di riserva, scoperte."
+  ]
+}

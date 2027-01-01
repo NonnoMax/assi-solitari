@@ -1,0 +1,194 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Interregnum_wiz",
+    "titolo": "Interregnum",
+    "fonte": "https://en.wikipedia.org/wiki/Interregnum_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 pile da una carta (8 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 88 carte coperte.\n- Altre zone: 8 basi, ognuna con la sua carta guida, che ne dà il valore finale.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: non applicabile.\n- Basi: 8, di qualsiasi seme, in salita dal valore che segue la carta guida, fino a 13 carte; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: ricevono carte solo dal tallone.\n- Uso del tallone: quando non ci sono altre mosse si dà una carta scoperta a ogni pila, anche se è vuota.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tallone e pile sono vuoti.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nel tallone e nelle pile (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la carta guida sta fin dall'inizio in fondo alla sua base, invece di arrivarci per ultima.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi (la prima carta è l'indicatrice)",
+      "pile": 8,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.86,
+        "altezza": 0.25
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Tavolo",
+      "pile": 8,
+      "posizione": {
+        "x": 0.14,
+        "y": 0.32,
+        "larghezza": 0.86,
+        "altezza": 0.68
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 88,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "sale,giro,massimo:13"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,colonne)"
+  },
+  "assunzioni": [
+    "La carta indicatrice è messa subito in fondo alla sua base, invece che in una fila separata sopra: poiché può andare solo lì come tredicesima carta, la base riceve le altre 12 e il gioco non cambia.",
+    "La condizione adiacente_rango_circolare è un'approssimazione: permette anche di scendere di un valore, mentre sulle basi si può solo salire.",
+    "La distribuzione dal tallone avviene solo quando non ci sono altre mosse, come dice la pagina.",
+    "Il giocatore sceglie quale carta giocare e su quale base quando ci sono più possibilità (la pagina non dice che l'ordine sia fissato).",
+    "Le carte sulle basi non tornano sul tavolo e le carte del tavolo non si spostano tra le pile, nemmeno in una pila vuota.",
+    "La carta indicatrice resta in fondo alla sua base e conta come tredicesima carta."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "La distribuzione dal tallone avviene solo quando non ci sono altre mosse, come dice la pagina.",
+      "modifiche": [
+        [
+          "m",
+          "distribuisci",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La distribuzione dal tallone avviene solo quando non ci sono altre mosse, come dice la pagina.",
+          "Risposta «No»: si può distribuire in qualsiasi momento."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non tornano sul tavolo e le carte del tavolo non si spostano tra le pile, nemmeno in una pila vuota.",
+      "modifiche": [
+        [
+          "cp",
+          "distribuisci",
+          "distribuisci_riporta_basi",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sul tavolo e le carte del tavolo non si spostano tra le pile, nemmeno in una pila vuota.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La carta indicatrice resta in fondo alla sua base e conta come tredicesima carta.",
+    "La carta indicatrice è messa subito in fondo alla sua base, invece che in una fila separata sopra: poiché può andare solo lì come tredicesima carta, la base riceve le altre 12 e il gioco non cambia.",
+    "La condizione adiacente_rango_circolare è un'approssimazione: permette anche di scendere di un valore, mentre sulle basi si può solo salire."
+  ]
+}

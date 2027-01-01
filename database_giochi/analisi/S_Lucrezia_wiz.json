@@ -1,0 +1,236 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Lucrezia_wiz",
+    "titolo": "Lucrezia",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (2).\n\n2. Preparazione del tavolo\n- Tavolo: 13 mazzetti, uno per valore, su cui si danno a giro 96 carte.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 8 basi, 4 con gli Assi e 4 con i Re; riserva delle carte messe da parte.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto e la cima della riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: la cima della riserva va sotto il mazzetto del suo valore, la carta che era in cima va sotto il proprio, e così via finché ne esce una che va sulle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: alla distribuzione, una carta che cadrebbe sul mazzetto del suo valore va nella riserva e un'altra prende il suo posto; finite le mosse i mazzetti si raccolgono in ordine e si ridistribuiscono senza mescolare, fino a «Ridistribuzioni» volte.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la riserva non va mai direttamente sulle basi.\n- Regole non applicate: mettere un Re sotto il tredicesimo mazzetto, e cominciare una catena che non porta a nessuna base.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 2,
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi in salita (Assi)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.45,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi in discesa (Re)",
+      "posizione": {
+        "x": 0.55,
+        "y": 0.0,
+        "larghezza": 0.45,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "mazzetti",
+      "tipo": "griglia",
+      "etichetta": "Mazzetti (Asso ... Donna)",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 0.8,
+        "altezza": 0.55
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "tredicesima",
+      "tipo": "pila",
+      "etichetta": "Tredicesimo mazzetto (Re)",
+      "posizione": {
+        "x": 0.82,
+        "y": 0.22,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "esiliate",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.82,
+        "y": 0.78,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.85,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "re",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "mazzetti",
+      "schema": "esilio",
+      "carte": 96,
+      "coperte": "nessuna",
+      "scelte": "tredicesima>esiliate"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "mazzetto_base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mazzetto_base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tredicesima_base_su",
+      "da": "cima(zona)",
+      "da_zona": "tredicesima",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tredicesima_base_giu",
+      "da": "cima(zona)",
+      "da_zona": "tredicesima",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_sotto_pacchetto",
+      "da": "cima(zona)",
+      "da_zona": "esiliate",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "sempre",
+      "parametro": "| catena:basi_su+basi_giu",
+      "effetto": "scambia_cima"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "mazzetti,tredicesima",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "esilio"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Mazzo: due mazzi da 52 (come indica la pagina). Le basi sono 8: 4 Assi di semi diversi e 4 Re degli stessi semi, tolti dal mazzo prima della distribuzione (la pagina non dice come si scelgano le due serie di semi: un'A e un K per seme, ne resta una copia di ciascuno nel mazzo).",
+    "La distribuzione della prima fase si fa tutta all'inizio con lo schema «esilio» (12 mazzetti più il tredicesimo in una zona a parte), con la carta di valore uguale al mazzetto che va nella riserva e il mazzetto che riceve subito un'altra carta; la pagina chiama i mazzetti «pacchetti» e la riserva «pacchetto di riserva».",
+    "Sulle basi vanno solo le cime dei 13 mazzetti (la pagina parla delle carte in cima ai 13 mazzetti e poi di quelle che si scoprono sotto); non si passano carte da una base all'altra e non c'è ventaglio giocabile del tredicesimo mazzetto, a differenza di Leoni's Own.",
+    "Le carte delle basi si giocano appena possibile, in ordine di priorità prima dei passaggi della riserva (seconda fase prima della terza).",
+    "Il passaggio della riserva sotto il mazzetto del suo valore (terza fase) è reso con «scambia_cima» e il vincolo di catena sulle basi, come in Edvige e in Leoni's Own: la catena si interrompe quando arriva una carta giocabile sulle basi. La pagina dice solo che i passaggi si interrompono in quel caso.",
+    "La ridistribuzione (settima fase) avviene solo a riserva esaurita e senza altre mosse (condizione «nessuna_altra_mossa»); si fa due volte (n_round = 2), cioè tre smazzate in tutto, e non si mescola. Le carte sono raccolte dal tredicesimo mazzetto sul dodicesimo e così via, capovolte, e ridistribuite con la stessa regola dell'esilio della prima fase.",
+    "Sconfitta: nessuna mossa possibile dopo l'ultima ridistribuzione (la pagina non definisce la sconfitta).",
+    "Disposizione sul tavolo: la figura della pagina non è leggibile; basi in alto, mazzetti al centro, riserva in basso a destra come descritto nel testo (5 + 5 + 3 caselle)."
+  ],
+  "regole_non_esprimibili": [
+    "Il K nel passaggio della riserva va sotto il tredicesimo mazzetto, che è una zona a parte: il formato posiziona le carte per valore solo sui 12 mazzetti della zona principale, quindi il caso del K va completato a mano.",
+    "La catena della riserva è legale solo se arriva a una carta giocabile sulle basi: la pagina permette anche di infilare la carta senza che la catena arrivi a una base, e il formato non sa esprimerlo in modo identico."
+  ],
+  "note": [
+    "Disposizione sul tavolo: la figura della pagina non è leggibile; basi in alto, mazzetti al centro, riserva in basso a destra come descritto nel testo (5 + 5 + 3 caselle).",
+    "Mazzo: due mazzi da 52 (come indica la pagina). Le basi sono 8: 4 Assi di semi diversi e 4 Re degli stessi semi, tolti dal mazzo prima della distribuzione (la pagina non dice come si scelgano le due serie di semi: un'A e un K per seme, ne resta una copia di ciascuno nel mazzo).",
+    "Sconfitta: nessuna mossa possibile dopo l'ultima ridistribuzione (la pagina non definisce la sconfitta)."
+  ]
+}

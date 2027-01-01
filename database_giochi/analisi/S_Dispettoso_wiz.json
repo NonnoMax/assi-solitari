@@ -1,0 +1,349 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Dispettoso_wiz",
+    "titolo": "Dispettoso",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Max ribaltamenti (3); Con rimescolamento (no); Carte per pescata, da 1 a 3 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 4 colonne da una carta (4 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 34 carte coperte.\n- Altre zone: riserva di 13 carte; 4 basi, la prima con una carta che dà il valore di partenza a tutte; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima della riserva, l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni, con il Re sull'Asso.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va una carta della riserva, del pozzo o del tallone, a scelta.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: finito il tallone si riusa il pozzo, fino a «Max ribaltamenti» volte; con «Con rimescolamento» prima si mescola.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: riempire una colonna vuota non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "carte_pescate",
+      "etichetta": "Carte per pescata",
+      "tipo": "intero",
+      "default": 1,
+      "min": 1,
+      "max": 3
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.5
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 4,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.3,
+        "larghezza": 0.65,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.75,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi",
+      "schema": "prima_carta",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 34,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende_circolare",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende_circolare",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende_circolare",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "1",
+      "effetto": "ricicla_illimitato"
+    },
+    {
+      "nome": "tallone_colonna_vuota",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive solo la prima riga di 4 carte, la base e la riserva da 13 (con la carta in cima scoperta): le altre tre basi partono dallo stesso valore della prima, come in Canfield. L'ordine di distribuzione non conta, perché il mazzo è mescolato.",
+    "Si pesca una carta alla volta nel pozzo (gioco originario); le 3 carte per volta sono la «prima variante» e si ottengono con il parametro «Carte per pescata».",
+    "Il principio di circolarità vale sia per le basi sia per le colonne (gioco originario); la «prima variante» lo toglie per le colonne e non è codificata.",
+    "Il tallone si ribalta senza mescolare e senza limite di giri («smazzate illimitate»).",
+    "Una colonna vuota si riempie con la riserva, con il pozzo o con una carta del tallone, ma non con carte di altre colonne, perché la pagina non lo prevede. La mossa dalla riserva viene prima in priorità («la più opportuna»), la carta nuova del tallone ultima («la meno opportuna»), e nessuna è obbligatoria.",
+    "Tra le colonne si sposta una carta o una sequenza a colori alterni, anche in parte: la pagina parla di «un'altra carta» o «una intera sequenza».",
+    "Sconfitta: nessuna mossa verso una posizione nuova (la pagina non la definisce).",
+    "Le posizioni delle zone sul tavolo sono scelte da noi: la pagina indica solo la riserva a destra e il pozzo a sinistra."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il tallone si ribalta senza mescolare e senza limite di giri («smazzate illimitate»).",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tallone si ribalta senza mescolare e senza limite di giri («smazzate illimitate»).",
+          "Risposta «No»: il pozzo non si ribalta."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Una colonna vuota si riempie con la riserva, con il pozzo o con una carta del tallone, ma non con carte di altre colonne, perché la pagina non lo prevede. La mossa dalla riserva viene prima in priorità («la più opportuna»), la carta nuova del tallone ultima («la meno opportuna»), e nessuna è obbligatoria.",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "condizione2": "zona_vuota",
+            "op": "o"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota si riempie con la riserva, con il pozzo o con una carta del tallone, ma non con carte di altre colonne, perché la pagina non lo prevede. La mossa dalla riserva viene prima in priorità («la più opportuna»), la carta nuova del tallone ultima («la meno opportuna»), e nessuna è obbligatoria.",
+          "Risposta «No»: una colonna vuota accetta anche carte di altre colonne."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Tra le colonne si sposta una carta o una sequenza a colori alterni, anche in parte: la pagina parla di «un'altra carta» o «una intera sequenza».",
+      "modifiche": [
+        [
+          "m",
+          "colonna_colonna",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Tra le colonne si sposta una carta o una sequenza a colori alterni, anche in parte: la pagina parla di «un'altra carta» o «una intera sequenza».",
+          "Risposta «No»: tra le colonne si sposta solo la carta in cima."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si pesca una carta alla volta nel pozzo (gioco originario); le 3 carte per volta sono la «prima variante» e si ottengono con il parametro «Carte per pescata».",
+      "modifiche": [
+        [
+          "p",
+          "carte_pescate",
+          {
+            "default": 3
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si pesca una carta alla volta nel pozzo (gioco originario); le 3 carte per volta sono la «prima variante» e si ottengono con il parametro «Carte per pescata».",
+          "Risposta «No»: si pescano tre carte alla volta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La pagina descrive solo la prima riga di 4 carte, la base e la riserva da 13 (con la carta in cima scoperta): le altre tre basi partono dallo stesso valore della prima, come in Canfield. L'ordine di distribuzione non conta, perché il mazzo è mescolato.",
+    "Le posizioni delle zone sul tavolo sono scelte da noi: la pagina indica solo la riserva a destra e il pozzo a sinistra.",
+    "Sconfitta: nessuna mossa verso una posizione nuova (la pagina non la definisce)."
+  ]
+}

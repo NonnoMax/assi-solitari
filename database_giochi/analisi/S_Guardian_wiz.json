@@ -1,0 +1,209 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Guardian_wiz",
+    "titolo": "Guardian",
+    "fonte": "https://pysolfc.sourceforge.io/doc/rules/guardian.html",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 pile da una carta in tre file sovrapposte: 3 pile nella prima, 4 nella seconda, sopra di lei, e 5 nella terza, sopra a tutte.\n- Carte coperte: le 7 delle prime due file.\n- Tallone: 40 carte coperte.\n- Altre zone: un pozzo e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila non coperta e l'ultima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle pile non coperte, in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate a colori alterni, intere o in parte.\n- Posti vuoti: nei tre posti della prima fila va qualsiasi carta o sequenza; gli altri non si riempiono.\n- Uso del tallone: tre carte alla volta sul pozzo; si gioca l'ultima.\n- Giri del tallone: senza limite nelle regole; qui il numero massimo si sceglie, di solito 3.\n- Regole particolari: una pila si scopre quando le due che la coprono sono vuote.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: i giri del tallone hanno un massimo.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Max ribaltamenti",
+      "tipo": "intero",
+      "default": 3,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0,
+        "y": 0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.45,
+        "y": 0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Pile",
+      "pile": 12,
+      "disposizione": "figura:-1.3,0,0,basso;0,0,0,basso;1.3,0,0,basso;-1.95,0.8,0,basso;-0.65,0.8,0,basso;0.65,0.8,0,basso;1.95,0.8,0,basso;-2.6,1.6,0,basso;-1.3,1.6,0,basso;0,1.6,0,basso;1.3,1.6,0,basso;2.6,1.6,0,basso",
+      "posizione": {
+        "x": 0.1,
+        "y": 0.25,
+        "larghezza": 0.8,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 12,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 40,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "| sovrapposte:3+4+5",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "parametro": "tutte | sovrapposte:3+4+5",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "parametro": " | sovrapposte:3+4+5",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_vuota",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "tutte | sovrapposte:3+4+5, posti_arrivo:1+2+3, ordine:colore_alterno_scende",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_vuota",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": " | sovrapposte:3+4+5, posti_arrivo:1+2+3",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "3",
+      "effetto": "ricicla_illimitato"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Ribaltamenti senza limite: il numero massimo è un parametro, di solito 3."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Ribaltamenti senza limite: il numero massimo è un parametro, di solito 3."
+  ]
+}

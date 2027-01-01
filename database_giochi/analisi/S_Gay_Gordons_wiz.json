@@ -1,0 +1,161 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Gay_Gordons_wiz",
+    "titolo": "Gay Gordons",
+    "fonte": "https://en.wikipedia.org/wiki/Gay_Gordons_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante, Donna e Re non hanno un numero.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne da 5 carte (50 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: riserva di 2 carte; scarti, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la cima della riserva.\n- Eliminazioni: due carte che insieme fanno 11; due Fanti; un Re e una Donna di semi diversi.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: se una colonna ha tre Fanti, prima di cominciare quello di mezzo si scambia con una carta della riserva.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono eliminate.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.0,
+        "larghezza": 0.15,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.05,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 5,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "resto",
+      "carte": 2,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "di_mezzo",
+      "carte": 3,
+      "scelte": "J>riserva"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "elimina_coppia_somma_11",
+      "da": "coppia(zona)",
+      "da_zona": "colonne,riserva",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "somma_target",
+      "effetto": "nessuno",
+      "parametro": "11"
+    },
+    {
+      "nome": "elimina_fanti",
+      "da": "coppia(zona)",
+      "da_zona": "colonne,riserva",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_valore",
+      "effetto": "nessuno",
+      "parametro": "| solo:J"
+    },
+    {
+      "nome": "elimina_re_donna",
+      "da": "coppia(zona)",
+      "da_zona": "colonne,riserva",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "| solo:K+Q, diversi"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "È stata scelta la disposizione standard con 10 colonne da 5 carte (più diffusa e citata nelle note di Parlett) invece di 5 da 10.",
+    "La riserva contiene le 2 carte scartate dal mazzo messe scoperte in una pila."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La riserva contiene le 2 carte scartate dal mazzo messe scoperte in una pila."
+  ]
+}

@@ -1,0 +1,5 @@
+# Librerie per costruire la guida (cd docs && make html), oltre a quelle dell'applicazione.
+-r ../requirements.txt
+Sphinx==9.2.0
+sphinx_rtd_theme==3.1.0
+myst-parser==5.2.0

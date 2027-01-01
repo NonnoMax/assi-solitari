@@ -1,0 +1,215 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Eight_Cards_wiz",
+    "titolo": "Eight Cards (Acht Karten)",
+    "fonte": "https://en.wikipedia.org/wiki/Eight_Cards",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante, Donna e Re valgono 11.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 posti in due file da 4, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 44 carte coperte.\n- Altre zone: posto per una nona carta, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo e la nona carta.\n- Eliminazioni: Fanti, Donne e Re da soli; due carte che insieme fanno 11.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito dal tallone.\n- Uso del tallone: riempie i posti vuoti; si può girare in qualsiasi momento una nona carta, due volte in tutta la partita.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: il tallone è finito, anche se restano carte sul tavolo.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nel tallone (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.1,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 8,
+      "posizione": {
+        "x": 0.22,
+        "y": 0.1,
+        "larghezza": 0.55,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "nona",
+      "tipo": "pila",
+      "etichetta": "Nona carta",
+      "posizione": {
+        "x": 0.83,
+        "y": 0.1,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "eliminate",
+      "tipo": "scarti",
+      "etichetta": "Carte eliminate",
+      "posizione": {
+        "x": 0.83,
+        "y": 0.55,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 44,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "figura_tavolo",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tavolo",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "valori_elenco",
+      "parametro": "J,Q,K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "figura_nona",
+      "da": "cima(zona)",
+      "da_zona": "nona",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "valori_elenco",
+      "parametro": "J,Q,K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia_undici",
+      "da": "coppia(zona)",
+      "da_zona": "tavolo,nona",
+      "a": "fuori_gioco",
+      "a_zona": "eliminate",
+      "condizione": "somma_target",
+      "parametro": "11",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira_nona",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "nona",
+      "condizione": "zona_vuota",
+      "parametro": "| volte:2",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "tallone"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(tallone)",
+    "asse_x": "Carte rimaste nel tallone",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La vittoria si ha appena il tallone è esaurito, anche se restano carte sul tavolo: la pagina dice «If the stock can be exhausted successfully the player has won».",
+    "La nona carta è la prima del tallone, si gira quando si vuole e resta in un posto a parte finché non viene eliminata; la pagina non lo specifica.",
+    "I posti vuoti del tavolo si riempiono subito e solo dal tallone, non con la nona carta.",
+    "La nona carta si può accoppiare con una qualsiasi delle 8 carte del tavolo.",
+    "Il giocatore sceglie quale coppia eliminare quando ce ne sono più di una."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "I posti vuoti del tavolo si riempiono subito e solo dal tallone, non con la nona carta.",
+      "modifiche": [
+        [
+          "m",
+          "riempi",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "I posti vuoti del tavolo si riempiono subito e solo dal tallone, non con la nona carta.",
+          "Risposta «No»: riempire i posti vuoti è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La nona carta si può accoppiare con una qualsiasi delle 8 carte del tavolo.",
+      "modifiche": [
+        [
+          "m",
+          "coppia_undici",
+          {
+            "da_zona": "tavolo"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La nona carta si può accoppiare con una qualsiasi delle 8 carte del tavolo.",
+          "Risposta «No»: la nona carta non si accoppia con il tavolo."
+        ]
+      ]
+    }
+  ]
+}

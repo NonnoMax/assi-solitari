@@ -1,0 +1,263 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Rank_and_File_wiz",
+    "titolo": "Rank and File",
+    "fonte": "https://en.wikipedia.org/wiki/Napoleon_at_St_Helena",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne da 4 carte (40 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 64 carte coperte.\n- Altre zone: pozzo e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme con due serie dall'Asso al Re, una sopra l'altra; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: le due basi di ogni seme sono riunite in una sola, che riceve 26 carte.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.12,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.6,
+        "y": 0.0,
+        "larghezza": 0.4,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 64,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "scopri_sotto"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il tableau ha 4 file da 10 carte (40 carte), con le prime 3 file coperte e la quarta scoperta; la pagina dice «the first three rows are dealt face down and the top card of each is the only one exposed», interpretato come 4 file (come il gioco base), non 3.",
+    "Le 8 basi (due per seme) sono rappresentate come 4 basi basi_seme, ciascuna con due serie A→K (26 carte), seguendo il precedente di Scala di Piranesi; il gioco generato permette di costruire due serie per seme sulla stessa base.",
+    "Le colonne vuote accettano qualsiasi carta o sequenza; la regola base dice «any one card», ma dato che Rank and File permette di spostare sequenze, si segue l'interpretazione comune che le sequenze possano andare anche su colonne vuote.",
+    "Le carte del tallone vanno prima al pozzo e da lì sulle colonne o sulle basi; il gioco reale permette di giocare direttamente dal tallone al tableau o alle basi, ma il formato non lo supporta direttamente: si usa il percorso tallone → pozzo → destinazione, equivalente nello stato di gioco finale.",
+    "Il tallone si usa una sola volta: non c'è riciclo del pozzo."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le colonne vuote accettano qualsiasi carta o sequenza; la regola base dice «any one card», ma dato che Rank and File permette di spostare sequenze, si segue l'interpretazione comune che le sequenze possano andare anche su colonne vuote.",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ],
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le colonne vuote accettano qualsiasi carta o sequenza; la regola base dice «any one card», ma dato che Rank and File permette di spostare sequenze, si segue l'interpretazione comune che le sequenze possano andare anche su colonne vuote.",
+          "Risposta «No»: su un posto vuoto va solo un Re."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il tallone si usa una sola volta: non c'è riciclo del pozzo.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tallone si usa una sola volta: non c'è riciclo del pozzo.",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il tableau ha 4 file da 10 carte (40 carte), con le prime 3 file coperte e la quarta scoperta; la pagina dice «the first three rows are dealt face down and the top card of each is the only one exposed», interpretato come 4 file (come il gioco base), non 3.",
+      "modifiche": [
+        [
+          "d",
+          "colonne",
+          {
+            "carte": 3
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tableau ha 4 file da 10 carte (40 carte), con le prime 3 file coperte e la quarta scoperta; la pagina dice «the first three rows are dealt face down and the top card of each is the only one exposed», interpretato come 4 file (come il gioco base), non 3.",
+          "Risposta «No»: tre file da 10 carte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le 8 basi (due per seme) sono rappresentate come 4 basi basi_seme, ciascuna con due serie A→K (26 carte), seguendo il precedente di Scala di Piranesi; il gioco generato permette di costruire due serie per seme sulla stessa base.",
+    "Le carte del tallone vanno prima al pozzo e da lì sulle colonne o sulle basi; il gioco reale permette di giocare direttamente dal tallone al tableau o alle basi, ma il formato non lo supporta direttamente: si usa il percorso tallone → pozzo → destinazione, equivalente nello stato di gioco finale."
+  ]
+}

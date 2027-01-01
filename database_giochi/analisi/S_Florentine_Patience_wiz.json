@@ -1,0 +1,241 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Florentine_Patience_wiz",
+    "titolo": "Florentine Patience",
+    "fonte": "https://www.semicolon.com/Solitaire/Rules/FlorentineSolitaire.html",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 5 pile a croce, una carta ciascuna: 4 bracci e un centro.\n- Carte coperte: nessuna.\n- Tallone: 46 carte coperte.\n- Altre zone: centro: una carta; 4 basi, la prima con una carta che dà il valore di partenza a tutte; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni braccio, la carta del centro e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sui bracci in discesa, di qualsiasi seme, con il Re sull'Asso.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un braccio vuoto o nel centro vuoto va qualsiasi carta.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: due: finito il tallone, il pozzo si riusa una volta sola; con «Con rimescolamento» prima si mescola.\n- Regole particolari: al centro sta una carta sola, su cui non si costruisce.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.38,
+        "larghezza": 0.12,
+        "altezza": 0.24
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.19,
+        "y": 0.38,
+        "larghezza": 0.12,
+        "altezza": 0.24
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.42,
+        "y": 0.0,
+        "larghezza": 0.58,
+        "altezza": 1.0
+      },
+      "disposizione": "angoli"
+    },
+    {
+      "nome": "tableau",
+      "tipo": "colonne",
+      "pile": 4,
+      "etichetta": "Bracci",
+      "disposizione": "croce",
+      "posizione": {
+        "x": 0.42,
+        "y": 0.0,
+        "larghezza": 0.58,
+        "altezza": 1.0
+      }
+    },
+    {
+      "nome": "centro",
+      "tipo": "pila",
+      "etichetta": "Centro",
+      "disposizione": "stella:0",
+      "posizione": {
+        "x": 0.42,
+        "y": 0.0,
+        "larghezza": 0.58,
+        "altezza": 1.0
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "prima_carta",
+      "carte": 1
+    },
+    {
+      "zona": "tableau",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "centro",
+      "schema": "n_carte",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 46
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tableau_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "valore_delle_basi"
+    },
+    {
+      "nome": "centro_base",
+      "da": "cima(zona)",
+      "da_zona": "centro",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "valore_delle_basi"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "effetto": "nessuno",
+      "operatore": "o",
+      "condizione2": "valore_delle_basi"
+    },
+    {
+      "nome": "tableau_tableau",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,giro",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "centro_tableau",
+      "da": "cima(zona)",
+      "da_zona": "centro",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,giro",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "pozzo_tableau",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tableau",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "scende,giro",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "tableau_centro",
+      "da": "ogni_pila(zona)",
+      "da_zona": "tableau",
+      "a": "cima(zona)",
+      "a_zona": "centro",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_centro",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "cima(zona)",
+      "a_zona": "centro",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "effetto": "ricicla_tallone",
+      "parametro": "1"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La prima carta delle basi fissa il valore da cui partono tutte, con giro dal Re all'Asso."
+  ],
+  "regole_non_esprimibili": [],
+  "assunzioni_non_accettate": [],
+  "note": [
+    "La prima carta delle basi fissa il valore da cui partono tutte, con giro dal Re all'Asso."
+  ]
+}

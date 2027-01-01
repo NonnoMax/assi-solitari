@@ -1,0 +1,203 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_The_Little_Corporal_wiz",
+    "titolo": "The Little Corporal",
+    "fonte": "https://pysolfc.sourceforge.io/doc/rules/thelittlecorporal.html",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re, con l'Asso accanto al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 colonne: 8 da 5 carte e le due esterne da 4 (48 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: una riserva, vuota, e 4 basi con le quattro carte di uno stesso valore, scelto a caso.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e l'ultima della riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme; salgono o scendono, tutte nello stesso verso, con l'Asso accanto al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne, un valore in più o in meno dello stesso seme; nella riserva qualsiasi carta delle colonne.\n- Gruppi di carte: no, una carta alla volta.\n- Posti vuoti: in una colonna vuota va qualsiasi carta, delle colonne o della riserva.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: il verso di tutte le basi lo sceglie la prima carta posata; la riserva non ha limite di carte e la sua ultima carta va solo sulle basi o in una colonna vuota.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: sulle colonne l'Asso non va sul Re né il Re sull'Asso; in una colonna vuota va anche una carta di un'altra colonna.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.3,
+        "y": 0,
+        "larghezza": 0.4,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.02,
+        "y": 0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 10,
+      "posizione": {
+        "x": 0,
+        "y": 0.25,
+        "larghezza": 1,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.84,
+        "y": 0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "prima_carta",
+      "carte": 1,
+      "scelte": "tutte",
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "quante",
+      "carte": 1,
+      "scelte": "4,5,5,5,5,5,5,5,5,4",
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "parametro": "su_o_giu,stesso_seme,giro | verso_comune",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "parametro": "su_o_giu,stesso_seme,giro | verso_comune",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "parametro": "su_o_giu,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_vuota",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_riserva",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "cima(zona)",
+      "a_zona": "riserva",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Sulle colonne l'Asso e il Re non sono vicini: la pagina parla del giro solo per le basi.",
+    "In una colonna vuota va anche una carta di un'altra colonna: la pagina lo dice solo per la riserva."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "In una colonna vuota va anche una carta di un'altra colonna: la pagina lo dice solo per la riserva.",
+      "modifiche": [
+        [
+          "-m",
+          "colonna_vuota"
+        ]
+      ],
+      "frasi": [
+        [
+          "In una colonna vuota va anche una carta di un'altra colonna: la pagina lo dice solo per la riserva.",
+          "Risposta «No»: una colonna vuota si riempie solo dalla riserva."
+        ]
+      ]
+    }
+  ]
+}

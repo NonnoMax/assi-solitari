@@ -1,0 +1,258 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Royal_Rendezvous_wiz",
+    "titolo": "Royal Rendezvous",
+    "fonte": "https://en.wikipedia.org/wiki/Royal_Rendezvous",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re, di 1 in 1 o di 2 in 2 secondo la base.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 16 posti di riserva con una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 76 carte coperte.\n- Altre zone: 12 basi, con gli 8 Assi e un 2 per seme; pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle della riserva e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: tre per seme: una dall'Asso al Re di 1 in 1, una dall'Asso al Re di 2 in 2, una dal 2 alla Donna di 2 in 2; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in un posto vuoto va la cima del pozzo o, se il pozzo è vuoto, una carta del tallone.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: riempire un posto vuoto non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.14,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "assi_alti",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Assi alti",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.17,
+        "y": 0.2,
+        "larghezza": 0.66,
+        "altezza": 0.18
+      },
+      "disposizione": "celle:1,0;2,0;3,0;4,0"
+    },
+    {
+      "nome": "assi_bassi",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Assi bassi",
+      "sistemate": true,
+      "posizione": {
+        "x": 0.17,
+        "y": 0.4,
+        "larghezza": 0.66,
+        "altezza": 0.18
+      },
+      "disposizione": "celle:1,1;2,1;3,1;4,1"
+    },
+    {
+      "nome": "due",
+      "tipo": "griglia",
+      "pile": 4,
+      "etichetta": "Due",
+      "sistemate": true,
+      "posizione": {
+        "x": 0,
+        "y": 0.2,
+        "larghezza": 1,
+        "altezza": 0.38
+      },
+      "disposizione": "celle:0,0;0,1;5,0;5,1"
+    },
+    {
+      "nome": "riserva",
+      "tipo": "griglia",
+      "etichetta": "Riserva",
+      "pile": 16,
+      "posizione": {
+        "x": 0,
+        "y": 0.62,
+        "larghezza": 1,
+        "altezza": 0.38
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "assi_alti",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "1:c,1:q,1:f,1:p"
+    },
+    {
+      "zona": "assi_bassi",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "1:c,1:q,1:f,1:p"
+    },
+    {
+      "zona": "due",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "2:c,2:q,2:f,2:p"
+    },
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 76
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_assi_alti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "assi_alti",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,fino:K"
+    },
+    {
+      "nome": "riserva_assi_bassi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "assi_bassi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:2,fino:K"
+    },
+    {
+      "nome": "riserva_due",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "due",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:2,fino:Q"
+    },
+    {
+      "nome": "pozzo_assi_alti",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "assi_alti",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,fino:K"
+    },
+    {
+      "nome": "pozzo_assi_bassi",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "assi_bassi",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:2,fino:K"
+    },
+    {
+      "nome": "pozzo_due",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "due",
+      "condizione": "costruzione",
+      "effetto": "nessuno",
+      "parametro": "sale,stesso_seme,passo:2,fino:Q"
+    },
+    {
+      "nome": "pozzo_riserva",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_riserva",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno",
+      "parametro": "| vuote:pozzo"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "effetto": "nessuno",
+      "parametro": "1"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,pozzo,riserva)"
+  },
+  "assunzioni": [
+    "Gli otto Assi e i quattro 2 sono sulle basi dall'inizio."
+  ],
+  "regole_non_esprimibili": [],
+  "giocatori": 1
+}

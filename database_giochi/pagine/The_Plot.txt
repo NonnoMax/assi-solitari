@@ -1,0 +1,22 @@
+The Plot: solitario a due mazzi.
+
+Carte
+Due mazzi francesi, 104 carte. Le otto basi salgono di un punto per volta, senza badare al seme, e dal Re proseguono con l'Asso: ognuna si chiude dopo tredici carte, con il valore che precede quello da cui è partita.
+
+Come si comincia
+- Tredici carte formano la riserva, un mazzetto scoperto da cui si prende solo la prima.
+- La carta seguente apre la prima base e decide da quale valore partiranno tutte le altre.
+- Dodici carte scoperte, in tre file da quattro, danno inizio ad altrettante pile.
+- Il resto è il tallone, da cui si scopre una carta per volta nel pozzo. Si passa una sola volta.
+
+La condizione della prima base
+Le altre sette basi restano chiuse finché la prima non ha tutte le sue tredici carte. Da quel momento si possono aprire e far crescere insieme.
+
+Che cosa si può fare
+- Tra le pile si sposta solo la carta di cima, su una che vale un punto in più, di qualunque seme; il giro continua, per cui l'Asso va sul 2 e il Re sull'Asso.
+- La riserva serve soltanto le basi.
+- La carta del pozzo può andare su una base o su una pila.
+- Una pila vuota si può lasciare così. La riempie solo una carta del pozzo o del tallone, mai una presa dalle altre pile o dalla riserva. Prima che la base iniziale sia completa vi entra esclusivamente un valore uguale a quello di partenza, e su di esso non si costruisce. Dopo, va bene qualsiasi carta.
+
+Fine della partita
+Si vince portando tutte le 104 carte sulle basi. Si perde quando il tallone è finito e non resta nessuna mossa.

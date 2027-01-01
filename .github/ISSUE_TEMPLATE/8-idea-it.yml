@@ -1,0 +1,22 @@
+name: Un'idea o una richiesta (italiano)
+description: Qualcosa che vorresti dal programma.
+title: '[Idea] '
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: 'La segnalazione è pubblica: non scrivere dati personali. Per scrivere in privato: **Aiuto → Scrivi all''autore…**
+      nel programma.'
+- type: textarea
+  id: idea
+  attributes:
+    label: Che cosa vorresti
+  validations:
+    required: true
+- type: textarea
+  id: uso
+  attributes:
+    label: A che cosa ti servirebbe
+  validations:
+    required: false

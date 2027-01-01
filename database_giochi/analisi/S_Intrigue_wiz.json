@@ -1,0 +1,231 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Intrigue_wiz",
+    "titolo": "Intrigue",
+    "fonte": "https://en.wikipedia.org/wiki/Intrigue_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dal 6 al Fante in salita; dal 5 all'Asso in discesa e poi il Re; le Donne aprono le colonne.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: una colonna aperta da una Donna; ogni altra Donna ne apre una nuova, fino a 8.\n- Carte coperte: nessuna.\n- Tallone: 103 carte coperte.\n- Altre zone: 16 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la carta girata.\n- Eliminazioni: non applicabile.\n- Basi: 8 dal 5 in discesa fino all'Asso e poi il Re, 8 dal 6 in salita fino al Fante, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna con la sola Donna va qualsiasi carta di un'altra colonna.\n- Uso del tallone: si gira una carta alla volta, che va su una base o in fondo all'ultima colonna aperta.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi, tranne le 8 Donne che restano nelle colonne.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi, senza contare le Donne (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: sulle colonne non si costruisce.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Mazzo"
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "griglia",
+      "etichetta": "Basi dal 5 in giù",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.88,
+        "altezza": 0.17
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "griglia",
+      "etichetta": "Basi dal 6 in su",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.19,
+        "larghezza": 0.88,
+        "altezza": 0.17
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.4,
+        "larghezza": 1.0,
+        "altezza": 0.6
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "scelte",
+      "carte": 1,
+      "scelte": "Q:*"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 103
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "apri_base_5",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "valori_elenco",
+      "parametro": "5",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "apri_base_6",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "valori_elenco",
+      "parametro": "6",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_giu",
+      "effetto": "obbligatoria",
+      "condizione": "costruzione",
+      "parametro": "scende,giro,fino:K"
+    },
+    {
+      "nome": "base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi_su",
+      "effetto": "obbligatoria",
+      "condizione": "costruzione",
+      "parametro": "sale,fino:J"
+    },
+    {
+      "nome": "in_colonna_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "solo_carta_di_partenza",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza"
+    },
+    {
+      "nome": "dai_carta",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "apre_o_continua",
+      "parametro": "Q"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(tallone,colonne) - 8",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice che le basi dei 5 scendono «fino all'Asso, poi al Re» e quelle dei 6 salgono fino al J: ogni base ha quindi 6 carte, e le 16 basi raccolgono 96 carte. Le 8 Donne restano come basi delle colonne.",
+    "«Con le figure in cima» è inteso come: in cima alle basi ci sono i Re e i J.",
+    "La carta messa in una colonna vuota è la carta in cima a un'altra colonna: la pagina dice solo che vi si può mettere qualsiasi carta.",
+    "Le carte sulle basi non si possono riprendere (la pagina non lo prevede).",
+    "Approssimazione: tutto il mazzo è distribuito scoperto in 8 colonne da 13, con le Donne in posizioni casuali.",
+    "Approssimazione: una Donna arrivata in cima a una colonna esce dal gioco, così la colonna con la sola Donna risulta vuota. Anche le Donne non in fondo alla colonna vengono tolte allo stesso modo.",
+    "Approssimazione: le basi dei 5 accettano un valore adiacente in entrambi i versi (anche tra Asso e Re) e quelle dei 6 un valore adiacente in entrambi i versi, senza il limite di 6 carte per base."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte sulle basi non si possono riprendere (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "in_colonna_vuota",
+          "in_colonna_vuota_riporta_basi_giu",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi_giu",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ],
+        [
+          "cp",
+          "in_colonna_vuota",
+          "in_colonna_vuota_riporta_basi_su",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi_su",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non si possono riprendere (la pagina non lo prevede).",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ]
+}

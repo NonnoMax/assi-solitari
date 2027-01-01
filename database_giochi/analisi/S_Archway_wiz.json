@@ -1,0 +1,329 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Archway_wiz",
+    "titolo": "Archway",
+    "fonte": "https://en.wikipedia.org/wiki/Archway_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 colonne da 12 carte (48 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: riserva di 13 pile, una per valore, con le altre 48 carte; 8 basi, 4 con gli Assi e 4 con i Re.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e tutte le carte della riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: sulle colonne non si costruisce e nella riserva non si rimette niente.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una colonna vuota va qualsiasi carta, dalla riserva o dalle altre colonne.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "riserva",
+      "tipo": "file_aperte",
+      "etichetta": "Riserva (dall'Asso al Re)",
+      "pile": 13,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.296
+      },
+      "forma": {
+        "colonne": 13,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 4,
+      "posizione": {
+        "x": 0.246,
+        "y": 0.502,
+        "larghezza": 0.696,
+        "altezza": 0.474
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti (A→K)",
+      "posizione": {
+        "x": 0.246,
+        "y": 0.322,
+        "larghezza": 0.339,
+        "altezza": 0.154
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti (K→A)",
+      "posizione": {
+        "x": 0.604,
+        "y": 0.322,
+        "larghezza": 0.339,
+        "altezza": 0.154
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_su",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_giu",
+      "schema": "re",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 12,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "al_posto",
+      "carte": 1,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_su",
+      "da": "ogni_carta(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_giu",
+      "da": "ogni_carta(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colonna_vuota",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna_vuota",
+      "da": "ogni_carta(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le 48 carte della riserva vanno ciascuna nella pila del proprio valore (la pagina dice che ogni pila corrisponde a un valore): sono messe a posto subito, alla distribuzione, senza tallone.",
+    "Tutte le carte della riserva sono visibili e disponibili, non solo quella in cima («Any reserve card can be moved»).",
+    "Una colonna vuota accetta qualsiasi carta, dalla riserva o dalla cima di un'altra colonna (la pagina dice «any card»).",
+    "Nessuna costruzione sulle colonne non vuote: la pagina non ne prevede.",
+    "Non si spostano carte dalle colonne alla riserva: è la variante di «The Playing Card Kit», più facile, non adottata.",
+    "Le carte sulle basi non si spostano più, né tra basi né verso le colonne (la pagina non lo prevede).",
+    "La disposizione ad arco della riserva è resa con 13 file affiancate alle colonne, con le basi in basso a destra."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Una colonna vuota accetta qualsiasi carta, dalla riserva o dalla cima di un'altra colonna (la pagina dice «any card»).",
+      "modifiche": [
+        [
+          "m",
+          "colonna_vuota",
+          {
+            "condizione": "re_su_vuota"
+          }
+        ],
+        [
+          "m",
+          "riserva_colonna_vuota",
+          {
+            "condizione": "re_su_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota accetta qualsiasi carta, dalla riserva o dalla cima di un'altra colonna (la pagina dice «any card»).",
+          "Risposta «No»: in una colonna vuota va solo un Re."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Non si spostano carte dalle colonne alla riserva: è la variante di «The Playing Card Kit», più facile, non adottata.",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_vuota",
+          "colonna_vuota_in_riserva",
+          {
+            "a": "ogni_carta(zona)",
+            "a_zona": "riserva",
+            "condizione": "stesso_valore"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Non si spostano carte dalle colonne alla riserva: è la variante di «The Playing Card Kit», più facile, non adottata.",
+          "Risposta «No»: le carte delle colonne possono tornare nella riserva del loro valore."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Tutte le carte della riserva sono visibili e disponibili, non solo quella in cima («Any reserve card can be moved»).",
+      "modifiche": [
+        [
+          "m",
+          "riserva_base_su",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ],
+        [
+          "m",
+          "riserva_base_giu",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ],
+        [
+          "m",
+          "riserva_colonna_vuota",
+          {
+            "da": "ogni_pila(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Tutte le carte della riserva sono visibili e disponibili, non solo quella in cima («Any reserve card can be moved»).",
+          "Risposta «No»: di ogni pila della riserva è disponibile solo la carta in cima."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non si spostano più, né tra basi né verso le colonne (la pagina non lo prevede).",
+      "modifiche": [
+        [
+          "cp",
+          "colonna_vuota",
+          "colonna_vuota_riporta_basi_giu",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_giu",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ],
+        [
+          "cp",
+          "colonna_vuota",
+          "colonna_vuota_riporta_basi_su",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_su",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non si spostano più, né tra basi né verso le colonne (la pagina non lo prevede).",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le 48 carte della riserva vanno ciascuna nella pila del proprio valore (la pagina dice che ogni pila corrisponde a un valore): sono messe a posto subito, alla distribuzione, senza tallone."
+  ]
+}

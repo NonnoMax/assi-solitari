@@ -1,0 +1,259 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Parisienne_wiz",
+    "titolo": "Parisienne (La Parisienne)",
+    "fonte": "https://en.wikipedia.org/wiki/Duchess_of_Luynes",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (3).\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile da una carta (4 in tutto).\n- Carte coperte: la riserva.\n- Tallone: 90 carte coperte.\n- Altre zone: riserva di 2 carte; 8 basi, 4 con gli Assi e 4 con i Re.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila; a tallone finito, anche tutte le carte della riserva.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: ricevono carte solo dal tallone.\n- Uso del tallone: si dà una carta scoperta a ogni pila e se ne mettono 2 coperte nella riserva; finito il tallone, la riserva si scopre.\n- Giri del tallone: finite le mosse, pile e riserva si raccolgono senza mescolare e tornano tallone, 3 volte; dopo l'ultima non si danno più carte alla riserva.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 3,
+      "min": 0,
+      "max": 99
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.35,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila_coperta",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.35,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_asso",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dall'Asso",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.47,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi_re",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dal Re",
+      "posizione": {
+        "x": 0.53,
+        "y": 0.0,
+        "larghezza": 0.47,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Tavolo",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.3,
+        "larghezza": 0.6,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.65,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    },
+    {
+      "nome": "scoperta",
+      "tipo": "pila",
+      "etichetta": "Riserva scoperta"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_asso",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_re",
+      "schema": "re",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 2,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 90,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tavolo_base_asso",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asso",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_base_re",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_asso",
+      "da": "ogni_carta(zona)",
+      "da_zona": "scoperta",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asso",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base_re",
+      "da": "ogni_carta(zona)",
+      "da_zona": "scoperta",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "scopri_riserva",
+      "da": "tutta(zona)",
+      "da_zona": "riserva",
+      "a": "cima(zona)",
+      "a_zona": "scoperta",
+      "condizione": "tallone_vuoto",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "extra:2>riserva,salvo_ultimo",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "raccogli",
+      "da": "tutta(zona)",
+      "da_zona": "colonne,riserva,scoperta",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "tallone_vuoto",
+      "operatore": "e",
+      "condizione2": "nessuna_altra_mossa",
+      "parametro": "giri:3,inverso",
+      "effetto": "capovolgi"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina si contraddice sul mazzo: il riquadro dice un mazzo da 52, il testo due mazzi (e la categoria è «double-deck»). Si usano 104 carte.",
+    "La variante differisce da Grand Duchess solo per un Asso e un Re per seme messi sulle basi prima di iniziare; tutte le altre regole sono quelle del gioco principale.",
+    "La riserva è un unico mucchio coperto. La pagina parla anche di «cime di ogni pila di riserva», inteso come le cime delle pile del tavolo.",
+    "Non si spostano carte da una base all'altra né dalle basi al tavolo: la pagina non lo prevede.",
+    "Le pile del tavolo vuote non si riempiono con spostamenti: ricevono una carta alla distribuzione successiva.",
+    "Giocare una carta è facoltativo e una carta può andare bene sia su una base crescente sia su una decrescente: il gioco ha scelte (S_).",
+    "La riserva si usa solo quando non ci sono altre mosse, e quindi a tallone finito. Tra le due regole della riserva, quella verso le basi dall'Asso ha la precedenza.",
+    "Nella ridistribuzione approssimata si riprendono solo le pile del tavolo; la riserva resta al suo posto e le sue carte rimangono giocabili. L'ordine esatto del nuovo tallone è quello prodotto dal gioco generato.",
+    "La posizione di tallone, riserva e basi sul tavolo è scelta qui: la pagina dice solo che le basi stanno sopra le pile del tavolo."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La posizione di tallone, riserva e basi sul tavolo è scelta qui: la pagina dice solo che le basi stanno sopra le pile del tavolo."
+  ]
+}

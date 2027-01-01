@@ -1,0 +1,205 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Penguin_wiz",
+    "titolo": "Penguin",
+    "fonte": "https://en.wikipedia.org/wiki/Penguin_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne da 7 carte (49 in tutto); la prima carta è il becco.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi, 3 con le altre carte del valore del becco e una vuota; 7 celle libere, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e l'ultima di ogni cella.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa per seme, con il Re sull'Asso.\n- Gruppi di carte: solo la sequenza ordinata intera, da una colonna all'altra, senza limite di lunghezza.\n- Posti vuoti: in una colonna vuota va solo una carta, o una sequenza che comincia con una carta, del valore che precede quello del becco; in una cella vuota qualsiasi carta, dalle colonne.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: il becco dà il valore di partenza alle basi; le altre tre carte dello stesso valore vanno sulle basi durante la distribuzione.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "celle",
+      "tipo": "griglia",
+      "etichetta": "Celle libere (flipper)",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.62,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.66,
+        "y": 0.0,
+        "larghezza": 0.34,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "becco",
+      "carte": 1,
+      "scelte": "basi"
+    },
+    {
+      "zona": "colonne",
+      "schema": "fino_a",
+      "carte": 7
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "cella_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza_colonna",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro",
+      "operatore": "o",
+      "condizione2": "vuota_sotto_base"
+    },
+    {
+      "nome": "cella_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "celle",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme,giro",
+      "operatore": "o",
+      "condizione2": "vuota_sotto_base"
+    },
+    {
+      "nome": "colonna_cella",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "celle",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Approssimazione della distribuzione: la prima carta (il becco) va direttamente sulla sua base e fissa il valore di partenza; le altre 51 si distribuiscono a giro sulle 7 colonne (due da 8 e cinque da 7). Nel gioco vero il becco apre la prima colonna, le altre tre carte del suo valore vanno subito sulle basi e le colonne sono tutte da 7.",
+    "Approssimazione della colonna vuota: accetta solo un Re o una sequenza che inizia con un Re. La regola vera chiede il valore immediatamente inferiore al becco, quindi coincide solo quando il becco è un Asso.",
+    "Sulle colonne l'ordine è circolare (il Re va sull'Asso), coerente con le basi e con l'esempio del becco Asso; la pagina non lo dice esplicitamente. Nella versione generata la costruzione non è circolare.",
+    "Le carte già sulle basi non tornano sul tavolo: la pagina non lo prevede.",
+    "Le celle possono stare sopra o sotto le colonne; qui stanno sopra.",
+    "Sconfitta quando non ci sono più mosse utili: la pagina non la definisce."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte già sulle basi non tornano sul tavolo: la pagina non lo prevede.",
+      "modifiche": [
+        [
+          "cp",
+          "sequenza_colonna",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte già sulle basi non tornano sul tavolo: la pagina non lo prevede.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le celle possono stare sopra o sotto le colonne; qui stanno sopra.",
+    "Sconfitta quando non ci sono più mosse utili: la pagina non la definisce."
+  ]
+}

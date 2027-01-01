@@ -1,0 +1,160 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Esiliati_wiz",
+    "titolo": "Esiliati, gli",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 pacchetti, da 10 a 3 carte (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle dei pacchetti; sulle basi va solo l'ultima.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sui pacchetti in discesa per seme.\n- Gruppi di carte: una carta con tutte quelle che ha sopra, anche non in ordine, da un pacchetto all'altro.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: un Re che arriva in cima va in fondo al suo pacchetto.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Pacchetti",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.7,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "quante",
+      "carte": 52,
+      "coperte": "nessuna",
+      "scelte": "10,9,8,7,6,5,4,3"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "| re_in_fondo:colonne",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sposta",
+      "da": "carta_e_sopra(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_seme | re_in_fondo:colonne",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Schieramento: la pagina dà 10, 9, 8, ... e dice che il decimo pacchetto ha 3 carte, ma gli otto pacchetti da 10 a 3 fanno già 52 carte; si usano 8 pacchetti da 10, 9, 8, 7, 6, 5, 4 e 3 carte. Tutte le carte sono scoperte, perché la pagina non parla di carte coperte.",
+    "La pagina fa partire il gioco sfogliando il primo pacchetto, ma poi ammette spostamenti tra pacchetti qualsiasi. Si permette di spostare da qualunque pacchetto una carta insieme a tutte quelle che la coprono (carta_e_sopra). La condizione di seme e valore vale solo per la carta più bassa del blocco.",
+    "Il testo non dice come si risolve la scelta tra più mosse: si usa la strategia con look-ahead, quindi il gioco è S_.",
+    "Sconfitta: la pagina non la definisce; si assume nessuna mossa possibile.",
+    "Un pacchetto esaurito non si riempie: nessuna regola lo riempie, e il formato lo rende naturale perché una destinazione vuota non accetta carte con la regola di costruzione.",
+    "La posizione di basi e pacchetti sul tavolo è scelta liberamente, perché la pagina non la precisa.",
+    "I pacchetti si «passano» a partire dal primo, ma la pagina ammette spostamenti tra pacchetti qualsiasi: si permettono da qualunque pacchetto."
+  ],
+  "alternative": [
+    {
+      "assunzione": "Un pacchetto esaurito non si riempie: nessuna regola lo riempie, e il formato lo rende naturale perché una destinazione vuota non accetta carte con la regola di costruzione.",
+      "modifiche": [
+        [
+          "cp",
+          "sposta",
+          "sposta_vuoto",
+          {
+            "condizione": "zona_vuota",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Un pacchetto esaurito non si riempie: nessuna regola lo riempie, e il formato lo rende naturale perché una destinazione vuota non accetta carte con la regola di costruzione.",
+          "Risposta «No»: un pacchetto esaurito accetta qualsiasi carta."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La posizione di basi e pacchetti sul tavolo è scelta liberamente, perché la pagina non la precisa.",
+    "Sconfitta: la pagina non la definisce; si assume nessuna mossa possibile."
+  ]
+}

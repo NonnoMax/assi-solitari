@@ -1,0 +1,161 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Thieves_wiz",
+    "titolo": "Thieves",
+    "fonte": "https://pysolfc.sourceforge.io/doc/rules/thieves.html",
+    "descrizione": "1. Tipo mazzo\n- Carte: 54, un mazzo con 2 jolly.\n- Ordine dei valori: dall'Asso (basso) al Re, senza passaggio fra Re e Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne da 5 carte (35 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 18 carte coperte.\n- Altre zone: scarti, aperti con una carta scoperta.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: solo dalle colonne agli scarti: la carta deve valere uno in più o uno in meno della cima degli scarti, di qualsiasi seme.\n- Gruppi di carte: no, una carta alla volta.\n- Posti vuoti: le colonne vuote non si riempiono.\n- Uso del tallone: si gira una carta sugli scarti, solo se nessuna carta delle colonne si può giocare.\n- Giri del tallone: uno solo.\n- Regole particolari: il jolly va su ogni carta e ogni carta va sul jolly.\n\n4. Condizione di vittoria\n- Vittoria: le 7 colonne sono vuote.\n- Sconfitta: tallone finito e nessuna carta giocabile.\n- Risultato: carte rimaste nelle colonne (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si pesca solo quando nessuna carta delle colonne si può giocare.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false,
+    "jolly": 2
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0,
+        "y": 0,
+        "larghezza": 1,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0,
+        "y": 0.75,
+        "larghezza": 0.1,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.75,
+        "larghezza": 0.1,
+        "altezza": 0.25
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 5,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "scarti",
+      "schema": "n_carte",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 18,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "gioca_su_scarti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "cima(zona)",
+      "a_zona": "scarti",
+      "condizione": "adiacente_rango",
+      "operatore": "o",
+      "condizione2": "jolly",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "scarti",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "colonne"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "carte_in(colonne)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Si pesca dal tallone solo quando nessuna carta delle colonne si può giocare, come nel Golf."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Si pesca dal tallone solo quando nessuna carta delle colonne si può giocare, come nel Golf.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si pesca dal tallone solo quando nessuna carta delle colonne si può giocare, come nel Golf.",
+          "Risposta «No»: si può pescare in qualsiasi momento."
+        ]
+      ]
+    }
+  ]
+}

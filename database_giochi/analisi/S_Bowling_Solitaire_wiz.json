@@ -1,0 +1,216 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Bowling_Solitaire_wiz",
+    "titolo": "Bowling Solitaire (Sid Sackson)",
+    "fonte": "https://en.wikipedia.org/wiki/Bowling_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 20, dall'Asso al 10 di due semi.\n- Ordine dei valori: l'Asso vale 1, le altre carte il loro numero; nel programma Fante, Donna e Re valgono 8, 9 e 10.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 10 birilli da una carta, in un triangolo di file da 4, 3, 2 e 1.\n- Carte coperte: le carte delle palle, tranne la prima di ogni mazzetto.\n- Tallone: non applicabile.\n- Altre zone: tre mazzetti di palle, da 5, 3 e 2 carte; birilli abbattuti, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutti i birilli e la cima dei mazzetti di palle.\n- Eliminazioni: una palla con un birillo dello stesso valore, oppure con due o tre birilli vicini, se l'ultima cifra della loro somma è il valore della palla (0 per il 10).\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: la prima palla in assoluto non può colpire la fila da 4; quando non si abbatte più niente si scarta una volta la cima di tutti i mazzetti e si gioca la seconda palla.\n\n4. Condizione di vittoria\n- Vittoria: i 10 birilli sono tutti abbattuti.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: birilli rimasti in piedi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: la partita in dieci riprese con il punteggio del bowling: se ne gioca una sola.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40",
+    "semi": "cq",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "birilli",
+      "tipo": "griglia",
+      "etichetta": "Birilli",
+      "pile": 10,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.7,
+        "altezza": 0.6
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 3
+      },
+      "disposizione": "triangolo"
+    },
+    {
+      "nome": "palla5",
+      "tipo": "pila",
+      "etichetta": "Palle (5)",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.72,
+        "larghezza": 0.12,
+        "altezza": 0.24
+      }
+    },
+    {
+      "nome": "palla3",
+      "tipo": "pila",
+      "etichetta": "Palle (3)",
+      "posizione": {
+        "x": 0.44,
+        "y": 0.72,
+        "larghezza": 0.12,
+        "altezza": 0.24
+      }
+    },
+    {
+      "nome": "palla2",
+      "tipo": "pila",
+      "etichetta": "Palle (2)",
+      "posizione": {
+        "x": 0.68,
+        "y": 0.72,
+        "larghezza": 0.12,
+        "altezza": 0.24
+      }
+    },
+    {
+      "nome": "abbattuti",
+      "tipo": "scarti",
+      "etichetta": "Abbattuti"
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "birilli",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "palla5",
+      "schema": "n_carte",
+      "carte": 5,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "palla3",
+      "schema": "n_carte",
+      "carte": 3,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "palla2",
+      "schema": "n_carte",
+      "carte": 2,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "abbatti_1",
+      "da": "coppia(zona)",
+      "da_zona": "birilli,palla5,palla3,palla2",
+      "a": "fuori_gioco",
+      "a_zona": "abbattuti",
+      "condizione": "sempre",
+      "parametro": "| di:2, birilli:birilli, primo_tiro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "abbatti_2",
+      "da": "terna(zona)",
+      "da_zona": "birilli,palla5,palla3,palla2",
+      "a": "fuori_gioco",
+      "a_zona": "abbattuti",
+      "condizione": "sempre",
+      "parametro": "| di:3, birilli:birilli, primo_tiro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "abbatti_3",
+      "da": "gruppo(zona)",
+      "da_zona": "birilli,palla5,palla3,palla2",
+      "a": "fuori_gioco",
+      "a_zona": "abbattuti",
+      "condizione": "sempre",
+      "parametro": "| di:4, birilli:birilli, primo_tiro",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "seconda_palla_3",
+      "da": "gruppo(zona)",
+      "da_zona": "palla5,palla3,palla2",
+      "a": "fuori_gioco",
+      "a_zona": "abbattuti",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "| di:3, tutte_le_pile, volte:1, mai:seconda_palla_2+seconda_palla_1",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "seconda_palla_2",
+      "da": "gruppo(zona)",
+      "da_zona": "palla5,palla3,palla2",
+      "a": "fuori_gioco",
+      "a_zona": "abbattuti",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "| di:2, tutte_le_pile, volte:1, mai:seconda_palla_3+seconda_palla_1",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "seconda_palla_1",
+      "da": "gruppo(zona)",
+      "da_zona": "palla5,palla3,palla2",
+      "a": "fuori_gioco",
+      "a_zona": "abbattuti",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "| di:1, tutte_le_pile, volte:1, mai:seconda_palla_3+seconda_palla_2",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "birilli"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Strike o spare",
+    "asse_x": "Birilli rimasti",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(birilli)"
+  },
+  "assunzioni": [
+    "La pagina descrive due giochi diversi con lo stesso nome: si è analizzato quello di Sid Sackson (1969). Quello di Sierra Online (1988), in cui si riempiono dieci posti in ordine di valore, non è analizzato.",
+    "Il mazzo da Asso a 10 è reso con il mazzo da 40 carte in due semi: J vale 8, Q vale 9 e K vale 10.",
+    "Per il 10 come carta palla si intende che la somma dei birilli deve finire con 0: la pagina parla solo dell'ultima cifra della somma.",
+    "La carta palla usata esce dal gioco e scopre la successiva del suo mazzetto.",
+    "L'ultima fila è quella da 4 birilli, la più lontana dal giocatore.",
+    "Si simula un solo frame.",
+    "Approssimazione della mossa: si eliminano due carte libere dello stesso valore tra birilli e palle. Così il gioco permette anche di accoppiare due birilli o due palle, cosa vietata dalle regole vere.",
+    "Si gioca un solo frame: la vittoria è abbattere tutti i birilli, con una o due palle."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "Il mazzo da Asso a 10 è reso con il mazzo da 40 carte in due semi: J vale 8, Q vale 9 e K vale 10.",
+    "L'ultima fila è quella da 4 birilli, la più lontana dal giocatore.",
+    "La carta palla usata esce dal gioco e scopre la successiva del suo mazzetto.",
+    "La pagina descrive due giochi diversi con lo stesso nome: si è analizzato quello di Sid Sackson (1969). Quello di Sierra Online (1988), in cui si riempiono dieci posti in ordine di valore, non è analizzato.",
+    "Si gioca un solo frame: la vittoria è abbattere tutti i birilli, con una o due palle.",
+    "Si simula un solo frame."
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Otto_wiz",
+    "titolo": "Otto (versione del wizard)",
+    "fonte": "giochi/D_Otto.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40 o 52, un mazzo.\n- Ordine dei valori: l'Asso vale 1, le altre carte numerali il loro numero; J, Q e K non hanno un numero.\n- Opzioni: Tipo mazzo (40 carte).\n\n2. Preparazione del tavolo\n- Tavolo: 8 posti con una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 32 carte coperte con 40 carte, 44 con 52.\n- Altre zone: posto per la carta pescata, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle sul tavolo e la carta pescata.\n- Eliminazioni: J, Q e K dello stesso seme; due carte numerali che insieme fanno 8 con 40 carte, 11 con 52.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si riempiono subito dal tallone, dopo ogni eliminazione.\n- Uso del tallone: se sul tavolo non c'è niente da eliminare si pesca una carta, che deve combinarsi con quelle del tavolo.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tavolo e tallone sono vuoti.\n- Sconfitta: la carta pescata non si combina, oppure il tallone è finito e sul tavolo non c'è niente da eliminare.\n- Risultato: carte non eliminate (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: si eliminano prima le figure, poi le coppie.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40|52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "griglia",
+      "etichetta": "Tavolo",
+      "pile": 8,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.2,
+        "larghezza": 0.6,
+        "altezza": 0.55
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "pescata",
+      "tipo": "pila",
+      "etichetta": "Carta pescata",
+      "posizione": {
+        "x": 0.86,
+        "y": 0.3,
+        "larghezza": 0.12,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "eliminate",
+      "tipo": "contatore",
+      "etichetta": "Eliminate",
+      "conta": "carte_uscite",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 44,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tris_figure",
+      "da": "terna(zona)",
+      "da_zona": "tavolo,pescata",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "valori_elenco",
+      "operatore": "e",
+      "condizione2": "stesso_seme",
+      "parametro": "J,Q,K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia_somma",
+      "da": "coppia(zona)",
+      "da_zona": "tavolo,pescata",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "somma_target",
+      "parametro": "8|11",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "zona_vuota",
+      "effetto": "automatica"
+    },
+    {
+      "nome": "pesca",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "pescata",
+      "condizione": "zona_vuota",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Mazzo a scelta come nell'originale (predefinito 40 carte): la somma delle coppie è 8 con 40 carte e 11 con 52 (parametro «8|11»).",
+    "Mossa obbligata: i posti vuoti del tavolo si riempiono da soli dal tallone quando non ci sono più combinazioni (effetto «automatica»). Nella partita a mano le altre mosse si possono fare in qualsiasi ordine purché non cambino l'esito del gioco deterministico."
+  ],
+  "regole_non_esprimibili": []
+}

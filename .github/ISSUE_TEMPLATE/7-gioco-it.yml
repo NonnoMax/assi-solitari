@@ -1,0 +1,47 @@
+name: Gioco nuovo (italiano)
+description: Proponi un solitario che non c'è, con il file salvato dal wizard.
+title: '[Gioco] '
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: 'La segnalazione è pubblica: non scrivere dati personali. Per scrivere in privato: **Aiuto → Scrivi all''autore…**
+      nel programma.'
+- type: input
+  id: gioco
+  attributes:
+    label: Nome del solitario
+  validations:
+    required: true
+- type: input
+  id: fonte
+  attributes:
+    label: Fonte delle regole
+    description: Un collegamento, o titolo e pagina di un libro.
+  validations:
+    required: true
+- type: textarea
+  id: file
+  attributes:
+    label: File dell'analisi del gioco
+    description: Trascina qui il file .json salvato con Esempi → Esporta analisi gioco… (Scarica nella pagina web).
+      I file Python non si accettano.
+  validations:
+    required: false
+- type: textarea
+  id: mancanti
+  attributes:
+    label: Regole che il wizard non sa esprimere
+    description: Lascia vuoto se non ce ne sono.
+  validations:
+    required: false
+- type: checkboxes
+  id: ok
+  attributes:
+    label: Prima di inviare
+    options:
+    - label: La descrizione è scritta con parole mie, non copiata da libri o siti.
+      required: true
+    - label: Se il gioco viene accettato, si può pubblicare con il programma con la licenza GPL v3.
+      required: true

@@ -1,0 +1,110 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Poker_wiz",
+    "titolo": "Poker (Dossena)",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: quello del poker.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 25 posti in quadrato 5×5, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 27 carte, che non si usano.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: nessuna: conta solo la distribuzione.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: si valutano come mani di poker le 5 righe, le 5 colonne e le 2 diagonali; scala reale massima 100 punti, scala reale 75, poker 50, full 25, colore 20, scala 15, tris 10, doppia coppia 5, coppia 2.\n\n4. Condizione di vittoria\n- Vittoria: le 12 mani danno almeno 200 punti.\n- Sconfitta: i punti sono meno di 200.\n- Risultato: punti che mancano a 200 (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si usa il punteggio americano; la soglia di 200 punti è scelta dal programma.\n- Regole non applicate: il punteggio all'inglese e il confronto dei punti fra più giocatori.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Griglia 5×5",
+      "pile": 25,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.1,
+        "y": 0.0,
+        "larghezza": 0.8,
+        "altezza": 0.8
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 5
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "pila_coperta",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.85,
+        "larghezza": 0.1,
+        "altezza": 0.15
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "griglia",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "scarti",
+      "schema": "resto",
+      "carte": 27,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "risultato": "punti_poker(griglia:200d)",
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Obiettivo raggiunto",
+    "asse_x": "Punti mancanti",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina prevede 5 colonne da 5 carte e combinazioni lasciate al caso: si intende che le 25 carte vengano distribuite nell'ordine del mazzo, senza scelta del posto (a differenza di Poker Squares). Il gioco è quindi deterministico (D_) e senza mosse.",
+    "Le carte rimanenti vanno in una pila di scarti fuori dal gioco, non contata tra le carte del tavolo.",
+    "La pagina dà due tabelle di punteggio (inglese e americana) senza sceglierne una: si assume l'americana. La soglia 200 di punti_poker è presa dal gioco esistente Poker Squares, perché la pagina non indica una soglia di vittoria.",
+    "La pagina non dice se «scala reale massima» (con Asso alto) e «scala reale» abbiano valori diversi nel punteggio all'inglese (30 e 30) e in quello all'americana (100 e 75); si assume la tabella così com'è."
+  ],
+  "regole_non_esprimibili": [
+    "La scelta tra punteggio all'inglese e all'americana: il formato usa una sola tabella.",
+    "Il confronto dei punti tra più giocatori o più mazzi, citato nelle osservazioni, non è simulato."
+  ],
+  "note": [
+    "La pagina non dice se «scala reale massima» (con Asso alto) e «scala reale» abbiano valori diversi nel punteggio all'inglese (30 e 30) e in quello all'americana (100 e 75); si assume la tabella così com'è.",
+    "La pagina prevede 5 colonne da 5 carte e combinazioni lasciate al caso: si intende che le 25 carte vengano distribuite nell'ordine del mazzo, senza scelta del posto (a differenza di Poker Squares). Il gioco è quindi deterministico (D_) e senza mosse.",
+    "Le carte rimanenti vanno in una pila di scarti fuori dal gioco, non contata tra le carte del tavolo."
+  ]
+}

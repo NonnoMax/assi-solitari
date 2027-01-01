@@ -1,0 +1,235 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Little_Spider_wiz",
+    "titolo": "Little Spider",
+    "fonte": "https://en.wikipedia.org/wiki/Little_Spider",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 mazzetti da una carta (8 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 44 carte coperte.\n- Altre zone: 4 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni mazzetto.\n- Eliminazioni: non applicabile.\n- Basi: cuori e quadri dall'Asso al Re, fiori e picche dal Re all'Asso, una per seme; le carte non tornano indietro.\n- Spostamenti: a tallone finito, sui mazzetti su una carta che vale uno in più o in meno, di qualsiasi seme, con Asso e Re vicini.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si dà una carta scoperta a ogni mazzetto, anche se è vuoto.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: si muove una carta alla volta; sono sempre i semi rossi a partire dall'Asso e i neri dal Re.\n- Regole non applicate: il limite per cui, finché c'è il tallone, le carte della fila bassa vanno solo sulla base che hanno sopra.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dall'Asso",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.37,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi dal Re",
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.37,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "mazzetti",
+      "tipo": "griglia",
+      "etichetta": "Mazzetti",
+      "pile": 8,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.32,
+        "larghezza": 0.6,
+        "altezza": 0.65
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "mazzetti",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 44,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "base_sale",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "| semi:cq",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "base_scende",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "| semi:fp",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tra_mazzetti",
+      "da": "ogni_pila(zona)",
+      "da_zona": "mazzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "adiacente_rango_circolare",
+      "parametro": "| vuote:tallone",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "mazzetti",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina non dice quale colore dà gli Assi e quale i Re: si intende che lo decida il gioco, in base alle carte che il giocatore porta per prime sulle basi.",
+    "Con 44 carte nel tallone l'ultima distribuzione è di 4 carte, sui primi 4 mazzetti; la pagina parla solo di distribuzioni da 8.",
+    "Nella seconda fase si sposta una carta alla volta e i mazzetti vuoti non si riempiono (la pagina non lo dice).",
+    "Nella seconda fase anche le carte della fila bassa possono andare su qualsiasi base.",
+    "Le carte sulle basi non tornano sui mazzetti.",
+    "Approssimazione: ci sono due gruppi di basi (dall'Asso e dal Re) che accettano qualsiasi seme, e le due file sono un'unica griglia di 8 mazzetti.",
+    "Sconfitta: tallone finito e nessuna mossa utile.",
+    "Le due basi che salgono sono cuori e quadri, le due che scendono fiori e picche. Nella prima fase ogni carta può andare su qualsiasi base, anche della fila bassa."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Nella seconda fase si sposta una carta alla volta e i mazzetti vuoti non si riempiono (la pagina non lo dice).",
+      "modifiche": [
+        [
+          "m",
+          "tra_mazzetti",
+          {
+            "da": "sequenza(zona)"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Nella seconda fase si sposta una carta alla volta e i mazzetti vuoti non si riempiono (la pagina non lo dice).",
+          "Risposta «No»: si spostano anche intere sequenze ordinate."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte sulle basi non tornano sui mazzetti.",
+      "modifiche": [
+        [
+          "cp",
+          "tra_mazzetti",
+          "riporta_basi_su",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_su",
+            "effetto": "nessuno"
+          }
+        ],
+        [
+          "cp",
+          "riporta_basi_su",
+          "riporta_basi_giu",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi_giu",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte sulle basi non tornano sui mazzetti.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: tallone finito e nessuna mossa utile."
+  ]
+}

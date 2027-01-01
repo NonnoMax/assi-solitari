@@ -1,0 +1,184 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Agnes_wiz",
+    "titolo": "Agnes (Agnes Sorel)",
+    "fonte": "https://en.wikipedia.org/wiki/Agnes_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne, da 1 a 7 carte (28 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 23 carte coperte.\n- Altre zone: 4 basi, la prima con una carta che dà il valore di partenza a tutte.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dalla carta di partenza in salita; dopo il Re viene l'Asso; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa, su una carta dello stesso colore, con il Re sull'Asso.\n- Gruppi di carte: solo la sequenza intera dello stesso seme che sta in fondo alla colonna.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza.\n- Uso del tallone: si dà una carta scoperta a ogni colonna, anche se è vuota: tre distribuzioni da 7 carte, e le ultime 2 alle prime due colonne.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: una colonna vuota può restare vuota; si distribuisce quando si vuole.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.42,
+        "y": 0.0,
+        "larghezza": 0.58,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.26,
+        "larghezza": 1.0,
+        "altezza": 0.74
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "scala",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi",
+      "schema": "prima_carta",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 23,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "sale_dalla_base",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "effetto": "nessuno",
+      "condizione": "costruzione",
+      "parametro": "scende,stesso_colore,giro,blocco:stesso_seme",
+      "operatore": "o",
+      "condizione2": "zona_vuota"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "L'articolo descrive due varianti: è stata analizzata la classica Agnes Sorel (regole di Dalton, 1909). La Agnes Bernauer ha colori alterni, una riserva di 7 pile e un vincolo sulle colonne vuote.",
+    "La costruzione «stesso colore» è approssimata con «stesso seme» (scende_stesso_seme): tutte le mosse generate sono lecite, ma mancano quelle tra i due semi dello stesso colore, quindi le vittorie risultano sottostimate.",
+    "Anche sulle colonne la sequenza è circolare (il Re va su un Asso dello stesso colore): l'articolo cita il giro dall'Asso esplicitamente solo per le basi.",
+    "Di una sequenza dello stesso seme si può spostare anche solo una parte, come nel testo principale; secondo la nota su Parlett va spostata per intero.",
+    "Una colonna vuota accetta qualsiasi carta libera o sequenza dello stesso seme, e può restare vuota (regola di Dalton; per Parlett i vuoti si riempiono solo con la distribuzione).",
+    "Le ultime 2 carte vanno sulle prime due colonne (interpretazione di Parlett; Dalton dice solo che si possono guardare).",
+    "Le colonne sono disposte in ordine speculare, da 1 a 7 carte anziché da 7 a 1: di conseguenza le ultime 2 carte finiscono sulle due colonne che all'inizio erano le più corte, e non sulle più lunghe.",
+    "La facoltà di guardare le ultime 2 carte prima della terza distribuzione non cambia le mosse e non è simulata."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Una colonna vuota accetta qualsiasi carta libera o sequenza dello stesso seme, e può restare vuota (regola di Dalton; per Parlett i vuoti si riempiono solo con la distribuzione).",
+      "modifiche": [
+        [
+          "m",
+          "sequenza",
+          {
+            "condizione2": "re_su_vuota"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota accetta qualsiasi carta libera o sequenza dello stesso seme, e può restare vuota (regola di Dalton; per Parlett i vuoti si riempiono solo con la distribuzione).",
+          "Risposta «No»: su un posto vuoto va solo un Re."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "L'articolo descrive due varianti: è stata analizzata la classica Agnes Sorel (regole di Dalton, 1909). La Agnes Bernauer ha colori alterni, una riserva di 7 pile e un vincolo sulle colonne vuote.",
+    "La facoltà di guardare le ultime 2 carte prima della terza distribuzione non cambia le mosse e non è simulata."
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Cavadenti_wiz",
+    "titolo": "Cavadenti (versione wizard)",
+    "fonte": "giochi/S_Cavadenti.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Ridistribuzioni (9).\n\n2. Preparazione del tavolo\n- Tavolo: 8 colonne da 6 carte (48 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi con gli Assi; scarti, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: due carte libere dello stesso valore, che vanno negli scarti; non più dopo l'ultima ridistribuzione.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono fino alla ridistribuzione.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono più mosse, le carte delle colonne e gli scarti si mescolano e si ridistribuiscono a giro, fino a «Ridistribuzioni» volte.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: gli scarti non sono fuori dal gioco: tornano con la ridistribuzione.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ridistribuzioni",
+      "tipo": "intero",
+      "default": 9,
+      "min": 2,
+      "max": 9
+    }
+  ],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.5,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.85,
+        "altezza": 0.7
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "pila",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.88,
+        "y": 0.3,
+        "larghezza": 0.1,
+        "altezza": 0.25
+      }
+    }
+  ],
+  "pulsanti": [
+    {
+      "azione": "ridistribuisci",
+      "etichetta": "Ridistribuisci",
+      "posizione": {
+        "x": 0.52,
+        "y": 0.079,
+        "larghezza": 0.155,
+        "altezza": 0.039
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 6,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "a_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "coppia",
+      "da": "coppia(zona)",
+      "da_zona": "colonne",
+      "a": "cima(zona)",
+      "a_zona": "scarti",
+      "condizione": "stesso_valore",
+      "parametro": "| restano_giri:ridistribuisci",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ridistribuisci",
+      "da": "tutta(zona)",
+      "da_zona": "colonne,scarti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "ridistribuisci"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100,
+    "lookahead_min_max": [
+      1,
+      4
+    ]
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le carte scartate restano nella pila degli scarti, non escono dal gioco: tornano in gioco con la ridistribuzione, come nell'originale.",
+    "La ridistribuzione mescola con un generatore casuale che dipende dal mazzo, come l'originale; il look-ahead non la esplora (è casuale).",
+    "La scelta tra le coppie la fa il look-ahead generico del wizard: le percentuali di vittoria possono differire dall'originale."
+  ],
+  "regole_non_esprimibili": []
+}

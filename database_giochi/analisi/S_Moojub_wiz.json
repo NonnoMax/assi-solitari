@@ -1,0 +1,197 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Moojub_wiz",
+    "titolo": "Moojub",
+    "fonte": "https://en.wikipedia.org/wiki/Moojub",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 4 pile di riserva da una carta (4 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 100 carte coperte.\n- Altre zone: 8 basi, vuote.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila di riserva.\n- Eliminazioni: non applicabile.\n- Basi: 8 in due colonne da 4, in salita per seme fino a 13 carte, con l'Asso dopo il Re; le carte non tornano indietro.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: ricevono carte solo dal tallone.\n- Uso del tallone: quando non ci sono altre mosse si dà una carta scoperta a ogni pila di riserva.\n- Giri del tallone: uno solo.\n- Regole particolari: la prima colonna di basi si apre con la carta più bassa disponibile di ogni seme; la seconda quando la prima ha i 4 semi, nello stesso ordine di semi; una carta che può andare su una base ci va subito.\n\n4. Condizione di vittoria\n- Vittoria: tallone e riserva sono vuoti.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nel tallone e nella riserva (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: aprire una nuova base non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "colonne",
+      "etichetta": "Riserva",
+      "pile": 4,
+      "posizione": {
+        "x": 0.18,
+        "y": 0.0,
+        "larghezza": 0.45,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 8,
+      "posizione": {
+        "x": 0.7,
+        "y": 0.0,
+        "larghezza": 0.3,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 2,
+        "righe": 4
+      },
+      "sistemate": true
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 100,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "obbligatoria",
+      "condizione": "costruzione",
+      "parametro": "sale,stesso_seme,giro,massimo:13"
+    },
+    {
+      "nome": "nuova_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "effetto": "nessuno",
+      "condizione": "apre_colonna_basi",
+      "parametro": "4"
+    },
+    {
+      "nome": "distribuisci",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riserva",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(tallone,riserva)"
+  },
+  "assunzioni": [
+    "Si usano due mazzi (104 carte): il testo dice «one deck», ma la scheda e la categoria indicano un doppio mazzo, e con 52 carte non potrebbe esistere una seconda colonna di basi.",
+    "Le basi sono 8, due colonne da 4: ogni base contiene 13 carte di un seme.",
+    "Le carte per formare le basi si prendono solo dalle cime della riserva, man mano che si rendono disponibili; la pagina non dice se la prima colonna vada scelta tra le sole 4 carte iniziali.",
+    "Si distribuisce solo quando non ci sono altre mosse.",
+    "Le carte non si spostano tra le pile di riserva né dalle basi, e una pila di riserva vuota si riempie solo con la distribuzione successiva.",
+    "Aprire una nuova base è facoltativo: la pagina dice che il giocatore «può» farlo.",
+    "Vittoria: tallone e riserva vuoti."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Aprire una nuova base è facoltativo: la pagina dice che il giocatore «può» farlo.",
+      "modifiche": [
+        [
+          "q",
+          "nuova_base",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Aprire una nuova base è facoltativo: la pagina dice che il giocatore «può» farlo.",
+          "Risposta «No»: aprire una nuova base è obbligatorio."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte non si spostano tra le pile di riserva né dalle basi, e una pila di riserva vuota si riempie solo con la distribuzione successiva.",
+      "modifiche": [
+        [
+          "cp",
+          "distribuisci",
+          "distribuisci_riporta_basi",
+          {
+            "da": "ogni_pila(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno",
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non si spostano tra le pile di riserva né dalle basi, e una pila di riserva vuota si riempie solo con la distribuzione successiva.",
+          "Risposta «No»: le carte delle basi possono tornare sul tavolo."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Le basi sono 8, due colonne da 4: ogni base contiene 13 carte di un seme.",
+    "Si usano due mazzi (104 carte): il testo dice «one deck», ma la scheda e la categoria indicano un doppio mazzo, e con 52 carte non potrebbe esistere una seconda colonna di basi.",
+    "Vittoria: tallone e riserva vuoti."
+  ]
+}

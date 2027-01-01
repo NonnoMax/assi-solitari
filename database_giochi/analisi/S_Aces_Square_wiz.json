@@ -1,0 +1,172 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Aces_Square_wiz",
+    "titolo": "Aces Square",
+    "fonte": "https://en.wikipedia.org/wiki/Monte_Carlo_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: contano solo i semi.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 25 posti in quadrato 5×5, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 27 carte coperte.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: tutte quelle del quadrato.\n- Eliminazioni: due carte dello stesso seme nella stessa riga o colonna, anche lontane; gli Assi non si eliminano mai.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: le carte rimaste scorrono verso i primi posti e quelli in fondo si riempiono dal tallone.\n- Uso del tallone: serve solo a riempire i posti rimasti in fondo.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: restano solo i quattro Assi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste oltre ai quattro Assi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: è il giocatore a decidere quando far scorrere le carte, anche dopo più eliminazioni.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.02,
+        "y": 0.02,
+        "larghezza": 0.12,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "griglia",
+      "tipo": "griglia",
+      "etichetta": "Griglia",
+      "pile": 25,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.02,
+        "larghezza": 0.6,
+        "altezza": 0.96
+      },
+      "forma": {
+        "colonne": 5,
+        "righe": 5
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.84,
+        "y": 0.02,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "griglia",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 27,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "coppia_seme",
+      "da": "coppia(zona)",
+      "da_zona": "griglia",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "stesso_seme_senza_assi",
+      "operatore": "e",
+      "condizione2": "stessa_riga_o_colonna",
+      "parametro": "colonne:5",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "compatta",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "griglia",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "compatta"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "4"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste oltre i 4 Assi",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_rimaste - 4"
+  },
+  "assunzioni": [
+    "Griglia 5×5 con 25 carte: l'articolo dice «the same layout» parlando delle varianti, cioè quella del Monte Carlo principale (la versione 5×4 è citata come meno comune).",
+    "Compattamento e rifornimento dal tallone come nel gioco principale: la descrizione della variante non li ripete.",
+    "Si vince quando restano solo i 4 Assi, come suggerisce il nome del gioco: l'articolo non lo precisa. Per questo gli Assi non si eliminano.",
+    "Il compattamento è una mossa a scelta del giocatore: si possono eliminare una, alcune o tutte le coppie prima di compattare e distribuire."
+  ],
+  "regole_non_esprimibili": [],
+  "pulsanti": [
+    {
+      "azione": "compatta",
+      "etichetta": "Compatta",
+      "posizione": {
+        "x": 0.01,
+        "y": 0.28,
+        "larghezza": 0.15,
+        "altezza": 0.09
+      }
+    }
+  ],
+  "alternative": [
+    {
+      "assunzione": "Il compattamento è una mossa a scelta del giocatore: si possono eliminare una, alcune o tutte le coppie prima di compattare e distribuire.",
+      "modifiche": [
+        [
+          "q",
+          "compatta",
+          "ripiego"
+        ]
+      ],
+      "frasi": [
+        [
+          "Il compattamento è una mossa a scelta del giocatore: si possono eliminare una, alcune o tutte le coppie prima di compattare e distribuire.",
+          "Risposta «No»: si compatta solo quando non ci sono coppie da eliminare."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Compattamento e rifornimento dal tallone come nel gioco principale: la descrizione della variante non li ripete.",
+    "Griglia 5×5 con 25 carte: l'articolo dice «the same layout» parlando delle varianti, cioè quella del Monte Carlo principale (la versione 5×4 è citata come meno comune)."
+  ]
+}

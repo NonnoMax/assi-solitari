@@ -1,0 +1,215 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Strategy_wiz",
+    "titolo": "Strategy (variante di Sir Tommy)",
+    "fonte": "https://en.wikipedia.org/wiki/Sir_Tommy",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 8 pile di gioco, vuote.\n- Carte coperte: tutto il mazzo.\n- Tallone: tutto il mazzo.\n- Altre zone: posto per la carta girata e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata e la cima di ogni pila di gioco.\n- Eliminazioni: non applicabile.\n- Basi: 4 dall'Asso al Re, di qualsiasi seme; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a una pila di gioco qualsiasi; le pile di gioco danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: in una pila di gioco vuota va la carta girata.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: non applicabile.\n- Regole particolari: se la carta girata può andare su una base, ci va subito.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: i semi non contano, quindi il programma usa solo carte di cuori.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "c",
+    "copie": 4,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "mano",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.13,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi",
+      "pile": 4,
+      "posizione": {
+        "x": 0.5,
+        "y": 0.0,
+        "larghezza": 0.5,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      },
+      "sistemate": true
+    },
+    {
+      "nome": "pozzetti",
+      "tipo": "colonne",
+      "etichetta": "Pile di gioco",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 52,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "mano_base",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "pila_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pozzetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "posa",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pozzetti",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "mano",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "risultato": "carte_in(tallone,mano,pozzetti)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive Strategy solo come variante di Sir Tommy con otto pile di gioco: tutte le altre regole sono quelle di Sir Tommy riportate nella stessa pagina.",
+    "La pagina attribuisce otto pile anche a Sir Tommy (che nella versione classica ne ha quattro): per Strategy si usano comunque otto pile.",
+    "Per quanto ricordo, senza averlo verificato, la versione di Morehead e Mott-Smith potrebbe togliere gli Assi all'inizio, costruire le basi per seme e permettere di giocare sulle basi solo dopo aver distribuito tutto il mazzo. La pagina non lo dice, quindi queste regole non sono applicate: conviene controllare la fonte originale.",
+    "Una carta girata che può andare su una base ci va obbligatoriamente: la pagina dice che sulle pile va la carta che non si può ancora mettere su una base.",
+    "Dalle pile di gioco il passaggio alle basi è facoltativo.",
+    "Il tallone si usa una volta sola: la pagina non prevede di rimettere in gioco le pile.",
+    "La carta girata sta in un posto apposito finché non viene collocata, così la si vede prima di scegliere la pila.",
+    "I semi non contano, quindi il mazzo è simulato con 4 serie di cuori.",
+    "Look-ahead predefinito 1, per limitare il rischio che la strategia tenga conto di carte del tallone non ancora girate."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Una carta girata che può andare su una base ci va obbligatoriamente: la pagina dice che sulle pile va la carta che non si può ancora mettere su una base.",
+      "modifiche": [
+        [
+          "q",
+          "mano_base",
+          "scelta"
+        ]
+      ],
+      "frasi": [
+        [
+          "Una carta girata che può andare su una base ci va obbligatoriamente: la pagina dice che sulle pile va la carta che non si può ancora mettere su una base.",
+          "Risposta «No»: portare la carta girata sulle basi è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Dalle pile di gioco il passaggio alle basi è facoltativo.",
+      "modifiche": [
+        [
+          "q",
+          "pila_base",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Dalle pile di gioco il passaggio alle basi è facoltativo.",
+          "Risposta «No»: dalle pile di gioco il passaggio alle basi è obbligatorio."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "I semi non contano, quindi il mazzo è simulato con 4 serie di cuori.",
+    "La carta girata sta in un posto apposito finché non viene collocata, così la si vede prima di scegliere la pila.",
+    "La pagina descrive Strategy solo come variante di Sir Tommy con otto pile di gioco: tutte le altre regole sono quelle di Sir Tommy riportate nella stessa pagina.",
+    "Look-ahead predefinito 1, per limitare il rischio che la strategia tenga conto di carte del tallone non ancora girate."
+  ]
+}

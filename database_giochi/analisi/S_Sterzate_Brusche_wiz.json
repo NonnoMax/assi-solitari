@@ -1,0 +1,154 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Sterzate_Brusche_wiz",
+    "titolo": "Sterzate Brusche",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: griglia di 6 righe da 8 carte.\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: 4 basi, una per seme, con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: quelle senza un'altra carta subito sotto, nella stessa colonna.\n- Eliminazioni: non applicabile.\n- Basi: 4, dall'Asso al Re dello stesso seme.\n- Spostamenti: su un'altra carta libera, in discesa dello stesso seme; le carte si impilano nello stesso posto.\n- Gruppi di carte: sequenze in discesa dello stesso seme, dalla più lunga.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: quando non ci sono altre mosse si fa una sterzata: in ogni riga le carte scivolano tutte da un lato, una volta a sinistra e una a destra, senza cambiare riga.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: se la sterzata dal lato che tocca non sposta nulla, si fa dall'altro.\n- Regole non applicate: non applicabile."
+  },
+  "giocatori": 1,
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.5,
+        "altezza": 0.15
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "griglia",
+      "etichetta": "Colonne",
+      "pile": 48,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.2,
+        "larghezza": 1.0,
+        "altezza": 0.8
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 6
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.55,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "assi",
+      "carte": 4,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| sotto_libera:8",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| sotto_libera:8,arrivo_libero:8",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sterzata",
+      "da": "tutta(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "righe:8,alterna",
+      "effetto": "scivola"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Se la sterzata dal lato che tocca non sposta nulla, si fa dall'altro."
+  ],
+  "regole_non_esprimibili": [],
+  "pulsanti": [
+    {
+      "azione": "sterzata",
+      "etichetta": "Sterzata",
+      "posizione": {
+        "x": 0.74,
+        "y": 0.03,
+        "larghezza": 0.24,
+        "altezza": 0.07
+      },
+      "libero": true
+    }
+  ]
+}

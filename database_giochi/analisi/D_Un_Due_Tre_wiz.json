@@ -1,0 +1,125 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Un_Due_Tre_wiz",
+    "titolo": "Un Due Tre",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 40, un mazzo.\n- Ordine dei valori: Asso 1, 2 e 3; le altre carte non contano.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: nessuna carta: si gioca solo con tallone e banco.\n- Carte coperte: nessuna.\n- Tallone: 40 carte coperte.\n- Altre zone: banco, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la carta appena girata.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si girano sul banco tante carte quante ne indica «Carte per pescata», contando a ogni carta «uno», «due», «tre» e poi da capo.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: tutto il mazzo è sul banco.\n- Sconfitta: una carta girata ha il valore detto in quel momento.\n- Risultato: carte rimaste nel tallone (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie; l'Asso corrisponde a «uno».\n- Regole non applicate: l'uso per scegliere numeri da giocare, che non è una regola del solitario.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "40",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "banco",
+      "tipo": "pila",
+      "etichetta": "Banco",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "chiamato",
+      "tipo": "contatore",
+      "etichetta": "Carte messe in banco",
+      "conta": "mosse(gira)",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 40,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "gira",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "banco",
+      "condizione": "sempre",
+      "operatore": "",
+      "condizione2": "",
+      "parametro": "",
+      "effetto": "scarta_in_pozzo"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "sconfitta",
+      "tipo": "coincidenza",
+      "zona": "banco:3"
+    },
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "lookahead_max": 1,
+    "partite": 100
+  },
+  "output": {
+    "risultato": "carte_in(tallone)",
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste nel tallone",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Mazzo da 40 carte (Asso, 2…7, J, Q, K): è il mazzo indicato come base dalla pagina; le altre dimensioni citate (32, 52, 56, due da 52) sono solo per la variante divinatoria e non sono modellate.",
+    "L'Asso corrisponde a «Uno» (la pagina lo dice nell'esempio del Totocalcio).",
+    "La pagina non dice cosa succede se si arriva in fondo al mazzo senza coincidenze: si considera vittoria (come in Carcerato).",
+    "Il risultato è il numero di carte rimaste nel tallone alla fine (0 = vittoria); la variante del lotto, che conta le carte messe in banco, non è modellata.",
+    "Il gioco è presentato come variante di D_Carcerato, con il conteggio ridotto a 3 numeri invece dell'intera serie dei valori."
+  ],
+  "regole_non_esprimibili": [
+    "Uso divinatorio (lotto, Totocalcio): il numero di carte scartate si usa per giocare al lotto con più mazzi e la schedina si compila secondo le uscite di A, 2 e 3. Non è una regola del solitario."
+  ],
+  "note": [
+    "Il gioco è presentato come variante di D_Carcerato, con il conteggio ridotto a 3 numeri invece dell'intera serie dei valori.",
+    "Il risultato è il numero di carte rimaste nel tallone alla fine (0 = vittoria); la variante del lotto, che conta le carte messe in banco, non è modellata.",
+    "L'Asso corrisponde a «Uno» (la pagina lo dice nell'esempio del Totocalcio).",
+    "Mazzo da 40 carte (Asso, 2…7, J, Q, K): è il mazzo indicato come base dalla pagina; le altre dimensioni citate (32, 52, 56, due da 52) sono solo per la variante divinatoria e non sono modellate."
+  ]
+}

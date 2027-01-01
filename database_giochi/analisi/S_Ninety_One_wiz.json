@@ -1,0 +1,89 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Ninety_One_wiz",
+    "titolo": "Ninety-One",
+    "fonte": "https://en.wikipedia.org/wiki/Ninety-One_%28solitaire%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: Asso 1, le altre carte il loro numero; Fante 11, Donna 12, Re 13.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 13 pile da 4 carte (52 in tutto).\n- Carte coperte: nessuna.\n- Tallone: non applicabile.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni pila.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: l'ultima di una pila va su un'altra pila non vuota, senza badare a seme e valore.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le ultime carte delle 13 pile insieme fanno 91.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: differenza fra la somma delle ultime carte e 91 (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "pile",
+      "tipo": "colonne",
+      "etichetta": "Pile",
+      "pile": 13,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.2,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 13,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "pile",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "sposta_carta",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pile",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pile",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa"
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Distanza da 91",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte"
+    ],
+    "risultato": "somma_cime(pile:91)"
+  },
+  "assunzioni": [
+    "Le 4 carte per pila si considerano tutte scoperte oppure sovrapposte in modo che sia visibile e giocabile solo la cima di ciascuna pila.",
+    "Non è specificato se una pila possa essere svuotata completamente; si presume che le pile vuote possano accogliere carte come qualsiasi altra pila."
+  ],
+  "regole_non_esprimibili": []
+}

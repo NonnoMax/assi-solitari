@@ -1,0 +1,169 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Orologio_wiz",
+    "titolo": "Orologio (versione wizard)",
+    "fonte": "giochi/D_Orologio.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: conta solo che i valori siano uguali.\n- Opzioni: Carte per pescata, da 1 a 5 (2); Con rimescolamento (no).\n\n2. Preparazione del tavolo\n- Tavolo: 12 posti in cerchio, una carta ciascuno.\n- Carte coperte: nessuna.\n- Tallone: 40 carte coperte.\n- Altre zone: carte pescate e scarti del giro, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: le due carte pescate.\n- Eliminazioni: una carta dell'orologio dello stesso valore di una carta pescata.\n- Basi: non applicabile.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si pescano due carte: se almeno una elimina una carta dell'orologio escono tutte e due dal gioco, altrimenti vanno negli scarti.\n- Giri del tallone: senza limite: finito il tallone gli scarti tornano tallone nello stesso ordine.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 12 carte dell'orologio sono tutte eliminate.\n- Sconfitta: un giro intero del tallone non elimina niente.\n- Risultato: carte rimaste nell'orologio (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: si elimina la prima carta uguale dell'orologio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "orologio",
+      "tipo": "circolare",
+      "etichetta": "Orologio",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.6,
+        "altezza": 1.0
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.7,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "pescata",
+      "tipo": "pila",
+      "etichetta": "Pescate",
+      "posizione": {
+        "x": 0.7,
+        "y": 0.35,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "pila",
+      "etichetta": "Scarti del giro",
+      "posizione": {
+        "x": 0.7,
+        "y": 0.7,
+        "larghezza": 0.12,
+        "altezza": 0.25
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "orologio",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 28,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "elimina",
+      "da": "ogni_carta(zona)",
+      "da_zona": "pescata",
+      "a": "ogni_pila(zona)",
+      "a_zona": "orologio",
+      "condizione": "stesso_valore",
+      "parametro": "",
+      "effetto": "elimina_coppia"
+    },
+    {
+      "nome": "nessuna_eliminata",
+      "da": "tutta(zona)",
+      "da_zona": "pescata",
+      "a": "cima(zona)",
+      "a_zona": "scarti",
+      "condizione": "pescata_intera",
+      "parametro": "",
+      "effetto": "automatica"
+    },
+    {
+      "nome": "fuori",
+      "da": "tutta(zona)",
+      "da_zona": "pescata",
+      "a": "fuori_gioco",
+      "a_zona": "",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "automatica"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pescata",
+      "condizione": "zona_vuota",
+      "parametro": "2",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "ricicla",
+      "da": "tutta(zona)",
+      "da_zona": "scarti",
+      "a": "cima(zona)",
+      "a_zona": "tallone",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "capovolgi"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "orologio"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_in(orologio)"
+  },
+  "assunzioni": [
+    "Fine per un giro senza eliminazioni: il gioco generato si ferma quando nessuna mossa porta a una posizione nuova; un giro senza eliminazioni riporta tallone e orologio come al giro prima, quindi finisce nello stesso punto dell'originale.",
+    "Le carte pescate escono dal gioco se almeno una delle due ha eliminato una carta (anche quella che non ha eliminato nulla), come nell'originale.",
+    "Mosse obbligate: le carte pescate che non si eliminano vanno da sole negli scarti o fuori dal gioco (effetto «automatica»). Nella partita a mano le altre mosse si possono fare in qualsiasi ordine purché non cambino l'esito del gioco deterministico."
+  ],
+  "regole_non_esprimibili": []
+}

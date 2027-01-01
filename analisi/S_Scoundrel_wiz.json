@@ -1,0 +1,226 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Scoundrel_wiz",
+    "titolo": "Scoundrel (versione wizard)",
+    "fonte": "giochi/S_Scoundrel.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 44, un mazzo da 52 senza figure rosse e senza Assi rossi.\n- Ordine dei valori: dal 2 all'Asso; Fante 11, Donna 12, Re 13, Asso 14.\n- Opzioni: Arma già usata, vale anche contro mostri uguali all'ultimo: sì o no (sì).\n\n2. Preparazione del tavolo\n- Tavolo: la stanza, 4 posti da una carta.\n- Carte coperte: nessuna.\n- Tallone: 40 carte coperte, il sotterraneo.\n- Altre zone: arma e scarti, vuoti; punti vita, 20.\n\n3. Mosse ammesse\n- Carte giocabili: 3 delle 4 carte della stanza, nell'ordine che si vuole; la quarta resta per la stanza dopo.\n- Eliminazioni: le carte nere sono mostri. A mani nude il mostro va agli scarti e si perdono punti vita pari al suo valore; con l'arma va sopra l'arma e si perde solo la differenza (Donna, 12, contro un'arma da 9: 3 punti).\n- Basi: non applicabile.\n- Spostamenti: un quadri è un'arma e va al posto di quella vecchia, che si scarta con i mostri abbattuti; un cuori è una pozione, va agli scarti e ridà punti vita pari al suo valore, fino a 20.\n- Gruppi di carte: no, una carta alla volta.\n- Posti vuoti: giocate 3 carte, si riempiono dal tallone.\n- Uso del tallone: serve solo a riempire la stanza.\n- Giri del tallone: uno solo.\n- Regole particolari: un'arma già usata non vale contro mostri più forti dell'ultimo che ha abbattuto (con l'opzione accesa, dopo la Donna vale fino a 12, dopo un 5 solo fino a 5); in ogni stanza vale una sola pozione, le altre si scartano senza effetto; prima di giocare una stanza si può fuggire, cioè rimettere le 4 carte in fondo al tallone, ma mai due volte di seguito.\n\n4. Condizione di vittoria\n- Vittoria: il tallone e la stanza sono vuoti.\n- Sconfitta: i punti vita arrivano a 0.\n- Risultato: carte rimaste nel tallone e nella stanza, più il mostro che ha vinto (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: fuggendo, le carte vanno in fondo al tallone nell'ordine in cui sono nella stanza; finito il tallone si giocano tutte le carte rimaste e non si può più fuggire.\n- Regole non applicate: non applicabile.",
+    "genere": "avventura",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "senza": "J:cq,Q:cq,K:cq,A:cq",
+    "forza": "A=14",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "pari",
+      "etichetta": "Arma già usata, vale anche contro mostri uguali all'ultimo",
+      "tipo": "booleano",
+      "default": true
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Sotterraneo",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.125,
+        "altezza": 0.168
+      }
+    },
+    {
+      "nome": "stanza",
+      "tipo": "griglia",
+      "etichetta": "Stanza",
+      "pile": 4,
+      "posizione": {
+        "x": 0.205,
+        "y": 0.0,
+        "larghezza": 0.591,
+        "altezza": 0.168
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.875,
+        "y": 0.0,
+        "larghezza": 0.125,
+        "altezza": 0.168
+      }
+    },
+    {
+      "nome": "arma",
+      "tipo": "righe",
+      "etichetta": "Arma",
+      "pile": 1,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.205,
+        "y": 0.236,
+        "larghezza": 0.591,
+        "altezza": 0.168
+      }
+    },
+    {
+      "nome": "vita",
+      "tipo": "contatore",
+      "etichetta": "Punti vita",
+      "conta": "punti(20:20)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.255,
+        "larghezza": 0.125,
+        "altezza": 0.099
+      }
+    }
+  ],
+  "pulsanti": [
+    {
+      "azione": "fuggi",
+      "etichetta": "Fuggi",
+      "posizione": {
+        "x": 0.875,
+        "y": 0.288,
+        "larghezza": 0.125,
+        "altezza": 0.047
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "stanza",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 40,
+      "coperte": "nessuna"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "scopri",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "stanza",
+      "condizione": "sempre",
+      "parametro": "nei_vuoti:3 | unica, azzera:bevi",
+      "effetto": "automatica"
+    },
+    {
+      "nome": "impugna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "stanza",
+      "a": "ogni_pila(zona)",
+      "a_zona": "arma",
+      "condizione": "sempre",
+      "parametro": "| semi:q, azzera:fuggi",
+      "effetto": "sostituisce"
+    },
+    {
+      "nome": "bevi",
+      "da": "ogni_pila(zona)",
+      "da_zona": "stanza",
+      "a": "cima(zona)",
+      "a_zona": "scarti",
+      "condizione": "sempre",
+      "parametro": "| semi:c, punti:vita=+valore, punti_volte:1, azzera:fuggi",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "usa_arma",
+      "da": "ogni_pila(zona)",
+      "da_zona": "stanza",
+      "a": "ogni_pila(zona)",
+      "a_zona": "arma",
+      "condizione": "sempre",
+      "parametro": "| semi:fp, min:1, deboli:scelta, punti:vita=-differenza, azzera:fuggi",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "mani_nude",
+      "da": "ogni_pila(zona)",
+      "da_zona": "stanza",
+      "a": "cima(zona)",
+      "a_zona": "scarti",
+      "condizione": "sempre",
+      "parametro": "| semi:fp, punti:vita=-valore, azzera:fuggi",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "fuggi",
+      "da": "tutta(zona)",
+      "da_zona": "stanza",
+      "a": "sotto(zona)",
+      "a_zona": "tallone",
+      "condizione": "sempre",
+      "parametro": "inverso | buchi:stanza, restano:tallone, volte:1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "punti_a_zero",
+      "zona": "vita"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "lookahead_min_max": [
+      1,
+      6
+    ],
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Fuggendo, le carte vanno in fondo al tallone nell'ordine in cui sono nella stanza.",
+    "Finito il tallone si giocano tutte le carte rimaste e non si può più fuggire."
+  ],
+  "regole_non_esprimibili": []
+}

@@ -1,0 +1,302 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Colorado_wiz",
+    "titolo": "Colorado",
+    "fonte": "https://en.wikipedia.org/wiki/Colorado_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 20 pile di scarto da una carta (20 in tutto), in due file da 10.\n- Carte coperte: nessuna.\n- Tallone: 84 carte coperte.\n- Altre zone: posto per la carta girata e 8 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta girata e l'ultima di ogni pila di scarto.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; le carte non tornano indietro.\n- Spostamenti: la carta girata va in cima a una pila di scarto qualsiasi; le pile di scarto danno carte solo alle basi.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: una pila vuota si riempie subito dal tallone, finché ce n'è.\n- Uso del tallone: si gira una carta alla volta, che va sistemata prima di girare la successiva.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: portare una carta sulle basi non è obbligatorio.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.08,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "mano",
+      "tipo": "pila",
+      "etichetta": "Carta girata",
+      "posizione": {
+        "x": 0.09,
+        "y": 0.0,
+        "larghezza": 0.08,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi_su",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti (da Asso)",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_giu",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti (da Re)",
+      "posizione": {
+        "x": 0.62,
+        "y": 0.0,
+        "larghezza": 0.38,
+        "altezza": 0.18
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "scarti_tavolo",
+      "tipo": "colonne",
+      "etichetta": "Pile di scarto",
+      "pile": 20,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.23,
+        "larghezza": 1.0,
+        "altezza": 0.77
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "scarti_tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 84,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_vuoto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "scarti_tavolo",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "pila_base_su",
+      "da": "ogni_pila(zona)",
+      "da_zona": "scarti_tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pila_base_giu",
+      "da": "ogni_pila(zona)",
+      "da_zona": "scarti_tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "girata_base_su",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_su",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "girata_base_giu",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_giu",
+      "condizione": "scende_stesso_seme",
+      "operatore": "o",
+      "condizione2": "re_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "colloca",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "ogni_pila(zona)",
+      "a_zona": "scarti_tavolo",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gira",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "mano",
+      "condizione": "zona_vuota",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina dice che una pila vuota si riempie con una carta «from the wastepile», ma subito dopo che, finito il tallone, i vuoti non si riempiono più: si intende che il riempimento avviene dal tallone.",
+    "Il riempimento di una pila vuota è immediato e obbligatorio, con la carta in cima al tallone.",
+    "La carta girata va collocata (su una base o su una pila) prima di girarne un'altra.",
+    "Finito il tallone, l'ultima carta girata può andare anche in un posto rimasto vuoto: la pagina dice che i vuoti non si riempiono più, ma il formato non permette di limitare la collocazione alle sole pile non vuote.",
+    "Portare una carta sulle basi non è obbligatorio: il giocatore può scegliere, anche quando una carta può andare sia su una base crescente sia su una decrescente.",
+    "Le carte non si spostano dalle basi né da una base all'altra, e non si spostano tra le pile di scarto (la pagina non lo consente).",
+    "Il tallone si usa una volta sola.",
+    "Le 20 pile sono disposte su due file da 10, come suggerisce la pagina, e le carte di ogni pila sono tutte visibili."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Il riempimento di una pila vuota è immediato e obbligatorio, con la carta in cima al tallone.",
+      "modifiche": [
+        [
+          "m",
+          "riempi_vuoto",
+          {
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il riempimento di una pila vuota è immediato e obbligatorio, con la carta in cima al tallone.",
+          "Risposta «No»: riempire una pila vuota è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Portare una carta sulle basi non è obbligatorio: il giocatore può scegliere, anche quando una carta può andare sia su una base crescente sia su una decrescente.",
+      "modifiche": [
+        [
+          "q",
+          "pila_base_su",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "pila_base_giu",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "girata_base_su",
+          "obbligatoria"
+        ],
+        [
+          "q",
+          "girata_base_giu",
+          "obbligatoria"
+        ]
+      ],
+      "frasi": [
+        [
+          "Portare una carta sulle basi non è obbligatorio: il giocatore può scegliere, anche quando una carta può andare sia su una base crescente sia su una decrescente.",
+          "Risposta «No»: portare una carta sulle basi è obbligatorio."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Le carte non si spostano dalle basi né da una base all'altra, e non si spostano tra le pile di scarto (la pagina non lo consente).",
+      "modifiche": [
+        [
+          "cp",
+          "pila_base_su",
+          "pila_base_su_tra_pile",
+          {
+            "a": "ogni_pila(zona)",
+            "a_zona": "scarti_tavolo",
+            "condizione": "adiacente_rango"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non si spostano dalle basi né da una base all'altra, e non si spostano tra le pile di scarto (la pagina non lo consente).",
+          "Risposta «No»: le carte si spostano tra le pile di scarto in discesa o salita."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "La carta girata va collocata (su una base o su una pila) prima di girarne un'altra.",
+    "Le 20 pile sono disposte su due file da 10, come suggerisce la pagina, e le carte di ogni pila sono tutte visibili."
+  ]
+}

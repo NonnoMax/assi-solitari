@@ -1,0 +1,92 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_The_Clock_wiz",
+    "titolo": "The Clock (Orologio)",
+    "fonte": "https://en.wikipedia.org/wiki/The_Clock_%28patience%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (ore 1) al Fante (ore 11) e alla Donna (ore 12); i Re stanno al centro.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 13 mazzetti da 4 carte (52 in tutto): 12 in cerchio come le ore e uno al centro.\n- Carte coperte: tutte.\n- Tallone: non applicabile.\n- Altre zone: non applicabile.\n\n3. Mosse ammesse\n- Carte giocabili: la carta scoperta.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: la carta scoperta va sotto il mazzetto del suo valore e si gira la cima di quel mazzetto.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: non applicabile.\n- Giri del tallone: non applicabile.\n- Regole particolari: si comincia dal mazzetto al centro.\n\n4. Condizione di vittoria\n- Vittoria: tutte le carte sono scoperte quando esce il quarto Re.\n- Sconfitta: il quarto Re esce mentre ci sono ancora carte coperte.\n- Risultato: carte ancora coperte (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: ogni carta ha un solo posto.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "orologio",
+      "tipo": "circolare",
+      "etichetta": "Orologio (Re al centro)",
+      "pile": 13,
+      "disposizione": "orologio",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 1.0
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "orologio",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "posto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "orologio",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "orologio",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "gira_sotto"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "sconfitta",
+      "tipo": "quarto_re",
+      "zona": "orologio"
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte coperte",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "coperte(orologio)"
+  },
+  "assunzioni": [
+    "La carta scoperta resta in cima al mazzetto da cui è uscita finché non la si sposta: così sul tavolo si vede sempre qual è la carta da giocare.",
+    "Le 13 pile sono una zona sola: le prime 12 sono le ore (la prima è l'una) e l'ultima, i Re, sta al centro.",
+    "La partita finisce appena il quarto Re viene scoperto: si vince se allora non resta nessuna carta coperta, altrimenti si perde.",
+    "Non ci sono scelte: ogni carta scoperta va obbligatoriamente al suo posto, quindi il gioco è deterministico (D_)."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La carta scoperta resta in cima al mazzetto da cui è uscita finché non la si sposta: così sul tavolo si vede sempre qual è la carta da giocare.",
+    "Le 13 pile sono una zona sola: le prime 12 sono le ore (la prima è l'una) e l'ultima, i Re, sta al centro.",
+    "Non ci sono scelte: ogni carta scoperta va obbligatoriamente al suo posto, quindi il gioco è deterministico (D_)."
+  ]
+}

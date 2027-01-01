@@ -1,0 +1,237 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Parallels_wiz",
+    "titolo": "Parallels (British Blockade)",
+    "fonte": "https://en.wikipedia.org/wiki/British_Blockade",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: una fila di 10 carte (10 in tutto), fra la colonna delle basi con gli Assi e quella con i Re.\n- Carte coperte: nessuna.\n- Tallone: 86 carte coperte.\n- Altre zone: 8 basi, 4 con i Re e 4 con gli Assi.\n\n3. Mosse ammesse\n- Carte giocabili: la prima e l'ultima di ogni colonna e la cima delle basi.\n- Eliminazioni: non applicabile.\n- Basi: una per seme dall'Asso al Re e una per seme dal Re all'Asso; la cima può passare sull'altra base dello stesso seme, tranne la carta di partenza.\n- Spostamenti: non applicabile.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: si possono riempire dal tallone quando si vuole; la carta va in fondo alla colonna accorciata.\n- Uso del tallone: quando non ci sono altre mosse si aggiunge una fila di 10 carte scoperte sotto le altre.\n- Giri del tallone: uno solo.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le 104 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: da quando ci sono tre file, le carte in mezzo a una colonna sono bloccate finché non si toglie una delle estreme.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "basi_asso",
+      "tipo": "basi_seme",
+      "etichetta": "Basi crescenti (Assi)",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.22,
+        "larghezza": 0.09,
+        "altezza": 0.78
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "tavolo",
+      "tipo": "colonne",
+      "etichetta": "Tavolo",
+      "pile": 10,
+      "posizione": {
+        "x": 0.11,
+        "y": 0.0,
+        "larghezza": 0.78,
+        "altezza": 1.0
+      },
+      "forma": {
+        "colonne": 10,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "basi_re",
+      "tipo": "basi_seme",
+      "etichetta": "Basi decrescenti (Re)",
+      "posizione": {
+        "x": 0.91,
+        "y": 0.22,
+        "larghezza": 0.09,
+        "altezza": 0.78
+      },
+      "forma": {
+        "colonne": 1,
+        "righe": 4
+      }
+    },
+    {
+      "nome": "rimaste",
+      "tipo": "contatore",
+      "etichetta": "Carte rimaste",
+      "conta": "carte_rimaste",
+      "posizione": {
+        "x": 0.91,
+        "y": 0.0,
+        "larghezza": 0.09,
+        "altezza": 0.12
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi_asso",
+      "schema": "assi",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "basi_re",
+      "schema": "re",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tavolo",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 86,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "tavolo_base_asso",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asso",
+      "condizione": "stesso_seme_sale",
+      "parametro": "| estremi",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tavolo_base_re",
+      "da": "ogni_carta(zona)",
+      "da_zona": "tavolo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "parametro": "| estremi",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi_vuoto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "effetto": "nessuno",
+      "condizione": "sempre",
+      "parametro": "| corta"
+    },
+    {
+      "nome": "inversione_re_asso",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_re",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_asso",
+      "condizione": "stesso_seme_sale",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "inversione_asso_re",
+      "da": "base_del_seme(zona)",
+      "da_zona": "basi_asso",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi_re",
+      "condizione": "scende_stesso_seme",
+      "operatore": "e",
+      "condizione2": "non_carta_di_partenza",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "distribuisci_fila",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "tavolo",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 2,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Di ogni colonna si giocano la carta più in alto e quella più in basso.",
+    "Un posto liberato si riempie quando si vuole, in fondo alla colonna accorciata; la fila nuova si distribuisce solo quando non resta altro da fare, quindi a posti riempiti."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Un posto liberato si riempie quando si vuole, in fondo alla colonna accorciata; la fila nuova si distribuisce solo quando non resta altro da fare, quindi a posti riempiti.",
+      "modifiche": [
+        [
+          "q",
+          "distribuisci_fila",
+          "scelta"
+        ]
+      ],
+      "frasi": [
+        [
+          "Un posto liberato si riempie quando si vuole, in fondo alla colonna accorciata; la fila nuova si distribuisce solo quando non resta altro da fare, quindi a posti riempiti.",
+          "Risposta «No»: la nuova fila si può distribuire in qualsiasi momento."
+        ]
+      ]
+    }
+  ]
+}

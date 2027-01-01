@@ -1,0 +1,310 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Westcliff_wiz",
+    "titolo": "Westcliff (classico)",
+    "fonte": "https://en.wikipedia.org/wiki/Westcliff_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: Carte per pescata, da 1 a 5 (1).\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne da 3 carte (21 in tutto).\n- Carte coperte: tutte tranne l'ultima di ogni colonna.\n- Tallone: 31 carte coperte.\n- Altre zone: pozzo e 4 basi, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: una per seme, dall'Asso al Re; le carte non tornano indietro.\n- Spostamenti: sulle colonne in discesa a colori alterni.\n- Gruppi di carte: sequenze ordinate, intere o in parte, da una colonna all'altra.\n- Posti vuoti: in una colonna vuota va qualsiasi carta o sequenza.\n- Uso del tallone: si girano sul pozzo tante carte quante ne indica «Carte per pescata»; si gioca solo la cima.\n- Giri del tallone: uno solo.\n- Regole particolari: un Asso libero va subito sulla sua base; la carta coperta che resta in fondo a una colonna si gira.\n\n4. Condizione di vittoria\n- Vittoria: le 52 carte sono tutte sulle basi.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: non applicabile.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.22
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.55,
+        "altezza": 0.22
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.28,
+        "larghezza": 1.0,
+        "altezza": 0.72
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 3,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 31,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "asso_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "asso_pozzo",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_base",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sposta_sequenza",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "tutte",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_colonna",
+      "da": "pozzo",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La pagina descrive due giochi con questo nome. È stato scelto il classico (Whitmore Jones 1911, con integrazioni di Parlett): 7 colonne da 3. La versione americana (Morehead e Mott-Smith 1949) usa invece 10 colonne da 3 ed è più facile.",
+    "La cima del pozzo è giocabile: la pagina lo presume in nota, ma dice che né Whitmore Jones né Parlett lo affermano esplicitamente.",
+    "La carta pescata che si può giocare viene girata sul pozzo e da lì spostata su una base o su una colonna.",
+    "Di una sequenza ordinata si può spostare anche solo una parte: per il classico la pagina parla di sequenze senza precisarlo, mentre lo dice per la versione americana.",
+    "Una colonna vuota può essere riempita anche con la cima del pozzo.",
+    "Le carte non tornano dalle basi alle colonne: la pagina non prevede questa mossa.",
+    "Gli Assi vanno sulle basi obbligatoriamente appena sono disponibili; per le altre carte salire sulle basi è facoltativo.",
+    "Sconfitta quando non ci sono più mosse utili e il tallone è esaurito: la pagina non la definisce."
+  ],
+  "regole_non_esprimibili": [],
+  "alternative": [
+    {
+      "assunzione": "Le carte non tornano dalle basi alle colonne: la pagina non prevede questa mossa.",
+      "modifiche": [
+        [
+          "cp",
+          "sposta_sequenza",
+          "riporta_basi",
+          {
+            "da": "base_del_seme(zona)",
+            "da_zona": "basi",
+            "effetto": "nessuno"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Le carte non tornano dalle basi alle colonne: la pagina non prevede questa mossa.",
+          "Risposta «No»: la cima di una base può tornare sul tavolo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Una colonna vuota può essere riempita anche con la cima del pozzo.",
+      "modifiche": [
+        [
+          "m",
+          "pozzo_colonna",
+          {
+            "condizione": "colore_alterno_scende",
+            "condizione2": "",
+            "op": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Una colonna vuota può essere riempita anche con la cima del pozzo.",
+          "Risposta «No»: una colonna vuota non accetta la cima del pozzo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Gli Assi vanno sulle basi obbligatoriamente appena sono disponibili; per le altre carte salire sulle basi è facoltativo.",
+      "modifiche": [
+        [
+          "q",
+          "asso_colonna",
+          "scelta"
+        ],
+        [
+          "q",
+          "asso_pozzo",
+          "scelta"
+        ]
+      ],
+      "frasi": [
+        [
+          "Gli Assi vanno sulle basi obbligatoriamente appena sono disponibili; per le altre carte salire sulle basi è facoltativo.",
+          "Risposta «No»: portare gli Assi sulle basi è facoltativo."
+        ]
+      ]
+    },
+    {
+      "assunzione": "La pagina descrive due giochi con questo nome. È stato scelto il classico (Whitmore Jones 1911, con integrazioni di Parlett): 7 colonne da 3. La versione americana (Morehead e Mott-Smith 1949) usa invece 10 colonne da 3 ed è più facile.",
+      "modifiche": [
+        [
+          "z",
+          "colonne",
+          {
+            "n": 10
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina descrive due giochi con questo nome. È stato scelto il classico (Whitmore Jones 1911, con integrazioni di Parlett): 7 colonne da 3. La versione americana (Morehead e Mott-Smith 1949) usa invece 10 colonne da 3 ed è più facile.",
+          "Risposta «No»: 10 colonne da 3 carte (versione americana)."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Di una sequenza ordinata si può spostare anche solo una parte: per il classico la pagina parla di sequenze senza precisarlo, mentre lo dice per la versione americana.",
+      "modifiche": [
+        [
+          "m",
+          "sposta_sequenza",
+          {
+            "param": ""
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Di una sequenza ordinata si può spostare anche solo una parte: per il classico la pagina parla di sequenze senza precisarlo, mentre lo dice per la versione americana.",
+          "Risposta «No»: una sequenza si sposta solo per intero."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta quando non ci sono più mosse utili e il tallone è esaurito: la pagina non la definisce."
+  ]
+}

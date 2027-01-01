@@ -1,0 +1,209 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Russian_Bank_wiz",
+    "titolo": "Russian Bank",
+    "fonte": "https://en.wikipedia.org/wiki/Russian_bank_%28card_game%29",
+    "descrizione": "1. Tipo mazzo\nDue mazzi da 52 carte senza jolly (104 carte in totale), uno per ciascuno dei due giocatori.\n\n2. Preparazione del tavolo\n- Ogni giocatore ha un proprio tallone coperto (35 carte residue), una riserva di 13 carte con la cima scoperta e un pozzo (scarti) inizialmente vuoto.\n- Ciascuno dispone 4 colonne ausiliarie scoperte (8 in totale, 4 per lato) lasciando spazio centrale per le 8 basi degli Assi.\n- Le 8 basi per seme partono vuote e vengono avviate dagli Assi man mano che compaiono.\n\n3. Mosse ammesse\n- Sulle basi per seme si sale dall'Asso al Re.\n- Sulle colonne ausiliarie si costruisce a colori alterni in ordine decrescente, spostando una carta alla volta.\n- Si pesca dal proprio tallone sulle basi, sulle colonne ausiliarie o sul proprio pozzo se non giocabile altrove.\n- Si può giocare anche sulla riserva o sul pozzo dell'avversario se dello stesso seme e di valore superiore o inferiore di uno.\n- Esistono mosse obbligatorie con precedenza (riserva su base, altre carte su base, riserva su colonne ausiliarie) e l'avversario può fermare il turno dicendo «Stop!» se non vengono rispettate o se si tocca una carta illegale.\n- Esaurito il proprio tallone, al turno successivo si rimescola per continuare.\n\n4. Condizione di vittoria\n- Vince il primo giocatore che esaurisce le proprie carte.\n- Risultato: carte non sistemate (0 = vittoria).",
+    "giocatori": 2
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.3,
+        "y": 0.0,
+        "larghezza": 0.12,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "basi_seme",
+      "etichetta": "Basi",
+      "pile": 4,
+      "posizione": {
+        "x": 0.45,
+        "y": 0.0,
+        "larghezza": 0.25,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne ausiliarie",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "riserva",
+      "schema": "n_carte",
+      "carte": 13,
+      "coperte": "tranne_ultima"
+    },
+    {
+      "zona": "colonne",
+      "schema": "a_giro",
+      "carte": 8,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 83,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "obbligatoria"
+    },
+    {
+      "nome": "colonna_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "base_del_seme(zona)",
+      "a_zona": "basi",
+      "condizione": "stesso_seme_sale",
+      "operatore": "o",
+      "condizione2": "asso_su_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_colonna",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sposta_colonna",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "colore_alterno_scende",
+      "operatore": "o",
+      "condizione2": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca_pozzo",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "parametro": "1",
+      "effetto": "mescola"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "tutte_zone_vuote",
+      "zona": "colonne"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "lookahead_min_max": [
+      1,
+      8
+    ],
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "carte_rimaste"
+  },
+  "assunzioni": [
+    "Poiché il wizard modella giochi a singolo giocatore sul tavolo, i due mazzi e le zone simmetriche dei due giocatori sono stati accorpati in una vista unificata (13 carte di riserva, 8 colonne ausiliarie e tallone residuo).",
+    "La sconfitta in modalità simulazione è impostata su nessuna_mossa in assenza di condizioni dedicate a due giocatori.",
+    "La pesca dal tallone al pozzo è stata impostata a 1 carta per volta con effetto mescola per approssimare il rimescolamento quando il tallone si esaurisce."
+  ],
+  "regole_non_esprimibili": [
+    "Non simulato: gioco competitivo a due giocatori con turni alternati e chiamata «Stop!», «Tunj!» o «Crapette!» per chiudere il turno.",
+    "Non simulato: possibilità di giocare carte sul pozzo o sulla riserva dell'avversario (stesso seme e rango ±1) per appesantirgli le carte.",
+    "Non simulato: gerarchia esatta delle mosse obbligatorie con penalità di fine turno se saltate o se si tocca una carta illegale."
+  ]
+}

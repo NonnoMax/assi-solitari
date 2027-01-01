@@ -1,0 +1,199 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Golf_2_wiz",
+    "titolo": "Golf 2",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso (basso) al Re.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 7 colonne da 5 carte (35 in tutto).\n- Carte coperte: nessuna.\n- Tallone: 17 carte coperte.\n- Altre zone: pila degli scarti, vuota.\n\n3. Mosse ammesse\n- Carte giocabili: l'ultima di ogni colonna.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: sugli scarti, su una carta che vale uno in più o in meno, di qualsiasi seme; sul Re non va niente.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non si riempiono.\n- Uso del tallone: si gira una carta alla volta sugli scarti, solo quando non ci sono altre mosse.\n- Giri del tallone: non applicabile.\n- Regole particolari: non applicabile.\n\n4. Condizione di vittoria\n- Vittoria: le colonne sono vuote.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte rimaste nelle colonne (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: Asso e Re non sono vicini.\n- Regole non applicate: il punteggio di una partita a nove buche e il conto dei colpi: si gioca una buca sola.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Catena (pozzo)",
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Colonne",
+      "pile": 7,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 1.0,
+        "altezza": 0.7
+      },
+      "forma": {
+        "colonne": 7,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 5,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 17,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "prosegui_catena",
+      "da": "ogni_pila(zona)",
+      "da_zona": "colonne",
+      "a": "cima(zona)",
+      "a_zona": "pozzo",
+      "condizione": "costruzione",
+      "parametro": "su_o_giu,non_su:K",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "nessuna_altra_mossa",
+      "parametro": "1",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "zona_vuota",
+      "zona": "colonne"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "risultato": "carte_in(colonne)",
+    "asse_x": "Carte rimaste in colonna",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "«Catena caotica» non è definita nella pagina (rimanda al glossario): si assume che ogni carta differisca di un valore in più o in meno dalla precedente, di qualsiasi seme, con verso libero.",
+    "La pagina dice solo che una catena giunta al Re è bloccata: si assume che sul Re non si posi nulla e che l'Asso non sia consecutivo al Re (nessun giro d'angolo). È la differenza rispetto a S_Golf_wiz (sul Re va la Donna) e a S_Golf_a_giro_wiz.",
+    "Si pesca dal tallone solo quando non ci sono altri spostamenti (prima vanno esauriti gli spostamenti); la prima carta del tallone avvia il pozzo.",
+    "Il tallone si usa una sola volta (finito il tallone si passa al conteggio).",
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce).",
+    "Il risultato di una buca è approssimato con le carte rimaste nelle colonne; la pagina conta anche le carte pescate su cui non si è iniziata alcuna catena."
+  ],
+  "regole_non_esprimibili": [
+    "Punteggio della partita di nove buche (somma dei colpi; meno di 40 è un buon risultato) e gioco a confronto tra più persone.",
+    "Le carte pescate dal tallone su cui non si avvia nessuna catena contano come colpi: nel risultato non sono contate."
+  ],
+  "alternative": [
+    {
+      "assunzione": "La pagina dice solo che una catena giunta al Re è bloccata: si assume che sul Re non si posi nulla e che l'Asso non sia consecutivo al Re (nessun giro d'angolo). È la differenza rispetto a S_Golf_wiz (sul Re va la Donna) e a S_Golf_a_giro_wiz.",
+      "modifiche": [
+        [
+          "m",
+          "prosegui_catena",
+          {
+            "param": "su_o_giu"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "La pagina dice solo che una catena giunta al Re è bloccata: si assume che sul Re non si posi nulla e che l'Asso non sia consecutivo al Re (nessun giro d'angolo). È la differenza rispetto a S_Golf_wiz (sul Re va la Donna) e a S_Golf_a_giro_wiz.",
+          "Risposta «No»: sul Re va la Donna."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Si pesca dal tallone solo quando non ci sono altri spostamenti (prima vanno esauriti gli spostamenti); la prima carta del tallone avvia il pozzo.",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "condizione": "sempre"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Si pesca dal tallone solo quando non ci sono altri spostamenti (prima vanno esauriti gli spostamenti); la prima carta del tallone avvia il pozzo.",
+          "Risposta «No»: si può pescare in qualsiasi momento."
+        ]
+      ]
+    },
+    {
+      "assunzione": "Il tallone si usa una sola volta (finito il tallone si passa al conteggio).",
+      "modifiche": [
+        [
+          "m",
+          "pesca",
+          {
+            "effetto": "ricicla_tallone_n"
+          }
+        ]
+      ],
+      "frasi": [
+        [
+          "Il tallone si usa una sola volta (finito il tallone si passa al conteggio).",
+          "Risposta «No»: il pozzo si ribalta due volte."
+        ]
+      ]
+    }
+  ],
+  "note": [
+    "Sconfitta: nessuna mossa possibile (la pagina non la definisce)."
+  ]
+}

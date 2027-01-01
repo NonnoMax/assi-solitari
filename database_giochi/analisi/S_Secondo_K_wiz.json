@@ -1,0 +1,197 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Secondo_K_wiz",
+    "titolo": "Secondo K (Delfina)",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\n- Carte: 104, due mazzi da 52.\n- Ordine dei valori: dall'Asso al Re; dopo il Re si riparte dall'Asso.\n- Opzioni: Carte per pescata, da 1 a 5 (1); Con rimescolamento (no); Ribaltamenti del pozzo, da 1 a 5 (2).\n\n2. Preparazione del tavolo\n- Tavolo: 8 pacchetti da una carta.\n- Carte coperte: nessuna.\n- Tallone: 96 carte coperte.\n- Altre zone: pozzo, vuoto.\n\n3. Mosse ammesse\n- Carte giocabili: la cima di ogni pacchetto, la prima carta del tallone e la cima del pozzo.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: sui pacchetti in salita, dello stesso seme, con l'Asso sul Re.\n- Gruppi di carte: un pacchetto si sposta solo intero, se la sua prima carta continua un altro pacchetto.\n- Posti vuoti: in un pacchetto vuoto va la cima del pozzo o la prima carta del tallone.\n- Uso del tallone: una carta alla volta, sui pacchetti o sul pozzo.\n- Giri del tallone: tre: il pozzo si ribalta due volte, senza mescolarlo.\n- Regole particolari: in un pacchetto non ci può essere più di un Asso.\n\n4. Condizione di vittoria\n- Vittoria: gli 8 pacchetti vanno dall'Asso al Re dello stesso seme.\n- Sconfitta: nessuna mossa porta più a una situazione nuova.\n- Risultato: carte di tutto il mazzo fuori dalle serie che cominciano dall'Asso (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: la carta di partenza e la sequenza che le sta sotto formano una pila sola; mettere l'Asso sul Re è permesso ma impedisce di vincere.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [
+    {
+      "chiave": "n_round",
+      "etichetta": "Ribaltamenti del pozzo",
+      "tipo": "intero",
+      "default": 2,
+      "min": 1,
+      "max": 5
+    }
+  ],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "pozzo",
+      "tipo": "pila",
+      "etichetta": "Pozzo",
+      "posizione": {
+        "x": 0.87,
+        "y": 0.0,
+        "larghezza": 0.13,
+        "altezza": 0.18
+      }
+    },
+    {
+      "nome": "colonne",
+      "tipo": "colonne",
+      "etichetta": "Prima riga e pacchetti",
+      "pile": 8,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.25,
+        "larghezza": 1.0,
+        "altezza": 0.75
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "colonne",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 96,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "riempi_da_pozzo",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riempi_da_tallone",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "zona_vuota",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "sposta_pacchetto",
+      "da": "sequenza(zona)",
+      "da_zona": "colonne",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "sale,stesso_seme,giro | al_massimo:A=1,intera",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pozzo_su_pacchetto",
+      "da": "cima(zona)",
+      "da_zona": "pozzo",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "sale,stesso_seme,giro | al_massimo:A=1",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "tallone_su_pacchetto",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "ogni_pila(zona)",
+      "a_zona": "colonne",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "sale,stesso_seme,giro | al_massimo:A=1",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "pozzo",
+      "condizione": "sempre",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "",
+      "effetto": "ricicla_tallone_n"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "risultato_zero",
+      "zona": ""
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte fuori dai pacchetti",
+    "asse_y": "Frequenza",
+    "risultato": "fuori_serie(colonne:sale)",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "La carta di partenza e la sequenza che le sta sotto formano una pila sola.",
+    "Mettere l'Asso sul Re è permesso ma impedisce di vincere."
+  ],
+  "regole_non_esprimibili": [],
+  "note": [
+    "La carta di partenza e la sequenza che le sta sotto formano una pila sola."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "D_Edvige_wiz",
+    "titolo": "Edvige (versione wizard)",
+    "fonte": "giochi/D_Edvige.py",
+    "descrizione": "1. Tipo mazzo\n- Carte: 52, un mazzo.\n- Ordine dei valori: dall'Asso alla Donna, un mazzetto per valore; i Re non hanno un mazzetto.\n- Opzioni: non applicabile.\n\n2. Preparazione del tavolo\n- Tavolo: 12 mazzetti da 4 carte (48 in tutto), uno per valore dall'Asso alla Donna.\n- Carte coperte: tutte.\n- Tallone: 4 carte coperte.\n- Altre zone: posto per la carta in mano e per i Re scartati, vuoti.\n\n3. Mosse ammesse\n- Carte giocabili: la carta in mano.\n- Eliminazioni: non applicabile.\n- Basi: non applicabile.\n- Spostamenti: la carta in mano va scoperta sotto il mazzetto del suo valore e si prende in mano la cima di quel mazzetto.\n- Gruppi di carte: non applicabile.\n- Posti vuoti: non applicabile.\n- Uso del tallone: si pesca una carta all'inizio e dopo ogni Re.\n- Giri del tallone: non applicabile.\n- Regole particolari: un Re in mano si scarta.\n\n4. Condizione di vittoria\n- Vittoria: ogni mazzetto ha le quattro carte del suo valore.\n- Sconfitta: esce il quarto Re, o finisce il tallone, prima che i mazzetti siano a posto.\n- Risultato: mazzetti non a posto (0 = vittoria).\n\n5. Assunzioni\n- Scelte fatte: il giocatore non sceglie: ogni carta ha un solo posto.\n- Regole non applicate: non applicabile.",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 1,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tableau",
+      "tipo": "colonne",
+      "etichetta": "Mazzetti",
+      "pile": 12,
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 1.0,
+        "altezza": 0.33
+      }
+    },
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.35,
+        "larghezza": 0.1,
+        "altezza": 0.35
+      }
+    },
+    {
+      "nome": "mano",
+      "tipo": "pila",
+      "etichetta": "In mano",
+      "posizione": {
+        "x": 0.2,
+        "y": 0.35,
+        "larghezza": 0.1,
+        "altezza": 0.35
+      }
+    },
+    {
+      "nome": "kappa",
+      "tipo": "scarti",
+      "etichetta": "Re scartati",
+      "posizione": {
+        "x": 0.4,
+        "y": 0.35,
+        "larghezza": 0.1,
+        "altezza": 0.35
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tableau",
+      "schema": "per_pila",
+      "carte": 4,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 4,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "re",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "cima(zona)",
+      "a_zona": "kappa",
+      "condizione": "valori_elenco",
+      "parametro": "K",
+      "effetto": "automatica"
+    },
+    {
+      "nome": "posto",
+      "da": "cima(zona)",
+      "da_zona": "mano",
+      "a": "posto_della_carta(zona)",
+      "a_zona": "tableau",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "scambia_cima"
+    },
+    {
+      "nome": "pesca",
+      "da": "cima(zona)",
+      "da_zona": "tallone",
+      "a": "cima(zona)",
+      "a_zona": "mano",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "nessuno",
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Mazzetti non risolti",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ],
+    "risultato": "fuori_posto(tableau)"
+  },
+  "assunzioni": [
+    "Il mazzetto i è quello del valore i+1 (Asso = primo mazzetto): posto_della_carta con 12 pile.",
+    "I mazzetti partono coperti (l'originale li disegna tutti scoperti); la carta messa sotto un mazzetto è scoperta (tableau_scoperte_sotto), quelle sopra restano coperte finché non si prendono. Il segno delle carte non cambia il risultato, che conta i mazzetti con almeno una carta fuori posto.",
+    "Mossa obbligata: un Re pescato va da solo tra gli scarti (effetto «automatica»). Nella partita a mano le altre mosse si possono fare in qualsiasi ordine purché non cambino l'esito del gioco deterministico."
+  ],
+  "regole_non_esprimibili": []
+}

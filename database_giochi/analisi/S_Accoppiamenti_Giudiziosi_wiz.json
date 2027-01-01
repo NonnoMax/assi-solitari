@@ -1,0 +1,199 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Accoppiamenti_Giudiziosi_wiz",
+    "titolo": "Accoppiamenti Giudiziosi",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\nDue mazzi da 32 carte (7, 8, 9, 10, J, Q, K, Asso nei quattro semi), 64 carte in tutto: uno per ciascuno dei due giocatori.\n\n2. Preparazione del tavolo\n- Ogni giocatore ha quattro pacchetti coperti da 8 carte; tra le due righe di pacchetti restano due righe libere di 4 posti, A' (campo del primo giocatore) e B' (campo del secondo).\n- Gli scarti sono vuoti.\n\n3. Mosse ammesse\n- I giocatori, simultaneamente, prendono una carta dal primo pacchetto alla propria sinistra e la mettono nella propria riga libera; poi una dal secondo pacchetto, e così via.\n- Principio verticale: se in A' e in B' ci sono due carte dello stesso seme, entrambe vanno negli scarti. Si applica subito, appena possibile.\n- Principio orizzontale: quando le due righe sono occupate e il principio verticale non si può applicare, si scartano due carte dello stesso seme che stanno nella stessa riga. Il verticale prevale sull'orizzontale.\n- Gli atti di mettere le carte e di eliminare vanno compiuti con ritmo costante.\n\n4. Condizione di vittoria\n- Vince chi per primo elimina tutte le proprie carte.\n- Nella simulazione a un giocatore si vince eliminando tutte le 64 carte; si perde quando non ci sono più mosse.\n- Risultato: carte rimaste (0 = vittoria).",
+    "giocatori": 2
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false,
+    "senza": "2,3,4,5,6"
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone_a",
+      "tipo": "pila_coperta",
+      "etichetta": "Pacchetti giocatore A",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.15,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "riga_a",
+      "tipo": "griglia",
+      "etichetta": "Riga A'",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.25,
+        "larghezza": 0.6,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "riga_b",
+      "tipo": "griglia",
+      "etichetta": "Riga B'",
+      "pile": 4,
+      "posizione": {
+        "x": 0.2,
+        "y": 0.5,
+        "larghezza": 0.6,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 4,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "tallone_b",
+      "tipo": "pila_coperta",
+      "etichetta": "Pacchetti giocatore B",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.8,
+        "larghezza": 0.15,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "scarti",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.85,
+        "y": 0.4,
+        "larghezza": 0.15,
+        "altezza": 0.2
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "tallone_a",
+      "schema": "n_carte",
+      "carte": 32,
+      "coperte": "tutte"
+    },
+    {
+      "zona": "tallone_b",
+      "schema": "resto",
+      "carte": 32,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "verticale",
+      "da": "coppia(zona)",
+      "da_zona": "riga_a,riga_b",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "orizzontale_a",
+      "da": "coppia(zona)",
+      "da_zona": "riga_a",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "orizzontale_b",
+      "da": "coppia(zona)",
+      "da_zona": "riga_b",
+      "a": "fuori_gioco",
+      "a_zona": "scarti",
+      "condizione": "stesso_seme",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gioca_a",
+      "da": "cima(zona)",
+      "da_zona": "tallone_a",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga_a",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "gioca_b",
+      "da": "cima(zona)",
+      "da_zona": "tallone_b",
+      "a": "ogni_pila(zona)",
+      "a_zona": "riga_b",
+      "condizione": "zona_vuota",
+      "parametro": "",
+      "effetto": "nessuno"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "n_carte_rimaste",
+      "zona": "0"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Il mazzo da 32 carte è reso con 52 carte senza i valori da 2 a 6 (mazzo.senza), in due copie: la pagina indica due mazzi da 32 carte ma non ne elenca i valori.",
+    "Un solo giocatore muove entrambi i campi: i due mazzi sono due pile coperte (tallone_a, tallone_b) di 32 carte ciascuna, e i quattro pacchetti da 8 di ogni giocatore sono uniti in una sola pila, pescata nell'ordine.",
+    "Le righe A' e B' hanno 4 posti ciascuna, perché la pagina parla di quattro carte scoperte per campo.",
+    "La pagina non definisce la sconfitta: si assume che si perda quando non ci sono più mosse.",
+    "Le pescate vengono dopo gli scarti, come nella pagina in cui si elimina subito se possibile."
+  ],
+  "regole_non_esprimibili": [
+    "Due giocatori che giocano simultaneamente, con vittoria di chi finisce per primo: il risultato simulato è la somma delle carte rimaste di entrambi i campi.",
+    "Il principio verticale vale solo tra una carta di A' e una di B', mentre la regola «verticale» scritta qui accetta anche due carte della stessa riga.",
+    "Il principio orizzontale è ammesso solo quando nessuna coppia verticale è applicabile e solo con le righe A' e B' entrambe occupate: qui è solo una regola successiva in ordine di priorità, senza queste condizioni.",
+    "Il principio orizzontale si applica solo dalla quarta carta scoperta in banco: qui non c'è questo limite.",
+    "I quattro pacchetti per giocatore si pescano a turno dal primo al quarto: qui sono una sola pila."
+  ]
+}

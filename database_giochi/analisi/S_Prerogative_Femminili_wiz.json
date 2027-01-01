@@ -1,0 +1,202 @@
+{
+  "formato": "analisi-solitario",
+  "versione": 1,
+  "gioco": {
+    "nome": "S_Prerogative_Femminili_wiz",
+    "titolo": "Prerogative Femminili",
+    "fonte": "testo incollato a mano",
+    "descrizione": "1. Tipo mazzo\nDue mazzi da 52 carte (104 carte).\n\n2. Preparazione del tavolo\n- Gli otto Re stanno in una riga e fanno da basi.\n- Sotto la riga dei Re ci sono 12 caselle (due righe da 6) che ricevono 12 carte scoperte mentre si contano i valori in ordine, dall'Asso alla Donna: se una carta messa ha il valore del numero chiamato, va negli scarti (a destra) e si rimpiazza chiamando lo stesso numero.\n- A sinistra c'è la riserva, a destra gli scarti; il resto del mazzo è il tallone. Il gioco si svolge in due smazzate.\n\n3. Mosse ammesse\n- Dopo le 12 carte si mettono 5 carte nella riserva; poi, per ogni Donna tra le prime undici carte delle caselle, due carte nella riserva. Le Donne in più di una vanno a posto sui rispettivi Re; una Donna chiamata al dodicesimo posto va negli scarti senza rimpiazzo e si mettono due carte nella riserva. Si ripete fino a esaurire il tallone.\n- Sono libere le carte in cima ai 12 pacchetti. Sui Re si costruiscono sequenze discendenti per seme; sulle carte libere dei pacchetti sequenze ascendenti per seme.\n- Le carte della riserva si riordinano liberamente e vanno sulle basi (discendenti per seme) o sulle carte libere dei pacchetti; non possono formare sequenze ascendenti sui pacchetti. Quelle non usate tornano a sinistra.\n- Gli scarti si ordinano per valore. Da ogni valore si prende una sola carta e la si infila sotto il pacchetto corrispondente (l'Asso sotto il primo, il 2 sotto il secondo, ecc.). Poi la prima carta del pacchetto va in fondo scoprendo la seconda, e si ripete finché si trova una carta utile per le basi. Se nel pacchetto non c'è nessuna carta utile, lo si può ruotare quante volte si vuole.\n- Si raccolgono le carte della riserva in ordine, ci si mettono sopra i 12 pacchetti in ordine, si ribalta il tutto e senza mescolare è il nuovo tallone: si ripetono le operazioni.\n\n4. Condizione di vittoria\n- Si vince completando sui Re le sequenze discendenti per seme.\n- Risultato: carte non arrivate sulle basi (0 = vittoria).",
+    "giocatori": 1
+  },
+  "mazzo": {
+    "valori": "52",
+    "semi": "cqfp",
+    "copie": 2,
+    "senza_assi_doppio": false
+  },
+  "parametri": [],
+  "zone": [
+    {
+      "nome": "tallone",
+      "tipo": "pila_coperta",
+      "etichetta": "Tallone",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.0,
+        "larghezza": 0.1,
+        "altezza": 0.2
+      }
+    },
+    {
+      "nome": "basi",
+      "tipo": "griglia",
+      "etichetta": "Basi (otto Re)",
+      "pile": 8,
+      "sistemate": true,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.0,
+        "larghezza": 0.7,
+        "altezza": 0.2
+      },
+      "forma": {
+        "colonne": 8,
+        "righe": 1
+      }
+    },
+    {
+      "nome": "pacchetti",
+      "tipo": "griglia",
+      "etichetta": "Pacchetti",
+      "pile": 12,
+      "posizione": {
+        "x": 0.15,
+        "y": 0.3,
+        "larghezza": 0.7,
+        "altezza": 0.5
+      },
+      "forma": {
+        "colonne": 6,
+        "righe": 2
+      }
+    },
+    {
+      "nome": "riserva",
+      "tipo": "pila",
+      "etichetta": "Riserva",
+      "posizione": {
+        "x": 0.0,
+        "y": 0.3,
+        "larghezza": 0.1,
+        "altezza": 0.3
+      }
+    },
+    {
+      "nome": "scarti",
+      "tipo": "pila",
+      "etichetta": "Scarti",
+      "posizione": {
+        "x": 0.9,
+        "y": 0.3,
+        "larghezza": 0.1,
+        "altezza": 0.3
+      }
+    }
+  ],
+  "distribuzione": [
+    {
+      "zona": "basi",
+      "schema": "scelte",
+      "carte": 8,
+      "coperte": "nessuna",
+      "scelte": "K"
+    },
+    {
+      "zona": "pacchetti",
+      "schema": "per_pila",
+      "carte": 1,
+      "coperte": "nessuna"
+    },
+    {
+      "zona": "tallone",
+      "schema": "resto",
+      "carte": 0,
+      "coperte": "tutte"
+    }
+  ],
+  "mosse": [
+    {
+      "nome": "pacchetto_base",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pacchetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "scende,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "riserva_base",
+      "da": "cima(zona)",
+      "da_zona": "riserva",
+      "a": "ogni_pila(zona)",
+      "a_zona": "basi",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "scende,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pacchetto_pacchetto",
+      "da": "ogni_pila(zona)",
+      "da_zona": "pacchetti",
+      "a": "ogni_pila(zona)",
+      "a_zona": "pacchetti",
+      "condizione": "costruzione",
+      "operatore": "e",
+      "condizione2": "sempre",
+      "parametro": "sale,stesso_seme",
+      "effetto": "nessuno"
+    },
+    {
+      "nome": "pesca",
+      "da": "tallone",
+      "da_zona": "tallone",
+      "a": "pozzo",
+      "a_zona": "scarti",
+      "condizione": "sempre",
+      "parametro": "",
+      "effetto": "ricicla_tallone"
+    }
+  ],
+  "fine": [
+    {
+      "esito": "vittoria",
+      "tipo": "basi_complete",
+      "zona": "basi"
+    },
+    {
+      "esito": "sconfitta",
+      "tipo": "nessuna_mossa",
+      "zona": ""
+    }
+  ],
+  "strategia": {
+    "modello": "lookahead_regole",
+    "lookahead_max": 3,
+    "partite": 100
+  },
+  "output": {
+    "vittoria_valore": 0,
+    "vittoria_etichetta": "Vittoria",
+    "asse_x": "Carte rimaste",
+    "asse_y": "Frequenza",
+    "metriche": [
+      "lookahead",
+      "n",
+      "vinte",
+      "pct_vinte",
+      "media",
+      "std",
+      "vmin",
+      "vmax"
+    ]
+  },
+  "assunzioni": [
+    "Le otto basi sono rese come una griglia di 8 pile con i Re già posati: il formato non ha basi per seme con due Re per seme.",
+    "Le 12 carte iniziali sono date una per casella senza il conteggio «Uno, due, tre»: la pagina lo descrive, ma il formato non può esprimerlo.",
+    "Le due smazzate sono rese con un solo ribaltamento (ricicla_tallone) del pozzo degli scarti: la pagina rimette in gioco riserva e pacchetti, qui non rappresentati.",
+    "Il testo OCR della pagina è confuso in alcuni punti (schema e fig. 47): la disposizione è ricavata dalla descrizione.",
+    "La variante «Prerogative regali» (quattro K e quattro A come basi, senza riserva) non è stata analizzata."
+  ],
+  "regole_non_esprimibili": [
+    "Il conteggio dei valori dall'Asso alla Donna, con scarto e rimpiazzo della carta che ha il valore chiamato.",
+    "Le regole delle Donne: carte nella riserva per ogni Donna, Donne a posto sui Re, Donna al dodicesimo posto negli scarti.",
+    "Le carte della riserva si riordinano liberamente e possono andare solo sulle basi o sulle carte libere dei pacchetti, mai a formare sequenze ascendenti.",
+    "La ripresa degli scarti: una sola carta per valore infilata sotto il pacchetto corrispondente, con rotazione del pacchetto a piacere.",
+    "Il ribaltamento finale con riserva e pacchetti raccolti per formare il nuovo tallone, e la seconda smazzata."
+  ]
+}
