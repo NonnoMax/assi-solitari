@@ -830,7 +830,6 @@
  "C'è già una tua copia di {gioco}: disinstallala prima di rimettere questa.": "You already have a copy of your own of {gioco}: uninstall it before putting this one back.",
  "C'è un piano di analisi partite in corso. Lo fermo ed esco?\n\nLe analisi già finite restano nel database partite.": "An analysis plan is running. Stop it and exit?\n\nThe analyses already finished stay in the results database.",
  "C'è un piano di confronto in corso. Lo fermo ed esco?\n\nIl report con i risultati ottenuti finora viene salvato.": "A comparison plan is running. Stop it and exit?\n\nThe report with the results so far is saved.",
- "C'è un'analisi in corso: aprendo la partita si ferma. Aprirla?": "An analysis is in progress: opening the deal stops it. Open it?",
  "C'è un'analisi in corso: aspetta che finisca (o fermala) prima di avviare un piano.": "An analysis is running: wait for it to finish (or stop it) before starting a plan.",
  "C'è un'analisi in corso: aspetta che finisca o fermala.": "An analysis is in progress: wait for it to finish or stop it.",
  "C'è un'analisi in corso: spegnendo si perde. Spegnere lo stesso?": "An analysis is in progress: shutting down loses it. Shut down anyway?",
@@ -2878,7 +2877,6 @@
  "partita persa: ogni mossa riporta a una posizione già vista (risultato {ris})": "deal lost: every move leads back to a position already seen (result {ris})",
  "Partita salvata come «{titolo}».": "Deal saved as “{titolo}”.",
  "Partita salvata «{titolo}» — {nome}": "Saved deal “{titolo}” — {nome}",
- "Partita salvata «{titolo}»: si gioca dall'inizio.": "Saved deal “{titolo}”: you play it from the beginning.",
  "partita vinta! 🎉": "deal won! 🎉",
  "Partita¦gruppo di comandi": "Deal",
  "Partite": "Deals",
@@ -4321,7 +4319,6 @@
  "{nome}: lo preparo…": "{nome}: preparing it…",
  "{nome}: motore delle simulazioni cambiato (Strumenti → Confronta motori BT).\n": "{nome}: simulation engine changed (Tools → Compare BT engines).\n",
  "{nome}: non c'è nulla da disinstallare": "{nome}: there is nothing to uninstall",
- "{nome}: partita a mano": "{nome}: deal played by hand",
  "{nome}: replay completato in {durata}": "{nome}: replay completed in {durata}",
  "{nome}: replay fermato in {durata}": "{nome}: replay stopped after {durata}",
  "{nome}: replay in corso…": "{nome}: replay in progress…",
@@ -4549,5 +4546,11 @@
  "📋  Copia negli appunti": "📋  Copy to clipboard",
  "📋 Mazzo": "📋 Deck",
  "🔍 Esplorazione ({nome_ricerca}), livello {livello}: {percorso}  ·  {punti}  (adesso {attuale})": "🔍 Search ({nome_ricerca}), level {livello}: {percorso}  ·  {punti}  (now {attuale})",
- "🗑 Svuota": "🗑 Clear"
+ "🗑 Svuota": "🗑 Clear",
+ "La pagina dell'analizzatore è chiusa: riaprila e ricomincia la partita da lì.": "The analyzer page has been closed: open it again and start the game from there.",
+ "Il browser ha bloccato la finestra della partita: consenti le finestre a comparsa per questa pagina.": "The browser blocked the game window: allow pop-ups for this page.",
+ "Apri la partita dalla pagina dell'analizzatore, con «Gioca a mano».": "Open the game from the analyzer page, with “Play by hand”.",
+ "Le carte volano al loro posto all'inizio, con il doppio clic e quando si pescano dal tallone; quelle che spariscono dal tavolo esplodono": "Cards fly to their place at the start, on double-click and when dealt from the stock; cards that leave the table explode",
+ "Effetti speciali accesi.": "Special effects on.",
+ "Effetti speciali spenti.": "Special effects off."
 }

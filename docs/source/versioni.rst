@@ -179,7 +179,11 @@ Che cosa cambia
      - sì
      - sì
      - sì
-   * - Gioco automatico, effetti speciali
+   * - Effetti speciali
+     - sì
+     - sì
+     - sì
+   * - Gioco automatico
      - sì
      - no
      - no

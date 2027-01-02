@@ -182,16 +182,13 @@ $("a-tutto").onclick = () => eliminaA(tr("Eliminare TUTTI i record di tutti i gi
 $("a-apri").onclick = () => { location.hash = encodeURIComponent(ARCHIVIO.gioco); };
 $("a-rigioca").onclick = () => rigiocaSalvata([...ARCHIVIO.scelti][0]);
 
-async function rigiocaSalvata(id) {
-  try {
+function rigiocaSalvata(id) {
+  apriPartita(async () => {                     // mano.js: la partita ha una finestra sua
     const v = await chiedi("/api/archivio/salvata", { id });
-    if (inCorso && scheda?.file !== v.gioco && !confirm(tr("C'è un'analisi in corso: aprendo la partita si ferma. Aprirla?"))) return;
-    history.pushState(null, "", "#" + encodeURIComponent(v.gioco));
-    await apriGioco(v.gioco);
-    if (scheda?.file !== v.gioco) throw new Error(tr("Il gioco {gioco} non è installato.", { gioco: v.gioco }));
-    await nuovaMano({ mazzo: v.carte, parametri: v.parametri });
-    attivita(tr("Partita salvata «{titolo}»: si gioca dall'inizio.", { titolo: v.titolo }));
-  } catch (e) { attivita(e.message); alert(e.message); }
+    const s = await chiedi("/api/giochi/" + encodeURIComponent(v.gioco));
+    if (s.mano) throw new Error(s.mano);
+    return { scheda: s, params: {}, salvata: { mazzo: v.carte, parametri: v.parametri }, titolo: v.titolo };
+  });
 }
 
 $("a-piano").onchange = e => {

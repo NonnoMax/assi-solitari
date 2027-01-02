@@ -37,12 +37,19 @@ standard di Python: nessun pacchetto nuovo, e PyQt non serve.
 - **Replay**: tutte le mosse arrivano insieme, disegnate in SVG; la misura si calcola una volta
   sull'area della scheda. `D_Orologio` ha un disegno suo (`tavolo._orologio`).
   I comandi stanno sopra il tavolo, così si vedono anche se il fondo della finestra è coperto.
+- **Finestra della partita**: come nell'applicazione, la partita a mano ha una finestra sua (`window.open`, la stessa
+  pagina con `?finestra=mano`, di cui si vede solo `#mano`). `apriPartita` (`mano.js`) la apre subito, finché vale il
+  clic, poi le lascia in `sessionStorage` scheda, parametri ed eventuale mazzo. Senza server usa il Python della pagina
+  che l'ha aperta (`ponte.js`). Carte, tema e opzioni cambiati in un'altra finestra arrivano con l'evento `storage`.
 - **Gioco a mano**: regole di `core/partita_mano.py` e disposizione di `core/tavolo_mano.py`, le stesse
   della finestra «Gioca» dell'applicazione. La pagina manda clic e trascinamenti a
   `/api/mano/azione` e riceve il tavolo intero (`PartitaWeb.stato`); le carte coperte arrivano come
   `##`. `turno` cambia a ogni posizione: un'azione su un tavolo vecchio non si fa. Al massimo
   `MASSIMO_PARTITE` partite aperte; col server le partite finite entrano nel Database Partite.
-  Nella pagina mancano ancora gioco automatico ed effetti speciali.
+  Nella pagina manca ancora il gioco automatico.
+- **Effetti speciali**: quali carte volano o esplodono lo dicono `carte_sparite` e `voli_delle_carte`
+  (`core/partita_mano.py`), le stesse della finestra; `web/mano.py` le mette in `stato()["effetti"]` e `mano.js` le
+  anima (come `ui/effetti_carte.py`: chi cambia un effetto guardi l'altro). Spenti da Opzioni o con «riduci animazioni».
 - **Riga di stato** in fondo (`attivita()` in `app.js`): lavoro in corso, avanzamento, durata; il
   suggerimento elenca le ultime notizie con l'ora, come `ui/barra_stato.py`.
 - **Filtri**: finestra `<dialog>` con gli stessi gruppi di `ui/finestra_filtri.py` (`FILTRI`, `SEZIONI_FILTRI`).
@@ -71,7 +78,7 @@ nuova in `OPZIONI_GIOCO` compare da sola nella pagina.
   si scuriscono con `--quota-tinta` nei temi chiari.
 - **Tastiera**: frecce, Home, Fine, Esc e F1; con una finestra aperta i tasti del tavolo non valgono.
 - Solo nell'applicazione: percorsi, importazione dei dati, file salvati, log
-  operazioni, autore dei giochi, effetti speciali, lingua.
+  operazioni, autore dei giochi, lingua.
 
 ## Database Partite e piani
 

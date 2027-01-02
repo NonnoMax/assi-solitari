@@ -1031,7 +1031,6 @@
  "Giochi a turni, come Aces up. Lento se i turni sono lunghi.": "Games played in turns, such as Aces up. Slow if the turns are long.",
  "Giochi con poche mosse alla volta: guarda molto lontano.": "Games with few moves at a time: it looks very far ahead.",
  "Giochi non codificabili": "Games that cannot be coded",
- "Gioco automatico, effetti speciali": "Automatic play, special effects",
  "gira la carta rimasta in cima (automatico se la zona ha carte coperte)": "turns the card left on top (automatic if the zone has face-down cards)",
  "Gli slot vuoti si riempiono solo in parte": "Empty slots are only partly filled",
  "Glossario": "Glossary",
@@ -1952,5 +1951,7 @@
  "È un numero intero: un'analisi leggera può risultare ``0``. Se mentre l'analisi gira usi Claude per altro, anche quel consumo finisce nel conto. Il campo resta vuoto per le analisi vecchie, se il consumo non si può leggere o se il limite si azzera durante l'analisi. Leggere la percentuale non consuma nulla.": "It is a whole number: a light analysis may show ``0``. If you use Claude for something else while the analysis is running, that usage is counted too. The field stays empty for old analyses, if the usage cannot be read or if the limit resets during the analysis. Reading the percentage uses nothing.",
  "★": "★",
  "✎": "✎",
- "✎⚠": "✎⚠"
+ "✎⚠": "✎⚠",
+ "Gioco automatico": "Automatic play",
+ "Effetti speciali": "Special effects"
 }

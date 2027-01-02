@@ -17,8 +17,8 @@ from collections import Counter
 from datetime import datetime
 
 from core import db_partite, impostazioni
-from core.partita_mano import (Partita, copia_isolata, motivo_non_giocabile, regole_obbligate,
-                               regole_riempimento)
+from core.partita_mano import (Partita, carte_sparite, copia_isolata, motivo_non_giocabile, regole_obbligate,
+                               regole_riempimento, voli_delle_carte)
 from core.vocabolario_wizard import JOLLY
 from core.tavolo_mano import _A_FILE, _CARTA_SINGOLA, DisposizioneTavolo
 from core.lingua import data_ora, tr
@@ -85,6 +85,8 @@ class PartitaWeb(Partita):
                        "obbligate": bool(impostazioni.valore("mosse_obbligate"))}
         self._possibili = {"riempi": bool(regole_riempimento(self.config)),
                            "obbligate": bool(regole_obbligate(self.config))}
+        # effetti speciali: il tavolo prima della mossa, e se la pagina deve distribuire le carte
+        self._foto, self._volo, self._distribuisci = None, False, False
 
     def riempie_vuoti(self) -> bool:
         return self._possibili["riempi"] and self.scelte["riempi"]
@@ -97,6 +99,54 @@ class PartitaWeb(Partita):
 
     def _avvia(self, mazzo=None):
         self._inizia(mazzo, None, {k: v for k, v in self.params.items() if not k.startswith("_")})
+        self._foto, self._volo = None, False
+        self._distribuisci = impostazioni.effetti_carte()
+
+    # ── effetti speciali: li disegna la pagina (mano.js) ──────────────
+    def _foto_tavolo(self):
+        if not impostazioni.effetti_carte():
+            return None
+        t = self.tavolo
+        t._contatore = {}
+        t._calcola()
+        return ({k: list(v) for k, v in self.pile.items()},
+                {(k, i): (r, coperta) for r, k, i, coperta in t._carte}, dict(t._posti))
+
+    def _effetti_dopo(self, foto, volo=False):
+        # si calcolano in `stato`, sul tavolo com'è alla fine dell'azione
+        self._foto = self._foto or foto
+        self._volo = self._volo or volo
+
+    def _effetti(self, numero: dict, disegnate: dict) -> dict:
+        """Che cosa la pagina deve animare; `disegnate`: {(pila, indice): posto in «carte»}."""
+        out = {"distribuisci": self._distribuisci, "scoppi": [], "voli": [], "sotto": []}
+        foto, volo = self._foto, self._volo
+        self._foto, self._volo, self._distribuisci = None, False, False
+        if foto is None:
+            return out
+        prima, posti_prima, pile_prima = foto
+        t = self.tavolo
+
+        def rett(r):
+            return _r(r.x(), r.y(), r.width(), r.height())
+
+        def testo(carta, coperta):
+            return "##" if coperta else _testo(carta)
+
+        for k, i in carte_sparite(prima, posti_prima, self.pile):
+            r, coperta = posti_prima[(k, i)]
+            out["scoppi"].append([*rett(r), testo(prima[k][i], coperta), numero[k], i])
+        if not volo:
+            return out
+        posti_dopo = {(k, i): (r, coperta) for r, k, i, coperta in t._carte}
+        voli, sotto = voli_delle_carte(prima, self.pile, posti_prima, posti_dopo, pile_prima, t._posti)
+        for carta, coperta, da, a, arrivo, partenza in voli:
+            # una carta mai vista che va dove non si vede resta coperta
+            nota = partenza in posti_prima and not posti_prima[partenza][1]
+            out["voli"].append([testo(carta, coperta or (arrivo is None and not nota)), rett(da), rett(a),
+                                disegnate.get(arrivo, -1)])
+        out["sotto"] = [[*rett(r), testo(carta, coperta)] for carta, coperta, r in sotto]
+        return out
 
     # ── azioni della pagina ───────────────────────────────────────────
     def fai(self, dati: dict):
@@ -214,6 +264,7 @@ class PartitaWeb(Partita):
                           int((k, i) in t.evidenzia_carte),
                           round(t._indici_destra.get((k, i), 0), 1)])
         finita = self._esito_attuale is not None
+        effetti = self._effetti(numero, {(k, i): n for n, (_, k, i, _) in enumerate(t._carte)})
         return {
             "id": self.id, "turno": self.turno, "nome": self.nome,
             "larghezza": t.width(), "altezza": t.height(), "carta": _r(t.cw, t.ch),
@@ -235,7 +286,7 @@ class PartitaWeb(Partita):
                        if self.di_tavolo and not finita and not self._in_attesa
                        and self.di_tavolo[0].descrizione() not in self.con_pulsante else ""),
             "attesa": self.ritardo_automatiche if self._in_attesa else 0,
-            "salvabile": self.registra, "scelte": {n: self.scelte[n] for n, si in self._possibili.items() if si},
+            "effetti": effetti, "salvabile": self.registra, "scelte": {n: self.scelte[n] for n, si in self._possibili.items() if si},
         }
 
 

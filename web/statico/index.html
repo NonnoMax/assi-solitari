@@ -72,7 +72,6 @@
           <button role="tab" id="tab-statistiche" aria-controls="statistiche" aria-selected="false" tabindex="-1">Statistiche</button>
           <button role="tab" id="tab-frequenze" aria-controls="frequenze" aria-selected="false" tabindex="-1">Frequenze</button>
           <button role="tab" id="tab-partita" aria-controls="partita" aria-selected="false" tabindex="-1">Partita</button>
-          <button role="tab" id="tab-mano" aria-controls="mano" aria-selected="false" tabindex="-1">Gioca a mano</button>
         </div>
         <div id="notevoli" hidden>
           <span class="spento">Rivedi la partita</span>
@@ -103,28 +102,6 @@
             </div>
             <p id="mossa"></p>
             <div id="tavolo"></div>
-          </div>
-        </div>
-        <div role="tabpanel" id="mano" aria-labelledby="tab-mano" hidden>
-          <div id="m-vuota" class="vuoto"><p id="m-motivo">Gioca tu una partita: le regole le controlla il programma.</p>
-            <button id="m-inizia" class="primario">Nuova partita</button></div>
-          <div id="m-partita" hidden>
-            <div class="comandi">
-              <button id="m-nuova">Nuova partita</button>
-              <button id="m-rigioca" title="Lo stesso mazzo, dall'inizio">Rigioca</button>
-              <button id="m-annulla" title="Ctrl+Z">Annulla mossa</button>
-              <button id="m-suggerisci" title="Tasto H">Suggerisci</button>
-              <button id="m-mosse" title="Che cosa si può fare adesso, e che cosa succede (anche con il tasto destro sul tavolo)" aria-haspopup="menu">Mosse possibili</button>
-              <button id="m-finisci" title="Fa le ultime mosse di una partita già vinta; in stallo controlla se è persa (tasto F)">Finisci la partita</button>
-              <button id="m-salva" title="Il mazzo di partenza va nel Database Partite, da rigiocare">Salva partita</button>
-              <button id="m-tavolo" title="Tasto M" hidden></button>
-              <label id="m-riempi"><input type="checkbox">Auto: riempi i vuoti</label>
-              <label id="m-obbligate"><input type="checkbox">Auto: mosse obbligate</label>
-              <span id="m-conti" class="spento a-destra"></span>
-            </div>
-            <div id="m-elenco" class="tendina" role="menu" aria-label="Mosse possibili" hidden></div>
-            <p id="m-messaggio" role="status"></p>
-            <div id="m-feltro"></div>
           </div>
         </div>
       </section>
@@ -243,6 +220,29 @@
     </section>
   </main>
 </div>
+<!-- solo nella finestra della partita (?finestra=mano) -->
+<main id="mano">
+  <div id="m-vuota" class="vuoto"><p id="m-motivo">Gioca tu una partita: le regole le controlla il programma.</p>
+    <button id="m-inizia" class="primario">Nuova partita</button></div>
+  <div id="m-partita" hidden>
+    <div class="comandi">
+      <button id="m-nuova">Nuova partita</button>
+      <button id="m-rigioca" title="Lo stesso mazzo, dall'inizio">Rigioca</button>
+      <button id="m-annulla" title="Ctrl+Z">Annulla mossa</button>
+      <button id="m-suggerisci" title="Tasto H">Suggerisci</button>
+      <button id="m-mosse" title="Che cosa si può fare adesso, e che cosa succede (anche con il tasto destro sul tavolo)" aria-haspopup="menu">Mosse possibili</button>
+      <button id="m-finisci" title="Fa le ultime mosse di una partita già vinta; in stallo controlla se è persa (tasto F)">Finisci la partita</button>
+      <button id="m-salva" title="Il mazzo di partenza va nel Database Partite, da rigiocare">Salva partita</button>
+      <button id="m-tavolo" title="Tasto M" hidden></button>
+      <label id="m-riempi"><input type="checkbox">Auto: riempi i vuoti</label>
+      <label id="m-obbligate"><input type="checkbox">Auto: mosse obbligate</label>
+      <span id="m-conti" class="spento a-destra"></span>
+    </div>
+    <div id="m-elenco" class="tendina" role="menu" aria-label="Mosse possibili" hidden></div>
+    <p id="m-messaggio" role="status"></p>
+    <div id="m-feltro"></div>
+  </div>
+</main>
 <div id="riga-piano" class="riga-stato" hidden>
   <span id="piano-testo" role="status"></span>
   <progress id="piano-avanzamento" max="1" aria-label="Avanzamento del piano"></progress>

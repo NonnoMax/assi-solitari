@@ -4,6 +4,17 @@
 // mano, così si gioca anche mentre un'analisi gira.
 
 (() => {
+  // la finestra della partita a mano usa il Python della pagina che l'ha aperta: le prove del wizard
+  // stanno là, e non se ne avvia un altro
+  if (new URLSearchParams(location.search).get("finestra") === "mano" && window.opener?.senzaServer) {
+    const madre = window.opener;
+    window.senzaServer = async (via, dati) => {
+      if (madre.closed || !madre.senzaServer) throw new Error(tr("La pagina dell'analizzatore è chiusa: riaprila e ricomincia la partita da lì."));
+      return madre.senzaServer(via, dati);
+    };
+    return;
+  }
+
   const prove = new Map();              // i giochi in prova dal wizard: nome e codice
 
   // gli errori di python.js, che non ha le traduzioni: testo italiano e valori

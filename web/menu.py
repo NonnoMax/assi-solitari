@@ -16,8 +16,17 @@ from ui import palette
 from web.rifiuto import Rifiuto
 
 #: le altre scelte sì/no che la pagina ricorda: le caselle del gioco a mano
-_CASELLE = ("riempi_vuoti", "mosse_obbligate")
+_CASELLE = ("riempi_vuoti", "mosse_obbligate", "effetti_carte")
 _QUANTI_SEMI = (1, 2, 3)
+
+
+def _effetti() -> dict:
+    """«Effetti speciali»: nell'applicazione è una voce a sé del menu Opzioni."""
+    return {"chiave": "effetti_carte", "voce": tr("Effetti speciali nella partita a mano"),
+            "aiuto": tr("Le carte volano al loro posto all'inizio, con il doppio clic e quando si pescano dal "
+                        "tallone; quelle che spariscono dal tavolo esplodono"),
+            "valore": impostazioni.effetti_carte(),
+            "acceso": tr("Effetti speciali accesi."), "spento": tr("Effetti speciali spenti.")}
 
 
 def menu() -> dict:
@@ -26,7 +35,7 @@ def menu() -> dict:
     return {
         "opzioni": [{"chiave": k, "voce": v[0], "aiuto": v[1], "valore": bool(impostazioni.valore(k)),
                      "acceso": impostazioni.descrivi(k, True), "spento": impostazioni.descrivi(k, False)}
-                    for k, v in traduci(impostazioni.OPZIONI_GIOCO).items()],
+                    for k, v in traduci(impostazioni.OPZIONI_GIOCO).items()] + [_effetti()],
         "semi": [{"chiave": semi.chiave(n), "titolo": semi.titolo(n), "voci": semi.voci(n),
                   "valore": impostazioni.valore(semi.chiave(n)) or ""} for n in _QUANTI_SEMI],
         "aiuto_semi": tr(semi.AIUTO),

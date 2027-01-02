@@ -7,6 +7,7 @@ Le usano la finestra dell'applicazione (``ui/gioca_partita.py::FinestraGioca``) 
 web (``web/mano.py``); dove stanno le carte lo dice ``core/tavolo_mano.py``.
 """
 import copy
+from collections import Counter
 import itertools
 import json
 import os
@@ -168,6 +169,60 @@ def effetto(prima: dict, dopo: dict) -> dict:
             s += 1
         out[k] = (a[p:len(a) - s], b[p:len(b) - s], p)
     return out
+
+
+#: carte al massimo in un effetto speciale
+MASSIMO_EFFETTI = 60
+
+
+def carte_sparite(prima: dict, posti_prima: dict, dopo: dict) -> list:
+    """Le carte che dopo la mossa non sono più in nessuna pila: [(pila, indice)] di prima,
+    dalla più in alto. `posti_prima`: {(pila, indice): (rettangolo, coperta)} delle carte in vista."""
+    sparite = Counter(c for cs in prima.values() for c in cs) - Counter(c for cs in dopo.values() for c in cs)
+    out = []
+    for k, i in reversed(list(posti_prima)):
+        carta = prima[k][i] if i < len(prima.get(k, [])) else None
+        if carta is not None and sparite[carta] > 0 and len(out) < MASSIMO_EFFETTI:
+            sparite[carta] -= 1
+            out.append((k, i))
+    return out
+
+
+def voli_delle_carte(prima: dict, dopo: dict, posti_prima: dict, posti_dopo: dict,
+                     pile_prima: dict, pile_dopo: dict) -> tuple[list, list]:
+    """Le carte che la mossa porta da una pila a un'altra, per farle volare. `posti_*` come in
+    :func:`carte_sparite`, `pile_*`: {pila: rettangolo}. Restituisce (voli, sotto): voli è
+    [(carta, coperta, da, a, arrivo o None se là non si vede, partenza)], sotto è
+    [(carta, coperta, rettangolo)] delle cime di prima da mostrare finché le carte non arrivano."""
+    cambi = effetto(prima, dopo)
+    da_dove = {}                                   # carta → [(pila, indice) di prima]
+    for k, (tolte, _, p0) in cambi.items():
+        for j, c in enumerate(tolte):
+            da_dove.setdefault(c, []).append((k, p0 + j))
+    voli, sotto = [], []
+    for k2, (_, aggiunte, p0) in cambi.items():
+        for j, c in enumerate(aggiunte):
+            if not da_dove.get(c):
+                continue
+            k1, i1 = da_dove[c].pop(0)
+            if k1 == k2:
+                continue
+            if (k1, i1) in posti_prima:
+                da = posti_prima[(k1, i1)][0]
+            else:   # carta nascosta sotto la cima (o pila mostrata chiusa): parte dalla cima
+                cima = [r for (kk, _), (r, _) in posti_prima.items() if kk == k1]
+                da = cima[-1] if cima else pile_prima.get(k1)
+            arrivo = (k2, p0 + j)
+            a, coperta = posti_dopo.get(arrivo, (pile_dopo.get(k2), False))
+            if da is None or a is None:
+                continue
+            voli.append((c, coperta, da, a, arrivo if arrivo in posti_dopo else None, (k1, i1)))
+        # pila d'arrivo di cui si vede solo la cima: la cima di prima resta finché arrivano
+        sopra = (k2, p0 - 1)
+        if aggiunte and sopra in posti_prima and sopra not in posti_dopo:
+            rett, coperta = posti_prima[sopra]
+            sotto.append((prima[k2][p0 - 1], coperta, rett))
+    return voli[:MASSIMO_EFFETTI], sotto
 
 
 def regole_riempimento(config: dict) -> set[str]:

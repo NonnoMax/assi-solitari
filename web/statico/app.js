@@ -2,6 +2,9 @@
 // Pagina della versione web: chiede i dati al server (web/server.py) e li mostra.
 
 traduciPagina();             // lingua.js: i testi di index.html
+// la finestra della partita a mano (mano.js): della pagina si vede solo il tavolo
+const FINESTRA_MANO = new URLSearchParams(location.search).get("finestra") === "mano";
+document.body.classList.toggle("finestra-mano", FINESTRA_MANO);
 
 const $ = id => document.getElementById(id);
 const el = (nome, attributi = {}, ...figli) => {
@@ -313,7 +316,8 @@ function mostraGioco(s) {
   $("descrizione").scrollTop = 0;
   $("nota").hidden = !s.nota; $("nota").textContent = s.nota ? tr("La tua nota: {nota}", s) : "";
   costruisciCampi(s);
-  occupato(null); stato(""); pulisci(); chiudiMano(); mostraScheda("log");
+  occupato(null); stato(""); pulisci(); mostraScheda("log");
+  $("r-mano").hidden = !!s.mano;
   mostraElenco();
 }
 
@@ -649,7 +653,7 @@ document.addEventListener("keydown", e => {
 
 // ── Schede, avvio ────────────────────────────────────────────────────
 
-const SCHEDE = ["log", "statistiche", "frequenze", "partita", "mano"];
+const SCHEDE = ["log", "statistiche", "frequenze", "partita"];
 function mostraScheda(nome) {
   for (const s of SCHEDE) {
     $(s).hidden = s !== nome;
@@ -689,17 +693,27 @@ function daIndirizzo() {
 }
 addEventListener("hashchange", daIndirizzo);
 
+// quello che si cambia in un'altra finestra (carte, tema, opzioni) vale anche in questa
+addEventListener("storage", e => {
+  if (e.key === "tema") mettiColori(leggiTema()?.tutti);
+  else if (e.key === "opzioni") opzioniPagina = null;
+  else if (e.key === "mazzo") $("r-mazzo").value = e.newValue;
+  else return;
+  if (e.key !== "tema") mazzoCambiato();            // mano.js: ridisegna la partita aperta
+});
+
 addEventListener("DOMContentLoaded", async () => {
   try {
-    const [d, m] = await Promise.all([caricaElenco(), chiedi("/api/mazzi")]);
+    const [d, m] = await Promise.all([FINESTRA_MANO ? null : caricaElenco(), chiedi("/api/mazzi")]);
     mazzi = m.mazzi;
     $("r-mazzo").replaceChildren(...mazzi.map(x => el("option", { value: x.id, textContent: x.nome })),
       el("option", { value: "", textContent: tr("Disegnate") }));
     $("r-mazzo").value = ricorda.leggi("mazzo", m.scelto);
     if ($("r-mazzo").selectedIndex < 0) $("r-mazzo").value = m.scelto;
     caricaMazzo();
+    if (FINESTRA_MANO) return avviaFinestraMano();
     if (matchMedia("(max-width: 720px)").matches && !location.hash) document.body.classList.add("elenco-aperto");
     daIndirizzo();
     if (d.errori.length) console.warn(tr("Giochi non caricati:"), d.errori);
-  } catch (e) { $("conteggio").textContent = e.message; }
+  } catch (e) { $(FINESTRA_MANO ? "m-motivo" : "conteggio").textContent = e.message; }
 });

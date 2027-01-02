@@ -57,7 +57,7 @@ from ui.effetti_carte import Distribuzione, EffettiTavolo, Esplosione, Volo
 from core.motori_bt import MOTORI, testo_valore
 from core import db_partite, impostazioni
 # le regole della partita e la disposizione del tavolo sono comuni alla versione web
-from core.partita_mano import (Mossa, Partita, config_wizard, copia_isolata, effetto,      # noqa: F401
+from core.partita_mano import (Mossa, Partita, carte_sparite, config_wizard, copia_isolata, effetto, voli_delle_carte,      # noqa: F401
                                motivo_non_giocabile, pile, regola_a_pulsante,
                                regole_obbligate, regole_riempimento)
 from core.tavolo_mano import (_A_CORNICE, _A_FILE, _A_GRIGLIA, _ALTO_CONTATORE, _CARTA_SINGOLA,   # noqa: F401
@@ -1432,48 +1432,15 @@ class FinestraGioca(Partita, QDialog):
         tav._contatore = {}
         tav._calcola()
         posti_dopo = {(k, i): (r, cop) for r, k, i, cop in tav._carte}
-        sparite = Counter(c for cs in pile_prima.values() for c in cs) - \
-            Counter(c for cs in self.pile.values() for c in cs)
         dpr = tav.devicePixelRatioF()
-        n = 0
-        for (k, i), (r, cop) in reversed(list(posti_prima.items())):   # dalla carta più in alto
-            carta = pile_prima[k][i] if i < len(pile_prima.get(k, [])) else None
-            if carta is not None and sparite[carta] > 0 and n < 60:
-                sparite[carta] -= 1
-                tav.effetti.aggiungi(Esplosione(r, carta, cop, disegna_carta, dpr, ritardo=0.06 * n))
-                n += 1
+        for n, (k, i) in enumerate(carte_sparite(pile_prima, posti_prima, self.pile)):
+            r, cop = posti_prima[(k, i)]
+            tav.effetti.aggiungi(Esplosione(r, pile_prima[k][i], cop, disegna_carta, dpr, ritardo=0.06 * n))
         if not volo:
             return
-        cambi = effetto(pile_prima, self.pile)
-        da_dove = {}                                   # carta → [(pila, indice) di prima]
-        for k, (tolte, _, p0) in cambi.items():
-            for j, c in enumerate(tolte):
-                da_dove.setdefault(c, []).append((k, p0 + j))
-        carte, sotto = [], []
-        for k2, (_, aggiunte, p0) in cambi.items():
-            for j, c in enumerate(aggiunte):
-                if not da_dove.get(c):
-                    continue
-                k1, i1 = da_dove[c].pop(0)
-                if k1 == k2:
-                    continue
-                if (k1, i1) in posti_prima:
-                    da = posti_prima[(k1, i1)][0]
-                else:   # carta nascosta sotto la cima (o pila mostrata chiusa): parte dalla cima
-                    cima = [r for (kk, _), (r, _) in posti_prima.items() if kk == k1]
-                    da = cima[-1] if cima else posti_pile.get(k1)
-                arrivo = (k2, p0 + j)
-                a, cop = posti_dopo.get(arrivo, (tav._posti.get(k2), False))
-                if da is None or a is None:
-                    continue
-                carte.append((c, cop, da, a, arrivo if arrivo in posti_dopo else None))
-            # pila d'arrivo di cui si vede solo la cima: la cima di prima resta finché arrivano
-            prima = (k2, p0 - 1)
-            if aggiunte and prima in posti_prima and prima not in posti_dopo:
-                carta_r, cop_r = posti_prima[prima]
-                sotto.append((pile_prima[k2][p0 - 1], cop_r, carta_r))
-        if carte:
-            tav.effetti.aggiungi(Volo(carte[:60], disegna_carta, sotto))
+        voli, sotto = voli_delle_carte(pile_prima, self.pile, posti_prima, posti_dopo, posti_pile, tav._posti)
+        if voli:
+            tav.effetti.aggiungi(Volo([v[:5] for v in voli], disegna_carta, sotto))
 
     def _mostra_in_attesa(self, testo, prossima):
         self.tavolo.effetti.finisci_voli()

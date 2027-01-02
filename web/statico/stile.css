@@ -146,6 +146,9 @@ tr.peggiora td { background: color-mix(in srgb, var(--warn) 24%, transparent); }
                 border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; font-size: 13px; max-width: 280px; }
 
 #partita, #mano { background: var(--panel); }
+/* la partita a mano ha la sua finestra: lì c'è solo il tavolo, altrove il tavolo non c'è */
+#mano { flex: 1; min-height: 0; }
+body:not(.finestra-mano) > #mano, body.finestra-mano > :is(.barra, .corpo, .riga-stato) { display: none; }
 #replay, #m-partita { height: 100%; display: flex; flex-direction: column; }
 #mossa { margin: 0; padding: 6px 12px; background: var(--feltro); color: var(--feltro-mossa);
          font: 13px/1.4 "JetBrains Mono", Consolas, monospace; min-height: 31px; text-shadow: 0 1px 1px #0008; }
@@ -164,6 +167,7 @@ tr.peggiora td { background: color-mix(in srgb, var(--warn) 24%, transparent); }
 #m-feltro { flex: 1; min-height: 0; background: var(--feltro); overflow: auto; }
 #m-feltro svg { display: block; user-select: none; -webkit-user-select: none; touch-action: none; }
 #m-feltro .carta-viva { cursor: grab; }
+#m-feltro .effetti { pointer-events: none; }
 #m-feltro .in-mano { pointer-events: none; filter: drop-shadow(0 4px 5px #0007); }
 svg .nome-zona { fill: var(--feltro-testo); font-size: 11px; }
 #m-feltro .evidenza { fill: none; stroke: var(--feltro-mossa); stroke-width: 3; pointer-events: none;
